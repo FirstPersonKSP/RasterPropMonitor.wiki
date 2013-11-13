@@ -143,19 +143,11 @@ sorted list.
 ## Miscellanneous
 
 * **STAGE** -- Number of current stage.
-* **SCIENCEDATA** -- Amount of science data in Mits stored in the
-  entire vessel.
-* **GEAR**, **BRAKES**, **SAS**, **LIGHTS**, **RCS** -- Status of the said
-  systems returned as 1 if they are turned on and 0 if they are turned off.
-  To format it in a smooth fashion, use a variation on {0:on;;OFF}
-  format string.
-* **TIMETOIMPACT** -- A very, very rough estimate of the time of contact
-  with the ground, provided no further thrust is applied. Does not take
-  atmosphere or slamming into the side of a mountain into consideration, nor
-  does it account for the fact planets are round. Should still be useful.
-* **TIMETOIMPACTSECS** -- Same, but in raw seconds, returns -1 if you
-  aren't falling down yet.
-* **SITUATION** -- Current vessel situation, i.e "flying", "orbiting", etc.
-  A predefined string.
+* **SCIENCEDATA** -- Amount of science data in Mits stored in the entire vessel.
+* **GEAR**, **BRAKES**, **SAS**, **LIGHTS**, **RCS** -- Status of the said systems returned as 1 if they are turned on and 0 if they are turned off. To format it in a smooth fashion, use a variation on `{0:on;;OFF}` format string.
+* **TIMETOIMPACT** -- A very, very rough estimate of the time of contact with the ground, provided no further thrust is applied. Does not take atmosphere or slamming into the side of a mountain into consideration, nor does it account for the fact planets are round. Should still be useful.
+* **TIMETOIMPACTSECS** -- Same, but in raw seconds, returns -1 if you aren't falling down yet.
+* **SITUATION** -- Current vessel situation, i.e "flying", "orbiting", etc. A predefined string.
+* **RANDOM** -- A random number between 0 and 1. Useless on itself but may be interesting when used as an input to JSIVariableAnimator.
 
 Whew, that's about all of them.
