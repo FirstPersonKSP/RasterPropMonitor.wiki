@@ -1,0 +1,20 @@
+Page definition files are normal text files in UTF-8 encoding, lines are separated by normal line break characters. Extension can be anything, but .txt is recommended. The real power of screen definitions comes from String.Format: various pieces of data can be inserted anywhere into the text. For a quick reference of how String.Format works and
+some examples you can see [this handy blog post](http://blog.stevex.net/string-formatting-in-csharp/). An example:
+
+    Altitude is {0:##0.00} $&$ ALTITUDE
+
+The special sequence of symbols "**$&$**" separates the text to be printed from a space-separated list of variables to be inserted into the format specifiers on the line. It might not be very obvious, but the first character of the {} format specifier is the index of the variable in the list, starting with 0. There are a lot of tricks you can do by abusing the capability of String.Format to select between different formats *(and by extension, select what to print at all)* depending on whether a certain variable is positive, negative or zero. For this reason, special variables that return -1 or 1  in specific situations are included.
+
+While debugging your page definition, it helps to know that the plugin reloads page definitions from disk, *(the ones stored in files, at least)* every time it is instantiated, which is every time the vessel is loaded -- which happens if you go back to the space center and return, or even simply switch to an out of range vessel and back.
+
+### Extra formatting options
+
+The standard String.Format is extended with an extra format option:
+
+    {0:SIP\_05.2}m/s $&$ VARIABLE
+
+This will format a value with SI prefixes, i.e. this way 65000m can become 65km and your values can squeeze into smaller fields of fixed width.
+	
+Assuming VARIABLE is a number, it will be formatted to fit into *5* characters, with no more than *.2* digits after the decimal point *(That bit doesn't work quite well yet)*. Since it includes a *\_* marker, a space will be inserted between the SI prefix and the number, and since the number of characters starts with a *0*, it will be padded to the right with zeroes. *0*, *\_* and the post-decimal point specifier are optional -- if there's no zero, it will be padded to the right with spaces, if there's no decimal point, the plugin will decide how many digits after decimal are permissible.
+
+For a full list of variables you can use, see [[Defined variables]].
