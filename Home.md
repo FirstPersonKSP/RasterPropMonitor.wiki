@@ -15,6 +15,7 @@ While GPLv3 license leaves your hands free to do more or less whatever,
 this way at least avoids the dll conflicts.
 
 * [[Making a prop for RasterPropMonitor]]
+* [[Configuring a monitor]]
 * [[Setting up cameras]]
 * [[Writing page definition files]]
 * [[Auxiliary modules]]
