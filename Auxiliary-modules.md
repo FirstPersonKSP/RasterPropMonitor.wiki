@@ -44,17 +44,11 @@ Initially made to allow to use one model and one texture full of button names to
 create lots of individual switches, it can probably have other uses.
 Configuration options:
 
-* **transformToShift** -- The name of the transform the texture on which will
-  be shifted.
-* **layerToShift** -- Space-separated list of the layers to operate on.
-  "\_MainTex" by default.
-* **x**, **y** -- offset to apply to the texture. Must be in texture coordinates,
-  i.e. floats. Notice that it will be added to the offset of the texture already
-  there, which is also in floats.
+* **transformToShift** -- The name of the transform the texture on which will be shifted.
+* **layerToShift** -- Space-separated list of the layers to operate on. "\_MainTex" by default.
+* **x**, **y** -- offset to apply to the texture. Must be in texture coordinates, i.e. floats. Notice that it will be added to the offset of the texture already there, which is also in floats. While the more typical situation is to have a separate texture for labels, so it's easier to calculate, adding offset in this fashion permits you to squeeze the labels into the same texture as something else -- it will work as long as they're all arranged in a group.
 
-Once the job is done, the module selfdestructs to save memory and reduce
-component count, leaving the prop with the shifted texture intact until the
-next time it's instantiated.
+Once the job is done, the module selfdestructs to save memory and reduce component count, leaving the prop with the shifted texture intact until the next time it's instantiated.
 
 ### JSIVariableAnimator
 
@@ -71,5 +65,4 @@ to the output of a variable. The variables are [[the same as for the RasterPropM
 * **variableName** -- Name of the driving variable.
 
 For example, to drive a fuel gauge, you give it `scale = 0,FUELMAX` and
-`variableName = FUEL`. Only variables that are returned as numbers can be used for
-any of these three parameters.
+`variableName = FUEL`.
