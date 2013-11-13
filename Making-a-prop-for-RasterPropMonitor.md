@@ -24,3 +24,4 @@
    will replace. To save memory, that placeholder texture should be the
    minimum size possible, which for KSP appears to be 32x32 pixels.
    
+There are no restrictions whatsoever on the shape of the screen, and the mapping of the texture is not touched, so if you want a bulging screen, or a screen animated using some other included module, or some other plugin entirely, it's not a problem at all to make one.
