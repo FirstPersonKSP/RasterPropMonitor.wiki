@@ -12,4 +12,4 @@ With that configuration, RasterPropMonitorGenerator will look inside the prop fo
 
 The return string is the entire screen with Environment.NewLine marking the line breaks, and it will be processed exactly like RasterPropMonitorGenerator's own page definition file. Anything that doesn't fit into the screen will be smoothly ignored. 
 
-[An example page handler is included](https://github.com/Mihara/RasterPropMonitor/blob/master/ExamplePageHandler.cs)
+[An example page handler is included and fully commented.](https://github.com/Mihara/RasterPropMonitor/blob/master/ExamplePageHandler.cs)
