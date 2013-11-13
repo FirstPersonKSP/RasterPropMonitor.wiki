@@ -60,7 +60,7 @@ next time it's instantiated.
 
 This module will animate a prop according to the results of variable computation,
 interpolating the animation given between a minimum and a maximum value according
-to the output of a variable.
+to the output of a variable. The variables are [[the same as for the RasterPropMonitorGenerator|Defined variables]], though keep in mind that you can't use those that are returned as strings.
 
 * **animationName** -- Name of the animation.
 * **refreshRate** -- Update the state of the prop once this number of frames.
