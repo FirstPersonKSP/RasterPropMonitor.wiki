@@ -11,7 +11,7 @@ While debugging your page definition, it helps to know that the plugin reloads p
 
 The standard String.Format is extended with an extra format option:
 
-    {0:SIP\_05.2}m/s $&$ VARIABLE
+    {0:SIP_05.2}m/s $&$ VARIABLE
 
 This will format a value with SI prefixes, i.e. this way 65000m can become 65km and your values can squeeze into smaller fields of fixed width.
 	
