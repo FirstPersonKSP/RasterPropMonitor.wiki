@@ -55,7 +55,7 @@ There's one more module you will need, **JSIInternalPersistence**. Unlike the ot
 * **fontLetterWidth**/**fontLetterHeight** -- Width and height of a font cell
   in pixels.
 * **cameraAspect** -- Aspect ratio of the camera images when this screen will
-  be used to show them. *(See below for more details on cameras)*
+  be used to show them. *(See [[Setting up cameras]])*
 
 Letters are printed on the screen in pixel-perfect mapping, so one pixel of a
 font texture will always correspond to one pixel of the generated screen
@@ -75,7 +75,7 @@ fit into screenPixelWidth, but can't have more.
   JSIInternalPersistence module in your prop.cfg for the pod, the selected
   page will persist upon reload of the vessel. *(see below)*
 * **camera1,camera2...camera8** -- Names of cameras and their FOVs, if any.
-  *(See the section on cameras for details)*
+  *(See [[Setting up cameras]])*
 
 You need to have at least one page (page1). Clicking on button2 will cause
 page2 to be rendered, etc. If there is a button option, but no corresponding
