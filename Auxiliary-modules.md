@@ -1,0 +1,75 @@
+Beyond the major piece of this kit, the monitor itself, the plugin also contains a few other helpful modules to make creating a detailed IVA easier that are in one way or another subtly related to the rest of them. Unless otherwise stated, they're all InternalModules and can't be used for regular parts, they go into prop.cfg.
+
+### InternalCameraTargetHelper
+
+**Problem**: You wish to use an InternalCameraSwitch for docking, now that
+you have that nice monitor to help you with aligning. To activate this camera,
+you need to doubleclick on something. Unfortunately, doubleclick resets your
+target, and you can't doubleclick again to re-target, since the camera
+switched to by InternalCameraSwitch won't let you.
+
+**Solution**: Insert `MODULE { name = InternalCameraTargetHelper }` into your
+internal.cfg. Problem gone. :) It will keep track of your target and restore it
+upon switching the camera in this fashion.
+
+### JSIActionGroupSwitch
+
+This module will attach an IVA prop to an action group so that clicking on
+the prop will change the state of the action group as well as run an animation
+on the prop. Handy for making animated switches.
+
+A function is included to enable and disable a light on the internal model,
+so you can make a light switch -- to get it's state saved in the persistence file, JSIInternalPersistence needs to be in the part configuration file, just like for the monitors. Configuration options:
+
+* **switchTransform** -- name of the transform collider on the switch that will
+  trigger it. Needs to be isTrigger.
+* **animationName** -- name of the animation to run. First frame of the animation
+  is the 'off' position and last frame is the 'on' position.
+* **reverse** -- true if the animation is to be played backwards, i.e. the "on"
+  position is the first frame.
+* **customSpeed** -- A speed multiplier, permitting you to play the animation
+  faster or slower than it normally is. 1 is normal speed and default.
+* **actionName** -- name of the action group or custom action. Valid names are:
+  *gear*, *brakes*, *lights*, *rcs*, *sas*, *abort*, *stage*,
+  *custom01*..*custom10*, *intlight*, *dummy*. The dummy action will produce a
+  switch that animates but doesn't do anything. "intlight" action will toggle an
+  internal light source.
+* **internalLightName** -- name of the internal light to toggle, if needed.
+  All lights sharing the same name will toggle at once.
+  
+### JSIPropTextureShift
+
+This module will shift a texture on the prop it is attached to once upon startup.
+Initially made to allow to use one model and one texture full of button names to
+create lots of individual switches, it can probably have other uses.
+Configuration options:
+
+* **transformToShift** -- The name of the transform the texture on which will
+  be shifted.
+* **layerToShift** -- Space-separated list of the layers to operate on.
+  "\_MainTex" by default.
+* **x**, **y** -- offset to apply to the texture. Must be in texture coordinates,
+  i.e. floats. Notice that it will be added to the offset of the texture already
+  there, which is also in floats.
+
+Once the job is done, the module selfdestructs to save memory and reduce
+component count, leaving the prop with the shifted texture intact until the
+next time it's instantiated.
+
+### JSIVariableAnimator
+
+This module will animate a prop according to the results of variable computation,
+interpolating the animation given between a minimum and a maximum value according
+to the output of a variable.
+
+* **animationName** -- Name of the animation.
+* **refreshRate** -- Update the state of the prop once this number of frames.
+* **scale** -- <*VARIABLE*|*float value*>, <*VARIABLE*|*float value*> -- the first
+  variable or value corresponds to the first frame of the animation, second variable
+  or value corresponds to the last frame. If you wish to animate in reverse, just swap
+  them.
+* **variableName** -- Name of the driving variable.
+
+For example, to drive a fuel gauge, you give it `scale = 0,FUELMAX` and
+`variableName = FUEL`. Only variables that are returned as numbers can be used for
+any of these three parameters.
