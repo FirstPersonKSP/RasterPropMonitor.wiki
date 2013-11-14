@@ -54,3 +54,15 @@ to the output of a variable. The variables are [[the same as for the RasterPropM
 
 For example, to drive a fuel gauge, you give it `scale = 0,FUELMAX` and
 `variableName = FUEL`.
+
+### JSIExternalCameraSelector
+
+It may often be desirable to provide the user with an option to place a camera elsewhere on the vessel, but then you have to provide a part for it, since cameras require a named transform to work from. If you want to have a lot of cameras, as many people seem to prefer, it would require creating lots of parts with individual models, which feels like kind of a waste. This *PartModule* permits the user to switch the camera ID between a set of predefined names by right-clicking the camera part itself. The selected IDs will persist.
+
+To work, the module requires the camera object to have a named transform which has a child transform. The name of the child transform does not matter, as it is getting renamed as soon as the vessel loads, but you probably want it's orientation to be the same as that of the parent transform, otherwise the camera might end up pointing not where you expect. Configuration:
+
+* **cameraContainer** -- Name of the parent transform that has a child transform that will be the actual camera transform.
+* **cameraIDPrefix** -- Defaults to "ExtCam"
+* **maximum** -- Maximum camera ID the user will be permitted, defaults to 8.
+
+The generated camera names will have the form *<cameraIDPrefix><number>*, camera numbering starts with 1, so on the first launch of the vessel the camera will by default be named "ExtCam1" and allow switching all the way up to "ExtCam8". You probably want to have your own name prefix. At the moment, one cannot select a camera name during vessel construction, but I'll see what I can do about it later.
