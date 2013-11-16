@@ -7,5 +7,6 @@ expect.
 
 The camera's aspect ratio is set in the RasterPropMonitor module, using the `cameraAspect = ...` option, so you can tune the aspect ratio to your monitor's size. A perfectly proportioned 4:3 screen has a cameraAspect of ~1.3333.
 
-The syntax of the camera option of RasterPropMonitorGenerator is `camera1 = <transform name>,<fov>`, if FOV is not specified, a default of 60 degrees will be used.
+The `fov` option set inside the page definition block will determine the field of view of the camera.
 
+See also [JSIExternalCameraSelector](https://github.com/Mihara/RasterPropMonitor/wiki/Auxiliary-modules#jsiexternalcameraselector)
