@@ -125,15 +125,18 @@ they never become properly zero, which hinders the neat formatting features.
 If your resource requires a more fine grained measurement, poke me and we'll
 talk about it.
 
-* **ELECTRIC**, **ELECTRICMAX** -- Current and maximum quantity
-  of ElectricCharge.
+* **ELECTRIC**, **ELECTRICMAX** -- Current and maximum quantity of ElectricCharge.
 * **FUEL**, **FUELMAX** -- Same for LiquidFuel
 * **OXIDIZER**, **OXIDIZERMAX** -- Same for Oxidizer
 * **MONOPROP**, **MONOPROPMAX** -- Same for MonoPropellant
 * **XENON**, **XENONMAX** -- Same for XenonGas
 
-An alphabetically sorted list of all resources present in the craft is
-available as well:
+Some mod resources are also available by name:
+
+* **KETHANE**, **KETHANEMAX** -- obvious.
+* **MFLH2**, **MFLH2MAX**, **MFLOX**,	**MFLOXMAX**, **MFN2O4**, **MFN2O4MAX**, **MFMMH**, **MFMMHMAX**, **MFAEROZINE**, **MFAEROZINEMAX**, **MFUDMH**, **MFUDMHMAX**, **MFHYDRAZINE**, **MFHYDRAZINEMAX**, **MFMETHANE**, **MFMETHANEMAX**, **MFNUCLEARFUEL**, **MFNUCLEARFUELMAX**, **MFNUCLEARWASTE**, **MFNUCLEARWASTEMAX**. -- Real Fuels from ModularFuels mod. If you use it, you should easily guess which one is which.
+
+An alphabetically sorted list of all resources present in the craft is available as well:
 
 * **LISTR_**<*id*>**_**<**NAME**|**VAL**|**MAX**> -- where id's start with 0,
 VAL is the current value and MAX is the total storable quantity, so
