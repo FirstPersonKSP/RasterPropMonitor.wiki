@@ -65,4 +65,4 @@ To work, the module requires the camera object to have a named transform which h
 * **cameraIDPrefix** -- Defaults to "ExtCam"
 * **maximum** -- Maximum camera ID the user will be permitted, defaults to 8.
 
-The generated camera names will have the form *\<cameraIDPrefix><number>*, camera numbering starts with 1, so on the first launch of the vessel the camera will by default be named "ExtCam1" and allow switching all the way up to "ExtCam8". You probably want to have your own name prefix. At the moment, one cannot select a camera name during vessel construction, but I'll see what I can do about it later.
+The generated camera names will have the form *\<cameraIDPrefix>\<number>*, camera numbering starts with 1, so on the first launch of the vessel the camera will by default be named "ExtCam1" and allow switching all the way up to "ExtCam8". You probably want to have your own name prefix. At the moment, one cannot select a camera name during vessel construction, but I'll see what I can do about it later.
