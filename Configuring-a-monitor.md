@@ -1,59 +1,52 @@
-Monitors are created using two modules: **RasterPropMonitor** and **RasterPropMonitorGenerator** in a prop configuration file. RasterPropMonitor takes care of the display, while RasterPropMonitorGenerator feeds it with the data to display. It is perfectly feasible to write your own plugin to completely replace RasterPropMonitorGenerator, *(see source for helpful comments)* and do things your way, but you also have the option to do smarter and write a [[Page Handler|Page Handlers]].
+Monitors are created by adding a **RasterPropMonitor** into the prop.cfg for the prop you have made. 
 
-There's one more module you will need, **JSIInternalPersistence**. Unlike the other two, it's a *PartModule*, not an *InternalModule* and requires no configuration. You just need to add it to the pod that will be hosting your IVA.
+There's one more module you will need, **JSIInternalPersistence**. Notice that it's a *PartModule*, not an *InternalModule*, and requires no configuration. You just need to add it to the *pod* that will be hosting your IVA so that it can remember the currently active page between vessel switches.
 
 ### RasterPropMonitor configuration
 
 * **screenTransform** -- the name of the screen object.
-* **textureLayerID** -- Unity name of a texture ID in the object's material
-  that the screen will be printed on. Defaults to "_MainTex".
-* **fontTransform** -- Where to get the font bitmap. You can either place a
-  texture somewhere in GameData and refer to it exactly like you would in a
-  MODEL configuration node *(KSP reads in everything that looks like a texture
-  and is stored outside of a PluginData directory, and assigns it an URL)*
-  or put the texture on a model transform and give the name of that transform. 
-* **blankingColor** -- R,G,B,A of a color that will be used to blank out the
-  screen between refreshes.
-* **screenWidth**/**screenHeight** -- Number of characters in a line and number
-  of lines.
-* **screenPixelWidth**/**screenPixelHeight** -- Width and height of the texture
-  to be generated for the screen.
-* **fontLetterWidth**/**fontLetterHeight** -- Width and height of a font cell
-  in pixels.
-* **cameraAspect** -- Aspect ratio of the camera images when this screen will
-  be used to show them. *(See [[Setting up cameras]])*
+* **textureLayerID** -- Unity name of a texture ID in the object's material that the screen will be printed on. Defaults to "_MainTex". KSP shaders also have "_BumpMap" and "_Emissive".
+* **fontTransform** -- Where to get the font bitmap. You can either place a texture somewhere in GameData and refer to it exactly like you would in a MODEL configuration node *(KSP reads in everything that looks like a texture and is stored outside of a PluginData directory, and assigns it an URL)* or put the texture on a model transform and give the name of that transform. 
+* **emptyColor** -- R,G,B,A of a color that will be used to blank out the screen between refreshes. The values are floats, so '1' is what most people would call a '255'.
+* **screenWidth**/**screenHeight** -- Number of characters in a line and number of lines.
+* **screenPixelWidth**/**screenPixelHeight** -- Width and height of the texture to be generated for the screen. You probably want these to be powers of 2, but they don't have to be equal.
+* **fontLetterWidth**/**fontLetterHeight** -- Width and height of a font cell in pixels. Letters are printed on the screen in pixel-perfect mapping, so one pixel of a font texture will always correspond to one pixel of the generated screen texture -- as a result, you can have less characters in a line than would fit into screenPixelWidth, but can't have more.
+* **cameraAspect** -- Aspect ratio of the camera images when this screen will be used to show them. *(See [[Setting up cameras]])*
+* **refreshDrawRate**,**refreshTextRate**,**refreshDataRate** -- The three different refresh rates for the monitor, expressed in number of frames that will be skipped before the specified refresh occurs. *Draw* is how often the screen will be repainted. *Text* is how often a page definition will be reassembled into actual characters. *Data* is how often certain more resource-intensive data collection operations will run.
 
-Letters are printed on the screen in pixel-perfect mapping, so one pixel of a
-font texture will always correspond to one pixel of the generated screen
-texture -- as a result, you can have less characters in a line than would
-fit into screenPixelWidth, but can't have more.
+Multiple screens in the same IVA will share their computing modules, but this also means that the lowest refreshTextRate and refreshDataRate among all those given will be used when computing variables. refreshDrawRate remains individual per monitor.
 
-### RasterPropMonitorGenerator configuration
+### Page definitions.
 
-* **refreshRate** -- The screen will be redrawn no more often than once this
-  number of frames.
-* **refreshDataRate** -- Various computationally intensive tasks will be
-  performed once this number of frames.
-* **page1,page2...page8** -- Page definitions.
-* **button1,button2...button8** -- Button transform names that correspond to
-  pages.
-* **activePage** -- Page to display on startup, 0 by default. If you include
-  JSIInternalPersistence module in your prop.cfg for the pod, the selected
-  page will persist upon reload of the vessel. *(see below)*
-* **camera1,camera2...camera8** -- Names of cameras and their FOVs, if any.
-  *(See [[Setting up cameras]])*
+Page definitions are blocks of PAGE within the module configuration:
 
-You need to have at least one page (page1). Clicking on button2 will cause
-page2 to be rendered, etc. If there is a button option, but no corresponding
-page defined, the screen will be blanked.
+			PAGE
+			{
+				text = JSI/RasterPropMonitor/Example/ExampleProp/page1.txt
+				button = buttonR1
+			}
 
-Pages can be defined in one of three ways:
+Parameters within the PAGE block are:
 
-* The preferred one is making a page definition file. In this case, the option is an URL *(in the KSP sense, i.e. that starts just below GameData, like a MODEL texture URL)* of a text file that contains a complete screen definition. It must include a file extension if your file has one. Avoid using ".cfg", because KSP will want to load them and might not like what it finds inside. Example: `page1 = MyModGamedataDirectory/Screens/ThatPage.txt`.
-* A [[Page Handler|Page Handlers]]. `page1 = MyNewPlugin,GiveMeAPage`. Seeing a page defined in this way, the generator will look for a `MODULE { name = MyNewPlugin }` in the same prop as it is, and attempt to call a method named GiveMeAPage in it whenever a page is to be rendered. The string returned will be processed exactly as if it were a page definition file loaded from disk, permitting you to create plugins that generate page definitions on the fly.
-* Directly in the page parameter. Any text that is not understood in one of the above ways will be interpreted as if it were a page definition file. In this case, "**$$$**" will be replaced with a line break. If you wish to use the **{** and **}** format string characters in such a screen definition, you need to replace **{** with **<=** and **}** with **=>**, because KSP mangles them upon reading from prop.cfg files.
+* **button** -- Button transform that will trigger that particular page.
+* **default** -- If this parameter is set to anything, this page will be the one on the screen when the module finishes loading. If you include JSIInternalPersistence module in your prop.cfg for the pod, the page selected afterwards will persist upon reload of the vessel. *(see below)*
 
-Multiple screens in the same IVA will share their computing modules, but this also means that the lowest refreshDataRate among all those given will be used. refreshRate remains individual per monitor.
+You need to have at least one page. If there is a button option, but neither any text nor a background to in the page block, the screen will be blanked when this button is pressed.
+
+#### Page text
+Page text can be defined in one of three ways:
+
+* A [[Page Handler|Page Handlers]]. This is defined by a `PAGEHANDLER{}` block and if found, takes precendence over interpreting the `text` option.
+* A page definition file. The `text` option in the PAGE block is treated as an URL *(in the KSP sense, i.e. that starts just below GameData, like a MODEL texture URL)* of a text file that contains a complete screen definition. It must include a file extension if your file has one. Do not use ".cfg". Example: `text = MyModGamedataDirectory/Screens/ThatPage.txt`.
+* If the above fails, the `text` option is interpreted directly. In this case, "**$$$**" will be replaced with a line break. If you wish to use the **{** and **}** format string characters in such a screen definition, you need to replace **{** with **<=** and **}** with **=>**, because KSP mangles them upon reading from prop.cfg files.
+
+#### Background options
+
+A page background is defined in one of three ways:
+
+* A [[Background Handler|Background Handlers]]. This works just like a Page Handler but the block is named `BACKGROUNDHANDLER{}`.
+* A `cameraTransform` option, this is the name of a transform marking the location of an external camera. *(See [[Setting up cameras]])* If that option is present, an extra option, `fov`, sets the field of view of that camera in degrees.
+* A `textureURL` option. This is a texture URL in the usual KSP sense that will be used as a background for this page, and this page only.
 
 ### JSIInternalPersistence configuration.
 
