@@ -1,18 +1,18 @@
-Page handlers are the recommended way to drive a PropMonitor from a foreign plugin, if only because it's what I'm probably going to use myself if I decide to make an onscreen menu. It has the advantage of letting you make use of the variable processing and you don't need to copy a page of boilerplate either -- instead, you just need an InternalModule with a method that returns a string. That's it. To use one, configure the prop like this:
+Page handlers are the recommended way to drive a PropMonitor from a foreign plugin, if only because it's what I'm using myself. This method has the advantage of letting you make use of the variable processing and you don't need to copy a page of boilerplate either -- instead, you just need an InternalModule with a method that returns a string. That's it. To use one, configure the prop like this:
 
-    page1 = ExamplePageHandler,ExamplePage
+			PAGE
+			{
+				button = ThatButtonTransform
+				PAGEHANDLER
+				{
+					name = YourModuleName
+					method = TheMethodToCall
+				}
+			}
 
-Then make the prop load your module:
+With that configuration, RasterPropMonitor will automatically load your module into the prop, and pass it the entirety of PAGEHANDLER block, so you can use KSPFields as if you were being loaded from a prop.cfg directly. Then, whenever a screen update timer calls for recalculating the page text, it will call the method you gave, and you can return whatever you want.
 
-    MODULE {
-        name = ExamplePageHandler
-    }
-
-With that configuration, RasterPropMonitorGenerator will look inside the prop for a module named "ExamplePageHandler" and attempt to delegate a function call to it's "ExamplePage" method. That method must return a string and take no parameters.
-
-The return string is the entire screen with Environment.NewLine marking the line breaks, and it will be processed exactly like RasterPropMonitorGenerator's own page definition file. Anything that doesn't fit into the screen will be smoothly ignored. 
-
-[An example page handler is included and fully commented.](https://github.com/Mihara/RasterPropMonitor/blob/master/ExamplePageHandler.cs)
+The return string is the entire screen with Environment.NewLine marking the line breaks, and it will be processed exactly like RasterPropMonitor's own page definition file. Anything that doesn't fit into the screen will be smoothly ignored. 
 
 ## Builtin page handlers
 
@@ -26,4 +26,13 @@ This page handler will print the flight log -- the one you see when you press F3
 * **screenHeight** -- Height of the screen in lines.
 * **pageTitle** -- If this option is present, this line will become the page title of the screen, i.e. will be printed on top. Variable processing still applies to it, although if you wish to use curly brackets, *(which you will need to do if you want to use variables)* you need to replace them just like you would replace them when writing a page definition in a prop config file.
 
-The method that returns the page is named ShowLog, i.e. to add it to a page, you need to write `page1 = JSIFlightLog,ShowLog`.
+The method that returns the page is named ShowLog, i.e. to add it to a page, you need to use:
+
+				PAGEHANDLER
+				{
+					name = JSIFlightLog
+					method = ShowLog
+					pageTitle = ========== Flight Log ==========
+					screenWidth = 32
+					screenHeight = 8
+				}
