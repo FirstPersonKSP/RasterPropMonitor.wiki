@@ -37,7 +37,7 @@ You need to have at least one page. There is no hard limit to the number of page
 Page text can be defined in one of three ways:
 
 * A [[Page Handler|Page Handlers]]. This is defined by a **PAGEHANDLER{}** block and if found, takes precedence over interpreting the `text` option.
-* A page definition file. The **text** option in the PAGE block is treated as an URL *(in the KSP sense, i.e. that starts just below GameData, like a MODEL texture URL)* of a text file that contains a complete screen definition. It must include a file extension if your file has one. Do not use ".cfg", KSP doesn't like it. Example: `text = MyModGamedataDirectory/Screens/ThatPage.txt`.
+* A [[page definition file|Writing page definition files]]. The **text** option in the PAGE block is treated as an URL *(in the KSP sense, i.e. that starts just below GameData, like a MODEL texture URL)* of a text file that contains a complete screen definition. It must include a file extension if your file has one. Do not use ".cfg", KSP doesn't like it. Example: `text = MyModGamedataDirectory/Screens/ThatPage.txt`.
 * If the above fails, the **text** option is interpreted directly. In this case, "**$$$**" will be replaced with a line break. If you wish to use the **{** and **}** format string characters in such a screen definition, you need to replace **{** with **<=** and **}** with **=>**, because KSP mangles them upon reading from prop.cfg files.
 
 #### Background options
