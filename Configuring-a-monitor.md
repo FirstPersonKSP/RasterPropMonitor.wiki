@@ -31,7 +31,7 @@ Parameters within the PAGE block are:
 * **button** -- Button transform that will trigger that particular page.
 * **default** -- If this parameter is set to anything, this page will be the one on the screen when the module finishes loading. If you include JSIInternalPersistence module in your prop.cfg for the pod, the page selected afterwards will persist upon reload of the vessel. *(see below)*
 
-You need to have at least one page. If there is a button option, but neither any text nor a background to in the page block, the screen will be blanked when this button is pressed.
+You need to have at least one page. There is no hard limit to the number of pages. If there is a button option, but neither any text nor a background to in the page block, the screen will be blanked when this button is pressed.
 
 #### Page text
 Page text can be defined in one of three ways:
