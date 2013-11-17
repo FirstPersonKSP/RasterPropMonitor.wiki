@@ -46,7 +46,7 @@ A page background is defined in one of three ways:
 
 * A [[Background Handler|Background Handlers]]. This works just like a Page Handler but the block is named **BACKGROUNDHANDLER{}**. It takes precedence over other kinds of background.
 * A **cameraTransform** option, this is the name of a transform marking the location of an external camera. *(See [[Setting up cameras]])* If that option is present, an extra option, **fov**, sets the field of view of that camera in degrees. It takes precedence over a texture URL, which is...
-* A **textureURL** option. This is a texture URL in the usual KSP sense that will be used as a background for this page, and this page only. It will be painted onto the screen in 1:1 pixel mapping.
+* A **textureURL** option. This is a texture URL in the usual KSP sense that will be used as a background for this page, and this page only. It will be painted onto the screen and stretched across the entirety of it.
 
 ### JSIInternalPersistence configuration.
 
