@@ -25,7 +25,7 @@ This background handler might be used to construct a Primary Flight Display, whi
 
 * **drawingLayer** -- There is considerable confusion about which Unity object layers are available to safely use in KSP for a purpose like this. Apparently, 17 is unoccupied, so this is the default. Altering it to something else can produce amusing results or actually be an improvement.
 * **horizonTexture** -- The texture URL for the actual navball. Required parameter.
-* **navBallModel** -- The model URL for the actual navball. Required parameter. You want it to be mapped in such a way that the point marking 0,0,0 on the ball is the one you see if you look from a camera positioned in Z+ direction. You also want it to have a radius of 0.5 units, but how exactly to map a texture is entirely up to you.
+* **navBallModel** -- The model URL for the actual navball. Required parameter. You want it to be mapped in such a way that the point marking 0,0,0 on the ball is the one you see if you look from a camera positioned in Z+ direction. The model needs to have an unlit shader. You also want it to have a radius of 0.5 units, but how exactly to map a texture is entirely up to you.
 * **staticOverlay** -- The texture URL for static overlay elements of the navball assembly -- the 'plane' in the middle and other things. Will be mapped onto a generated square 2x2 units above the center of the navball.
 * **screenAspect** -- The width of the screen divided by it's height. Defaults to 1.35 for historical reasons.
 * **backgroundColor** -- The background color of the screen. Defaults to black, but if you want a clear screen you might want to try 0,0,0,0 instead.
