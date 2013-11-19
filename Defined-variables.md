@@ -118,6 +118,7 @@ None of these parameters know anything about vectors and orientations, mind.
   **TARGETORBPERIOD**,  **TARGETTIMETOPE**,  **TARGETTIMETOAP** -- parameters
   of the target's orbit, if one exists. Same considerations as for the
   vessel's own orbital parameters apply.
+* **TIMETOANWITHTARGET**/**TIMETODNWITHTARGET** -- Time to ascending/descending node with target.
 
 ## Resources
 
