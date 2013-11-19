@@ -14,6 +14,8 @@ With that configuration, RasterPropMonitor will automatically load your module i
 
 The return string is the entire screen with Environment.NewLine marking the line breaks, and it will be processed exactly like RasterPropMonitor's own page definition file. Anything that doesn't fit into the screen will be smoothly ignored. 
 
+There is one optional reserved parameter name: **pageActiveMethod*. This must be the name of a method that returns void and takes a single bool argument. If this option is present, the method with that name will be called whenever the page is activated (with the value of true) and whenever it is deactivated (with the value of false). Your module is active all the time, but only called occasionally -- so if you want to handle events, like mouse clicking on game objects, you might want to limit this to when your page is active.
+
 ## Builtin page handlers
 
 The package comes with built-in page handlers to do things you can't do with page definition files:
