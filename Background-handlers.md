@@ -11,7 +11,7 @@ Background handlers are very much like [[Page handlers]], but instead of a batch
 				}
 			}
 
-The method in question is passed the [RenderTexture](http://docs.unity3d.com/Documentation/ScriptReference/RenderTexture.html) of the screen as it's only parameter, and must return a bool value. It can then draw on that texture, with whatever text is defined for the page being printed over the results afterwards. Upon successful completion it must return true. If it returns false, the page will be cleared to emptyColor. The same **pageActiveMethod** optional parameter as for Page Handlers is also available.
+The method in question is passed the [RenderTexture](http://docs.unity3d.com/Documentation/ScriptReference/RenderTexture.html) of the screen as it's only parameter, and must return a bool value. It can then draw on that texture, with whatever text is defined for the page being printed over the results afterwards. Upon successful completion it must return true. If it returns false, the page will be cleared to emptyColor. The same **pageActiveMethod** optional parameter as for Page Handlers is also available. Notice that one page can have both a page handler and a background handler.
 
 Notice that this happens before any matrix operations on the RenderTexture are performed, so it's the author's responsibility to GL.PushMatrix, GL.PopMatrix and otherwise set it up for whatever they plan to draw on it.
 
@@ -32,7 +32,7 @@ This background handler might be used to construct a Primary Flight Display, whi
 * **backgroundColor** -- The background color of the screen. Defaults to black, but if you want a clear screen you might want to try 0,0,0,0 instead.
 * **ballOpacity** -- The opacity of the ball image. Defaults to 0.8, 1 being the highest.
 * **ballColor** -- Tint color for the ball image, defaults to white.
-* **markerScale** -- Size of individual markers in units. Defaults to 0.1, i.e. 1/10th of the ball's diameter.
+* **markerScale** -- Size of individual markers in units, or rather, distance from the center to the edge. Defaults to 0.1, i.e. 1/10th of the ball's diameter.
 * **progradeColor**, **maneuverColor**, **targetColor**, **normalColor**, **radialColor** -- Colors of the respective markers. Since marker alpha color is used to enable ghosting, alpha in these colors will be ignored.
 * **headingBar** -- Texture URL of the heading bar, i.e. compass. You want it to be a long, thin horizontal ribbon that loops, starts at 0 degrees and covers the entire 360.
 * **headingBarPosition** -- x,y,width,height of the heading bar, in units.
