@@ -10,11 +10,14 @@ Page handlers are the recommended way to drive a PropMonitor from a foreign plug
 				}
 			}
 
-With that configuration, RasterPropMonitor will automatically load your module into the prop, and pass it the entirety of PAGEHANDLER block, so you can use KSPFields as if you were being loaded from a prop.cfg directly. Then, whenever a screen update timer calls for recalculating the page text, it will call the method you gave, and you can return whatever you want.
+With that configuration, RasterPropMonitor will automatically load your module into the prop, and pass it the entirety of PAGEHANDLER block, so you can use KSPFields as if you were being loaded from a prop.cfg directly. Then, whenever a screen update timer calls for recalculating the page text, it will call the method you gave, and you can return whatever you want. 
 
 The return string is the entire screen with Environment.NewLine marking the line breaks, and it will be processed exactly like RasterPropMonitor's own page definition file. Anything that doesn't fit into the screen will be smoothly ignored. 
 
-There is one optional reserved parameter name: **pageActiveMethod**. This must be the name of a method that returns void and takes a single bool argument. If this option is present, the method with that name will be called whenever the page is activated (with the value of true) and whenever it is deactivated (with the value of false). Your module is active all the time, but only called occasionally -- so if you want to handle events, like mouse clicking on game objects, you might want to limit this to when your page is active.
+There is some optional configuration based on those parameter names, these don't have to be present or handled:
+
+* **pageActiveMethod** -- This must be the name of a method that returns void and takes a single bool argument. If this option is present, the method with that name will be called whenever the page is activated (with the value of true) and whenever it is deactivated (with the value of false). Your module is active all the time, but only called occasionally -- so if you want to handle extra special events or suspend processing when your page is not active, this is the way to do it.
+* **buttonClickMethod** -- This must be the name of a method that returns void and takes a single int argument. If the monitor has any *globalButtons* defined, these will be handled by the monitor, and the number of button in the list of globalButtons will be passed to your buttonClickMethod so you can act upon it. It's recommended to keep which button is understood as what configurable.
 
 ## Builtin page handlers
 
