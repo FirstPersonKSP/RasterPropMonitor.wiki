@@ -47,6 +47,7 @@ interpolating the animation given between a minimum and a maximum value accordin
 to the output of a variable. The variables are [[the same as for the RasterPropMonitor|Defined variables]], though keep in mind that you can't use those that are returned as strings.
 
 * **animationName** -- Name of the animation.
+* **reverse** -- A boolean. If true, the animation will be reversed.
 * **refreshRate** -- Update the state of the prop once this number of frames.
 * **scale** -- <*VARIABLE*|*float value*>, <*VARIABLE*|*float value*> -- the first
   variable or value corresponds to the first frame of the animation, second variable
@@ -59,13 +60,27 @@ For example, to drive a fuel gauge, you give it `scale = 0,FUELMAX` and
 
 #### Threshold mode
 
-Threshold mode of the variable animator module is initiated when the *threshold* parameter is present. In threshold mode, animation does not smoothly interpolate between states, but instead flips instantly to the first and the last frame. Extra configuration parameters:
+Threshold mode of the variable animator module is initiated when the *threshold* parameter is present. In threshold mode, animation does not smoothly interpolate between states, but instead flips instantly between the first and the last frame. Extra configuration parameters:
 
-* **threshold** --
-* **alarmSound** --
-* **alarmSoundVolume** --
-* **alarmSoundLooping** -- A boolean. True if the alarm should loop when it's triggered.
-* **alarmShutdownButton** -- The name of a collider clicking which with a mouse will stop the sound alarm. Stopping the sound will have no effect onf
+* **threshold** -- \<*minimum*>,\<*maximum*> -- If this parameter is present, threshold mode is enabled. The variable is scaled in between the minimum (0) and maximum (1) of the scale. If it falls within the threshold range, the animation is immediately flipped to the end and the alarm, if any, is triggered, otherwise, it's kept at start.
+* **alarmSound** -- A sound URL. If present, this sound will start playing when the threshold is entered.
+* **alarmSoundVolume** -- Sound volume. Defaults to 0.5.
+* **alarmSoundLooping** -- A boolean. True if the alarm should loop when it's triggered. Defaults to false.
+* **alarmShutdownButton** -- The name of a collider clicking which with a mouse will stop the sound alarm. Stopping the sound will have no effect on the state of the animation.
+
+For example, this will create a "low fuel" alarm light that will engage when you drop to 10% of total fuel capacity and play a looping alarm sound, which will be stopped when the user clicks it:
+
+	MODULE 
+	{
+		name = JSIVariableAnimator
+		animationName = LightThatButton
+		variableName = FUEL
+		scale = 0,FUELMAX
+		threshold = 0.0,0.1
+		alarmSound = MyPropLocation/AnnoyingSound
+		alarmSoundLoop = true
+		alarmShutdownButton = FuelButtonCollider
+	}
 
 ### JSIExternalCameraSelector
 
