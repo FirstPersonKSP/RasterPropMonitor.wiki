@@ -11,7 +11,7 @@ Background handlers are very much like [[Page handlers]], but instead of a batch
 				}
 			}
 
-The method in question is passed the [RenderTexture](http://docs.unity3d.com/Documentation/ScriptReference/RenderTexture.html) of the screen as it's only parameter, and must return a bool value. It can then draw on that texture, with whatever text is defined for the page being printed over the results afterwards. Upon successful completion it must return true. If it returns false, the page will be cleared to emptyColor. The same **pageActiveMethod** optional parameter as for Page Handlers is also available. Notice that one page can have both a page handler and a background handler.
+The method in question is passed the [RenderTexture](http://docs.unity3d.com/Documentation/ScriptReference/RenderTexture.html) of the screen as it's only parameter, and must return a bool value. It can then draw on that texture, with whatever text is defined for the page being printed over the results afterwards. Upon successful completion it must return true. If it returns false, the page will be cleared to emptyColor. The same optional parameters as for Page Handlers regarding pageActiveMethod and buttonClickMethod are also available. Notice that one page can have both a page handler and a background handler, and in case of a buttonClickMethod, both handlers will receive a button press. Notice also that while the same plugin can be both a page handler and a background handler, two separate copies will be loaded in the same page.
 
 Notice that this happens before any matrix operations on the RenderTexture are performed, so it's the author's responsibility to GL.PushMatrix, GL.PopMatrix and otherwise set it up for whatever they plan to draw on it.
 
