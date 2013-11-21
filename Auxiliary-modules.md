@@ -57,6 +57,16 @@ to the output of a variable. The variables are [[the same as for the RasterPropM
 For example, to drive a fuel gauge, you give it `scale = 0,FUELMAX` and
 `variableName = FUEL`.
 
+#### Threshold mode
+
+Threshold mode of the variable animator module is initiated when the *threshold* parameter is present. In threshold mode, animation does not smoothly interpolate between states, but instead flips instantly to the first and the last frame. Extra configuration parameters:
+
+* **threshold** --
+* **alarmSound** --
+* **alarmSoundVolume** --
+* **alarmSoundLooping** -- A boolean. True if the alarm should loop when it's triggered.
+* **alarmShutdownButton** -- The name of a collider clicking which with a mouse will stop the sound alarm. Stopping the sound will have no effect onf
+
 ### JSIExternalCameraSelector
 
 It may often be desirable to provide the user with an option to place a camera elsewhere on the vessel, but then you have to provide a part for it, since cameras require a named transform to work from. If you want to have a lot of cameras, as many people seem to prefer, it would require creating lots of parts with individual models, which feels like kind of a waste. This *PartModule* permits the user to switch the camera ID between a set of predefined names by right-clicking the camera part itself. The selected IDs will persist.
@@ -68,3 +78,10 @@ To work, the module requires the camera object to have a named transform which h
 * **maximum** -- Maximum camera ID the user will be permitted, defaults to 8.
 
 The generated camera names will have the form *\<cameraIDPrefix>\<number>*, camera numbering starts with 1, so on the first launch of the vessel the camera will by default be named "ExtCam1" and allow switching all the way up to "ExtCam8". You probably want to have your own name prefix. At the moment, one cannot select a camera name during vessel construction, but I'll see what I can do about it later.
+
+### JSIInternalBackgroundNoise
+
+This module will attach a looping sound to the IVA, which will play a background looping noise. It's an InternalModule and it goes into *internal.cfg*
+
+* **soundURL** -- URL of the sound loop to play. Beware of using loops that are too big, as all such sounds are kept in memory.
+* **soundVolume** -- Volume to play the background sound at. Defaults to 0.1.
