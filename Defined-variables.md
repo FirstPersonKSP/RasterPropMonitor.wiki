@@ -131,6 +131,7 @@ talk about it.
 * **FUEL**, **FUELMAX** -- Same for LiquidFuel
 * **OXIDIZER**, **OXIDIZERMAX** -- Same for Oxidizer
 * **MONOPROP**, **MONOPROPMAX** -- Same for MonoPropellant
+* **RSINTAKEAIR**, **RSINTAKEAIRMAX** -- Same for IntakeAir just in case you find a proper good use for it.
 * **XENON**, **XENONMAX** -- Same for XenonGas
 
 Some mod resources are also available by name:
