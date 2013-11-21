@@ -13,6 +13,8 @@ There's one more module you will need, **JSIInternalPersistence**. Notice that i
 * **fontLetterWidth**/**fontLetterHeight** -- Width and height of a font cell in pixels. Letters are printed on the screen in pixel-perfect mapping, so one pixel of a font texture will always correspond to one pixel of the generated screen texture -- as a result, you can have less characters in a line than would fit into screenPixelWidth, but can't have more.
 * **cameraAspect** -- Aspect ratio of the camera images when this screen will be used to show them. *(See [[Setting up cameras]])*
 * **globalButtons** -- A comma-separated list of button transforms. Empty by default, this option is only relevant when you use [[Page handlers]] or [[Background handlers]].
+* **buttonClickSound** -- An URL (in the KSP sense) of a sound file that will be played whenever the user clicks a button. Empty by default, optional.
+* **buttonClickVolume** -- Volume of the button click, defaults to 0.5. 
 * **refreshDrawRate**,**refreshTextRate**,**refreshDataRate** -- The three different refresh rates for the monitor, expressed in number of frames that will be skipped before the specified refresh occurs. *Draw* is how often the screen will be repainted -- any background, including a camera, will be repainted that often. *Text* is how often a page definition will be reassembled into actual characters. *Data* is how often certain more resource-intensive data collection operations will run.
 
 Multiple screens in the same IVA will share their computing modules, but this also means that the lowest refreshTextRate and refreshDataRate among all those given will be used when computing variables. refreshDrawRate remains individual per monitor.
