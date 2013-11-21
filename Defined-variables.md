@@ -43,9 +43,9 @@ None of these parameters know anything about vectors and orientations, mind.
 * **MAXACCEL** -- Maximum acceleration in m/s^2
 * **GFORCE** -- G forces being experienced by the vessel in g.
 
-## State of control inputs.
+## State of control inputs
 
-* **THROTTLE** -- Current state of the engine throttle, a number from 0 to 1.
+* **THROTTLE** -- Current state of the engine throttle, a number from 0 to 1. All others range from -1 to 1:
 * **STICKPITCH**, **STICKROLL**, **STICKYAW** -- Current state of the orientation input.
 * **STICKPITCHTRIM**, **STICKROLLTRIM**, **STICKYAWTRIM** -- Current state of orientation trimmers -
 * **STICKRCSX**, **STICKRCSY**, **STICKRCSZ** -- Current state of RCS input.
