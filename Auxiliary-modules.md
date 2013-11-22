@@ -49,10 +49,7 @@ to the output of a variable. The variables are [[the same as for the RasterPropM
 * **animationName** -- Name of the animation.
 * **reverse** -- A boolean. If true, the animation will be reversed.
 * **refreshRate** -- Update the state of the prop once this number of frames.
-* **scale** -- <*VARIABLE*|*float value*>, <*VARIABLE*|*float value*> -- the first
-  variable or value corresponds to the first frame of the animation, second variable
-  or value corresponds to the last frame. If you wish to animate in reverse, just swap
-  them.
+* **scale** -- <*VARIABLE*|*float value*>, <*VARIABLE*|*float value*> -- the first variable or value corresponds to the first frame of the animation, second variable or value corresponds to the last frame. 
 * **variableName** -- Name of the driving variable.
 
 For example, to drive a fuel gauge, you give it `scale = 0,FUELMAX` and
