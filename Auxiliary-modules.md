@@ -57,13 +57,13 @@ For example, to drive a fuel gauge, you give it `scale = 0,FUELMAX` and
 
 #### Threshold mode
 
-Threshold mode of the variable animator module is initiated when the *threshold* parameter is present. In threshold mode, animation does not smoothly interpolate between states, but instead flips instantly between the first and the last frame. Extra configuration parameters:
+Threshold mode of the variable animator module is initiated when the *threshold* parameter is present. In threshold mode, animation does not smoothly interpolate between states, but instead flips instantly between the first and the last frame. Extra configuration parameters available only in threshold mode:
 
-* **threshold** -- \<*minimum*>,\<*maximum*> -- If this parameter is present, threshold mode is enabled. The variable is scaled in between the minimum (0) and maximum (1) of the scale. If it falls within the threshold range, the animation is immediately flipped to the end and the alarm, if any, is triggered, otherwise, it's kept at start.
+* **threshold** -- \<*minimum*>,\<*maximum*> -- If this parameter is present, threshold mode is enabled. The variable is scaled in between the minimum (0) and maximum (1) of the scale. If it falls within the range given as the threshold after that, the animation is immediately flipped to the end and the alarm, if any, is triggered. Otherwise, it's kept at start.
 * **alarmSound** -- A sound URL. If present, this sound will start playing when the threshold is entered.
 * **alarmSoundVolume** -- Sound volume. Defaults to 0.5.
 * **alarmSoundLooping** -- A boolean. True if the alarm should loop when it's triggered. Defaults to false.
-* **alarmShutdownButton** -- The name of a collider clicking which with a mouse will stop the sound alarm. Stopping the sound will have no effect on the state of the animation.
+* **alarmShutdownButton** -- The name of a collider clicking which with a mouse will stop the sound alarm. Stopping the sound will have no effect on the state of the animation. If the variable isn't present, there will be no way to stop the alarm.
 
 For example, this will create a "low fuel" alarm light that will engage when you drop to 10% of total fuel capacity and play a looping alarm sound, which will be stopped when the user clicks it:
 
