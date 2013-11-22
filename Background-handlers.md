@@ -39,6 +39,7 @@ This background handler might be used to construct a Primary Flight Display, whi
 * **headingBar** -- Texture URL of the heading bar, i.e. compass. You want it to be a long, thin horizontal ribbon that loops, starts at 0 degrees and covers the entire 360.
 * **headingBarPosition** -- x,y,width,height of the heading bar, in units.
 * **headingSpan** -- How much of the heading texture should be visible on the heading bar at any given time. Defaults to 0.25.
+* **headingAboveOverlay** -- If set to true, heading bar will be drawn above the overlay texture, otherwise below.
 * **cameraSpan** -- How much of the entire assembly the camera will see. Defaults to 1, i.e. one unit up from zero and one unit down.
 * **cameraShift** -- How far offset from the center of the ball the camera should be, a 2-dimensional vector. Moving the camera to -1,0 will mean the assembly shifts half of the screen's height to the right.
 
