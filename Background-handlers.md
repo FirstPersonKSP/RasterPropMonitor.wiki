@@ -15,7 +15,7 @@ The method in question is passed the [RenderTexture](http://docs.unity3d.com/Doc
 
 Notice that this happens before any matrix operations on the RenderTexture are performed, so it's the author's responsibility to GL.PushMatrix, GL.PopMatrix and otherwise set it up for whatever they plan to draw on it.
 
-The same optional parameters as for Page Handlers regarding pageActiveMethod and buttonClickMethod are also available. Notice that one page can have both a page handler and a background handler, and in case of a buttonClickMethod, both handlers will receive a button press. Notice also that while the same plugin can be both a page handler and a background handler, two separate copies will be loaded in the same page.
+The same optional parameters as for Page Handlers regarding pageActiveMethod and buttonClickMethod as well as the multiHandler are also available. Notice that one page can have both a page handler and a background handler, and in case of a buttonClickMethod, both handlers will receive a button press. Notice also that while the same plugin can be both a page handler and a background handler, two separate copies will be loaded in the same page unless the multiHandler option is used.
 
 ## Builtin background handlers
 
