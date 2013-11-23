@@ -22,6 +22,7 @@ I don't need to write more than a page of code to acquire it.
 
 * **ALTITUDE** -- Altitude above sea level in meters.
 * **RADARALT** -- Altitude above the ground in meters.
+* **ALTITUDEBOTTOM** -- Altitude above the ground from the currently lowest point of the ship, i.e. landing legs. Considered equal to RADARALT for all altitudes above 500 meters to save on processing, so direct display of this value is not recommended -- a VariableAnimator toggle light is a better idea.
 
 ## Masses
 
