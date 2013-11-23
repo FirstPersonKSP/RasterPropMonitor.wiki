@@ -5,7 +5,7 @@ There's one more module you will need, **JSIInternalPersistence**. Notice that i
 ### RasterPropMonitor configuration
 
 * **screenTransform** -- the name of the screen object.
-* **textureLayerID** -- Unity name of a texture ID in the object's material that the screen will be printed on. Defaults to "_MainTex". KSP shaders also have "_BumpMap" and "_Emissive".
+* **textureLayerID** -- Unity name of a texture ID in the object's material that the screen will be printed on. Defaults to "\_MainTex". KSP shaders also have "\_BumpMap" and "\_Emissive".
 * **fontTransform** -- Where to get the font bitmap. You can either place a texture somewhere in GameData and refer to it exactly like you would in a MODEL configuration node *(KSP reads in everything that looks like a texture and is stored outside of a PluginData directory, and assigns it an URL)* or put the texture on a model transform and give the name of that transform. 
 * **emptyColor** -- R,G,B,A of a color that will be used to blank out the screen between refreshes. The values are floats, so '1' is what most people would call a '255'.
 * **screenWidth**/**screenHeight** -- Number of characters in a line and number of lines.
