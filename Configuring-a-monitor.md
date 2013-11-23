@@ -2,7 +2,7 @@ Monitors are created by adding a **RasterPropMonitor** into the prop.cfg for the
 
 There's one more module you will need, **JSIInternalPersistence**. Notice that it's a *PartModule*, not an *InternalModule*, and requires no configuration. You just need to add it to the *pod* that will be hosting your IVA so that it can remember the currently active page between vessel switches.
 
-**WARNING:** The configuration relies heavily on direct texture URLs. Remember that in all cases, path names must use **/** slashes, and not the other kind. Forgetting that can produce hard to debug configuration errors.
+**WARNING:** The configuration relies heavily on direct texture URLs. Remember that in all cases, path names must use "**/**" slashes, and not the other kind. Forgetting that can produce hard to debug configuration errors.
 
 ### RasterPropMonitor configuration
 
