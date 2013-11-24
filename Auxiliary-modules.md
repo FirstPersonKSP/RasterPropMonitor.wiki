@@ -91,6 +91,8 @@ To work, the module requires the camera object to have a named transform which h
 
 The generated camera names will have the form *\<cameraIDPrefix>\<number>*, camera numbering starts with 1, so on the first launch of the vessel the camera will by default be named "ExtCam1" and allow switching all the way up to "ExtCam8". You probably want to have your own name prefix. At the moment, one cannot select a camera name during vessel construction, but I'll see what I can do about it later.
 
+In editor, the part with this module enabled will display a light cone indicating the general direction of what it will be seeing, with the default field of view angle of 60 degrees. Pressing space in editor while the mouse pointer is over the camera will increment it's ID by one, allowing the user to preselect camera IDs while building.
+
 ### JSIInternalBackgroundNoise
 
 This module will attach a looping sound to the IVA, which will play a background looping noise. It's an InternalModule and it goes into *internal.cfg*
