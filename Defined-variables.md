@@ -146,6 +146,7 @@ Some mod resources are also available by name:
 * **KETHANE**, **KETHANEMAX** -- obvious.
 * **MFLH2**, **MFLH2MAX**, **MFLOX**,	**MFLOXMAX**, **MFN2O4**, **MFN2O4MAX**, **MFMMH**, **MFMMHMAX**, **MFAEROZINE**, **MFAEROZINEMAX**, **MFUDMH**, **MFUDMHMAX**, **MFHYDRAZINE**, **MFHYDRAZINEMAX**, **MFMETHANE**, **MFMETHANEMAX**, **MFNUCLEARFUEL**, **MFNUCLEARFUELMAX**, **MFNUCLEARWASTE**, **MFNUCLEARWASTEMAX**. -- Real Fuels from ModularFuels mod. If you use it, you should easily guess which one is which.
 * **LSFOOD**, **LSWATER**, **LSOXYGEN**, **LSCO2**, **LSWASTE**, **LSWASTEWATER** -- Resource names common to TAC and Ioncross life support systems.
+* **ABLATIVESHIELD** -- Ablative shielding of Deadly Reentry.
 
 An alphabetically sorted list of all resources present in the craft is available as well:
 
