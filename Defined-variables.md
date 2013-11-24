@@ -164,5 +164,6 @@ sorted list.
 * **TIMETOIMPACTSECS** -- Same, but in raw seconds, returns -1 if you aren't falling down yet.
 * **SITUATION** -- Current vessel situation, i.e "flying", "orbiting", etc. A predefined string.
 * **RANDOM** -- A random number between 0 and 1. Useless on itself but may be interesting when used as an input to JSIVariableAnimator.
+* **PODTEMPERATURE** -- The temperature of the exterior of the pod in some arbitrary units. Units become less arbitrary when using Deadly Reentry.
 
 Whew, that's about all of them.
