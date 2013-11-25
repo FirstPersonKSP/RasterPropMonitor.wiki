@@ -18,7 +18,7 @@ There's one more module you will need, **JSIInternalPersistence**. Notice that i
 * **buttonClickSound** -- An URL (in the KSP sense) of a sound file that will be played whenever the user clicks a button. Empty by default, optional.
 * **buttonClickVolume** -- Volume of the button click, defaults to 0.5. 
 * **refreshDrawRate**,**refreshTextRate**,**refreshDataRate** -- The three different refresh rates for the monitor, expressed in number of frames that will be skipped before the specified refresh occurs. *Draw* is how often the screen will be repainted -- any background, including a camera, will be repainted that often. *Text* is how often a page definition will be reassembled into actual characters. *Data* is how often certain more resource-intensive data collection operations will run.
-* **needsElectricCharge** -- Boolean, defaults to true. RasterPropMonitor does not actually consume electric charge *(if you feel it is warranted, you can just add the power consumption to ModuleCommand of your pod)* but if this variable is true, all the monitors will go blank when no power is available.
+* **needsElectricCharge** -- Boolean, defaults to true. RasterPropMonitor does not actually consume electric charge *(if you feel it is warranted, you can just add the power consumption to ModuleCommand of your pod)* but if this variable is true, the monitor will go blank when no power is available.
 
 Multiple screens in the same IVA will share their computing modules, but this also means that the lowest refreshTextRate and refreshDataRate among all those given will be used when computing variables. refreshDrawRate remains individual per monitor.
 
