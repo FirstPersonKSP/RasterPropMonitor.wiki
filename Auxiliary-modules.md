@@ -26,6 +26,7 @@ A function is included to enable and disable a light on the internal model, so y
 * **internalLightName** -- name of the internal light to toggle, if needed. All lights sharing the same name will toggle at once.
 * **switchSound** -- An URL (in the KSP sense) of a sound file that will be played whenever the user flicks the switch or presses a button. By default uses a Squad-supplied switch sound (in Squad/Sounds) -- if you wish to disable it, put this variable into the config and keep it empty.
 * **switchSoundVolume** -- Volume of the switch sound, defaults to 0.5. 
+* **needsElectricCharge** -- Boolean, defaults to true. If the switch toggles an internal light source, it will check for the presence of electric charge on the vessel *(but not consume any)*. If there's no electric charge, internal lights will go out. No such checks will be performed if this variable is false.
   
 ### JSIPropTextureShift
 
