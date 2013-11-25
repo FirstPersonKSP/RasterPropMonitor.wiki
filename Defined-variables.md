@@ -43,6 +43,7 @@ None of these parameters know anything about vectors and orientations, mind.
 * **ACCEL** -- Current acceleration in m/s^2
 * **MAXACCEL** -- Maximum acceleration in m/s^2
 * **GFORCE** -- G forces being experienced by the vessel in g.
+* **REALISP** -- Actual combined ISP of all currently enabled engines.
 
 ## State of control inputs
 
@@ -141,9 +142,9 @@ Some mod resources are also available by name:
 
 * **KETHANE**, **KETHANEMAX** -- obvious.
 * **MFLH2**, **MFLH2MAX**, **MFLOX**,	**MFLOXMAX**, **MFN2O4**, **MFN2O4MAX**, **MFMMH**, **MFMMHMAX**, **MFAEROZINE**, **MFAEROZINEMAX**, **MFUDMH**, **MFUDMHMAX**, **MFHYDRAZINE**, **MFHYDRAZINEMAX**, **MFMETHANE**, **MFMETHANEMAX**, **MFNUCLEARFUEL**, **MFNUCLEARFUELMAX**, **MFNUCLEARWASTE**, **MFNUCLEARWASTEMAX**. -- Real Fuels from ModularFuels mod. If you use it, you should easily guess which one is which.
-* **LSFOOD**, **LSWATER**, **LSOXYGEN**, **LSCO2**, **LSWASTE**, **LSWASTEWATER** -- Resource names common to TAC and Ioncross life support systems.
-* **ECLSSCO2**, **ECLSSO2C** -- ECLSS for some reason uses it's own resource names.
-* **ABLATIVESHIELD** -- Ablative shielding of Deadly Reentry.
+* **LSFOOD**, **LSFOODMAX**, **LSWATER**, **LSWATERMAX**, **LSOXYGEN**, **LSOXYGENMAX**, **LSCO2**, **LSCO2MAX**, **LSWASTE**, **LSWASTEMAX**, **LSWASTEWATER**, **LSWASTEWATERMAX** -- Resource names common to TAC and Ioncross life support systems.
+* **ECLSSCO2**, **ECLSSCO2MAX**, **ECLSSO2C**, **ECLSSO2CMAX** -- ECLSS for some reason uses it's own resource names.
+* **ABLATIVESHIELD**, **ABLATIVESHIELDMAX** -- Ablative shielding of Deadly Reentry.
 
 An alphabetically sorted list of all resources present in the craft is available as well:
 
