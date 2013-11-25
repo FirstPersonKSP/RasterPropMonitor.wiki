@@ -100,6 +100,7 @@ This module will attach a looping sound to the IVA, which will play a background
 
 * **soundURL** -- URL of the sound loop to play. Beware of using loops that are too big, as all such sounds are kept in memory.
 * **soundVolume** -- Volume to play the background sound at. Defaults to 0.1.
+* **needsElectricCharge** -- Boolean, defaults to true. If true, will stop the background hum if the capsule runs out of electric charge.
 
 ### JSIVariableLabel
 
