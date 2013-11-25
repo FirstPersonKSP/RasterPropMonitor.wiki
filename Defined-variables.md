@@ -54,13 +54,9 @@ None of these parameters know anything about vectors and orientations, mind.
 ## Maneuver node
 
 * **MNODEEXISTS** -- Returns 1 if a maneuver node exists. -1 otherwise.
-* **MNODETIME** -- time until/after the current maneuver node. Due to
-  peculiarities of Kerbal calendar this, as well as other timespans, is
-  returned as a pre-formatted string in the vein of
-  `<sign><number of whole years>:<number of whole days>:<hours>:<minutes>:<seconds>.<10ths of a second>`
-  MNODETIME and TIMETOPE/TARGETTIMETOPE are the only ones that come
-  with a sign.
+* **MNODETIME** -- time until/after the current maneuver node. Due to peculiarities of Kerbal calendar this, as well as other timespans, is returned as a pre-formatted string in the vein of `<sign><number of whole years>:<number of whole days>:<hours>:<minutes>:<seconds>.<10ths of a second>` MNODETIME and TIMETOPE/TARGETTIMETOPE are the only ones that come with a sign.
 * **MNODEDV** -- Delta V remaining in the current maneuver node.
+* **MNODEBURNTIME** -- A very rough estimation of the expected time required to complete the burn.
 
 ## Orbit parameters
 
