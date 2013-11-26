@@ -1,6 +1,6 @@
 Page handlers are the recommended way to drive a PropMonitor from a foreign plugin, if only because it's what I'm using myself. The problem with integrating multiple plugins in KSP is that while normally, you would just reference a plugin and call it's member classes directly, KSP plugin loader will reject your plugin upon loading if the referenced plugin is not already in memory. You can ensure your plugin loads later than the plugin you're referencing, because KSP loads them in alphabetical order, but then, if the referenced plugin is not present, yours won't load at all anyway, which is in many situations unacceptable. This problem can be solved using reflection and delegate functions, but the solution is quite cumbersome.
 
-With this in mind, I've tried to create a plugin system where the plugin writer doesn't have to think about this at all. To make a RasterPropMonitor page handler, you just need to make an InternalModule with an extra public method that returns a string. That's it. To use one, configure the prop like this:
+With this in mind, I've tried to create a plugin system where the plugin writer doesn't have to think about this at all. To make a RasterPropMonitor page handler, you just need to make an InternalModule with an extra public method that takes two int arguments and returns a string. That's it. To use one, configure the prop like this:
 
 			PAGE
 			{
@@ -12,7 +12,7 @@ With this in mind, I've tried to create a plugin system where the plugin writer 
 				}
 			}
 
-With that configuration, RasterPropMonitor will automatically load your module into the prop, and pass it the entirety of PAGEHANDLER block, so you can load the variables from there as KSPFields, as if you were being loaded from a prop.cfg directly. Then, whenever a screen update timer calls for recalculating the page text, it will call the method you gave, and you can return whatever text you want. 
+With that configuration, RasterPropMonitor will automatically load your module into the prop, and pass it the entirety of PAGEHANDLER block, so you can load the variables from there as KSPFields, as if you were being loaded from a prop.cfg directly. Then, whenever a screen update timer calls for recalculating the page text, it will call the method you gave, and you can return whatever text you want. The int arguments are the screen width and height in characters respectively.
 
 The return string is the entire screen with Environment.NewLine marking the line breaks, and it will be processed exactly like RasterPropMonitor's own page definition file. Anything that doesn't fit into the screen will be smoothly ignored. 
 
@@ -30,8 +30,6 @@ The package comes with built-in page handlers to do things you can't do with pag
 
 This page handler will print the flight log -- the one you see when you press F3 in flight -- to a screen in real time. There are no options to scroll up, and it's pretty basic, but it might spice up your IVA. Configuration options:
 
-* **screenWidth** -- Width of the screen in letters.
-* **screenHeight** -- Height of the screen in lines.
 * **pageTitle** -- If this option is present, this line will become the page title of the screen, i.e. will be printed on top. Variable processing still applies to it, although if you wish to use curly brackets, *(which you will need to do if you want to use variables)* you need to replace them just like you would replace them when writing a page definition in a prop config file.
 
 The method that returns the page is named ShowLog, i.e. to add it to a page, you need to use:
