@@ -5,8 +5,7 @@ Beyond the major piece of this kit, the monitor itself, the plugin also contains
 **Problem**: You wish to use an InternalCameraSwitch for docking, now that
 you have that nice monitor to help you with aligning. To activate this camera,
 you need to doubleclick on something. Unfortunately, doubleclick resets your
-target, and you can't doubleclick again to re-target, since the camera
-switched to by InternalCameraSwitch won't let you.
+target, and you can't doubleclick again to re-target, since the internal cameras won't let you.
 
 **Solution**: Insert `MODULE { name = InternalCameraTargetHelper }` into your
 internal.cfg. Problem gone. :) It will keep track of your target and restore it
