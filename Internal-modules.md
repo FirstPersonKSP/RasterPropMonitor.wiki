@@ -26,4 +26,4 @@ There is no way to change the default field of view in IVA anywhere that I could
 
 * **fov** -- the new base field of view to set. Notice that zooming in and out inside the IVA will still change this field of view.
 
-The default FOV is 60. Once again, don't overdo it and change it too much, as apparently, zoom in and out is computed based on that FOV. Notice that this will affect all cameras within the IVA.
+The default FOV is 60. Once again, don't overdo it and change it too much, as apparently, zoom in and out is computed based on that FOV. Notice that this will affect all cameras within the IVA, i.e. those placed using InternalCameraSwitch will also have this FOV.
