@@ -19,3 +19,9 @@ This module will attach a looping sound to the IVA, which will play a background
 * **soundURL** -- URL of the sound loop to play. Beware of using loops that are too big, as all such sounds are kept in memory.
 * **soundVolume** -- Volume to play the background sound at. Defaults to 0.1.
 * **needsElectricCharge** -- Boolean, defaults to true. If true, will stop the background hum if the capsule runs out of electric charge.
+
+### JSISetInternalCameraFOV
+
+There is no way to change the default field of view in IVA anywhere that I could find. This module will take care of this problem. There is only one parameter to configure:
+
+* **fov** -- the new base field of view to set. Notice that zooming in and out inside the IVA will still change this field of view.
