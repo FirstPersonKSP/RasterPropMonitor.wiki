@@ -18,4 +18,7 @@ this way at least avoids the dll conflicts.
 * [[Setting up cameras]]
 * [[Configuring a monitor]]
 * [[Writing page definition files]]
-* [[Auxiliary modules]]
+* Auxiliary modules:
+  * [[Internal modules]]
+  * [[Prop modules]]
+  * [[Part modules]]
