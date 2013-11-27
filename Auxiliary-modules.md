@@ -1,16 +1,3 @@
-Beyond the major piece of this kit, the monitor itself, the plugin also contains a few other helpful modules to make creating a detailed IVA easier that are in one way or another subtly related to the rest of them. Unless otherwise stated, they're all InternalModules and can't be used for regular parts, they go into prop.cfg.
-
-### InternalCameraTargetHelper
-
-**Problem**: You wish to use an InternalCameraSwitch for docking, now that
-you have that nice monitor to help you with aligning. To activate this camera,
-you need to doubleclick on something. Unfortunately, doubleclick resets your
-target, and you can't doubleclick again to re-target, since the camera
-switched to by InternalCameraSwitch won't let you.
-
-**Solution**: Insert `MODULE { name = InternalCameraTargetHelper }` into your
-internal.cfg. Problem gone. :) It will keep track of your target and restore it
-upon switching the camera in this fashion.
 
 ### JSIActionGroupSwitch
 
@@ -94,13 +81,6 @@ The generated camera names will have the form *\<cameraIDPrefix>\<number>*, came
 
 In editor, the part with this module enabled will display a light cone indicating the general direction of what it will be seeing, with the default field of view angle of 60 degrees. Pressing space in editor while the mouse pointer is over the camera will increment it's ID by one, allowing the user to preselect camera IDs while building. Holding down U *(or whatever the light toggle button is mapped to)* will display the field of view of all cameras at once.
 
-### JSIInternalBackgroundNoise
-
-This module will attach a looping sound to the IVA, which will play a background looping noise. It's an InternalModule and it goes into *internal.cfg*
-
-* **soundURL** -- URL of the sound loop to play. Beware of using loops that are too big, as all such sounds are kept in memory.
-* **soundVolume** -- Volume to play the background sound at. Defaults to 0.1.
-* **needsElectricCharge** -- Boolean, defaults to true. If true, will stop the background hum if the capsule runs out of electric charge.
 
 ### JSIVariableLabel
 
