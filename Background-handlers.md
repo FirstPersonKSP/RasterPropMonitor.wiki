@@ -21,7 +21,7 @@ The same optional parameters as for Page Handlers regarding pageActiveMethod and
 
 ### JSIPrimaryFlightDisplay
 
-This background handler might be used to construct a Primary Flight Display, which is *mostly* a flat representation of the stock navball with extra bells and whistles. This is accomplished by placing a real model into the scene and taking pictures of it with a camera, which involved far more dirty hacks than I would like, but looks very neat.
+This background handler might be used to construct a Primary Flight Display, which is *mostly* a flat representation of a stock-like navball with extra bells and whistles. This is accomplished by placing a real model into the scene and taking pictures of it with a camera, which involved far more dirty hacks than I would like, but looks very neat.
 
 				BACKGROUNDHANDLER
 				{
