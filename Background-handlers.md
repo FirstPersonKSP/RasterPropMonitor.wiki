@@ -17,7 +17,7 @@ Notice that this happens before any matrix operations on the RenderTexture are p
 
 The same optional parameters as for Page Handlers regarding pageActiveMethod and buttonClickMethod as well as the multiHandler are also available. Notice that one page can have both a page handler and a background handler, and in case of a buttonClickMethod and pageActiveMethod, both handlers will receive the method call, unless you pointed those parameters to the same method on the same instance of your module. Notice also that while the same plugin can be both a page handler and a background handler, two separate copies will be loaded in the same page unless the multiHandler option is used.
 
-## Builtin background handlers
+## Included background handlers
 
 So far there's only one, and it's kind of messy, but...
 
@@ -44,3 +44,31 @@ This background handler might be used to construct a Primary Flight Display, whi
 * **cameraShift** -- How far offset from the center of the ball the camera should be, a 2-dimensional vector. Moving the camera to -1,0 will mean the assembly shifts half of the screen's height to the right.
 
 Ooof, I'm not touching quaternions for at least a month after this one.
+
+### JSISCANsatRPM
+
+This is a case of a background handler that interoperates with an alien plugin that I neither wrote nor include in the package. This background handler will access the maps collected by the [SCANsat mapping plugin](http://forum.kerbalspaceprogram.com/threads/55832) and display them, marking them up with icons denoting things of interest. Doing that necessitates directly accessing the SCANsat DLL, without which this module will not load.
+
+Caveats:
+* This is a separate plugin which needs to be loaded at a specific point in plugin loading order to work -- after SCANsat has been loaded. Since KSP loads plugins in alphabetical order of GameData directories, it needs to be in **GameData\SCANsatRPM** -- please keep it there. If you set up a monitor page to use it, and SCANsat is not installed, the monitor will still work, you just won't have anything on the background on the particular page that calls it.
+* SCANsat map drawing routine assumes that pixels are square, i.e. that if your monitor texture is 512x256, the monitor is twice as wide as it is tall when in the IVA itself. Plan accordingly. While it is possible to correct for this during rendering in theory, it turned out to be easier to adjust the screen texture size instead.
+* Map zoom will not persist. Map drawing mode, due to peculiarities of SCANsat internals, will affect every map drawn with SCANsat anywhere, i.e. on the GUI.
+* This module makes use of globalButtons functionality, and is not particularly fun without it, so it is recommended to put it in a monitor that has four of such buttons.
+
+Configuration options:
+
+* **buttonUp** -- Number of the globalButton that will zoom the map out.
+* **buttonDown** -- Number of the globalButton that will zoom the map in.
+* **buttonEnter** -- Number of the globalButton that will switch between relief, slope and biome map drawing modes.
+* **buttonEsc** -- Number of the globalButton that will switch between color and grayscale map drawing modes.
+* **maxZoom** -- Maximum zoom level. The first zoom level will make SCANsat fit the map *width*, rather than height to screen. To adjust for this if you don't have a 2x1 screen, you can use the *zoomModifier* parameter.
+* **zoomModifier** -- Increase this if the first zoom level has the map wrap vertically.
+* **iconPixelSize** -- The icons will be this size in pixels when drawn onto the screen.
+* **iconShadowShift** -- Defaults to 1,1. Icons will have drop shadows drawn at the position offset by this number of pixels.
+* **redrawEdge** -- SCANsat takes quite a while to redraw the map. To do it less often, the plugin will only redraw the map itself when the marker denoting the active ship moves sufficiently far to the edge of the screen to warrant it. This value controls how far exactly, and defaults to 0.8, i.e. 80% counted from the opposite edge. This calculation pretends the screen is square, so on non-square monitors, this will be less than 80% of the width of the screen.
+* **iconColorSelf -- Color of the ship icon.
+* **iconColorTarget -- Color of the icon denoting the target vessel. This icon will not be drawn if there is no target or the target is not a vessel. *(KSP does not natively have any provision to target a spot on the ground no matter what MechJeb might want you to believe.)*
+* **iconColorUnvisitedAnomaly -- Color of anomalies that have not been detail scanned yet.
+* **iconColorVisitedAnomaly -- Color of anomalies that have been detail scanned.
+* **iconColorShadow -- Color of the icon shadows.
+
