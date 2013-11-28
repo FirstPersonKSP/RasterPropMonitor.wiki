@@ -47,10 +47,10 @@ Ooof, I'm not touching quaternions for at least a month after this one.
 
 ### JSISCANsatRPM
 
-This is a case of a background handler that interoperates with an alien plugin that I neither wrote nor include in the package. This background handler will access the maps collected by the [SCANsat mapping plugin](http://forum.kerbalspaceprogram.com/threads/55832) and display them, marking them up with icons denoting things of interest. Doing that necessitates directly accessing the SCANsat DLL, without which this module will not load.
+This is a case of a background handler that interoperates with an alien plugin that I neither wrote nor include in the package. This background handler will access the maps collected by the [SCANsat mapping plugin](http://forum.kerbalspaceprogram.com/threads/55832) and display them, marking them up with icons denoting things of interest. Doing that necessitates directly accessing the SCANsat DLL, without which this module will not load. If you set up a monitor page to use it, and SCANsat is not installed, the monitor will still work, you just won't have anything on the background on the particular page that calls it.
 
 Caveats:
-* This is a separate plugin which needs to be loaded at a specific point in plugin loading order to work -- after SCANsat has been loaded. Since KSP loads plugins in alphabetical order of GameData directories, it needs to be in **GameData\SCANsatRPM** -- please keep it there. If you set up a monitor page to use it, and SCANsat is not installed, the monitor will still work, you just won't have anything on the background on the particular page that calls it.
+* This is a separate plugin which needs to be loaded at a specific point in plugin loading order to work -- after SCANsat has been loaded. Since KSP loads plugins in alphabetical order of GameData directories, it needs to be in **GameData\SCANsatRPM** -- please keep it there. 
 * SCANsat map drawing routine assumes that pixels are square, i.e. that if your monitor texture is 512x256, the monitor is twice as wide as it is tall when in the IVA itself. Plan accordingly. While it is possible to correct for this during rendering in theory, it turned out to be easier to adjust the screen texture size instead.
 * Map zoom will not persist. Map drawing mode, due to peculiarities of SCANsat internals, will affect every map drawn with SCANsat anywhere, i.e. on the GUI.
 * This module makes use of globalButtons functionality, and is not particularly fun without it, so it is recommended to put it in a monitor that has four of such buttons.
