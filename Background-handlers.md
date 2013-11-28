@@ -23,7 +23,16 @@ So far there's only one, and it's kind of messy, but...
 
 ### JSIPrimaryFlightDisplay
 
-This background handler might be used to construct a Primary Flight Display, which is *mostly* a flat representation of the stock navball with extra bells and whistles. This is accomplished by placing a real model into the scene and taking pictures of it with a camera, which involved far more dirty hacks than I would like, but looks very neat. Configuration is like this:
+This background handler might be used to construct a Primary Flight Display, which is *mostly* a flat representation of the stock navball with extra bells and whistles. This is accomplished by placing a real model into the scene and taking pictures of it with a camera, which involved far more dirty hacks than I would like, but looks very neat.
+
+				BACKGROUNDHANDLER
+				{
+					name = JSIPrimaryFlightDisplay
+					method = RenderPFD
+					...configuration options go here.
+				}
+
+Configuration options:
 
 * **drawingLayer** -- There is considerable confusion about which Unity object layers are available to safely use in KSP for a purpose like this. Apparently, 17 is unoccupied, so this is the default. Altering it to something else can produce amusing results or actually be an improvement.
 * **horizonTexture** -- The texture URL for the actual navball. Required parameter.
@@ -55,6 +64,14 @@ Caveats:
 * Map zoom will not persist. Map drawing mode, due to peculiarities of SCANsat internals, will affect every map drawn with SCANsat anywhere, i.e. on the GUI.
 * This module makes use of globalButtons functionality, and is not particularly fun without it, so it is recommended to put it in a monitor that has four of such buttons.
 
+				BACKGROUNDHANDLER
+				{
+					name = JSISCANsatRPM
+					method = MapRenderer
+					buttonClickMethod = ButtonProcessor
+					...configuration options go here.
+				}
+
 Configuration options:
 
 * **buttonUp** -- Number of the globalButton that will zoom the map out.
@@ -66,9 +83,9 @@ Configuration options:
 * **iconPixelSize** -- The icons will be this size in pixels when drawn onto the screen.
 * **iconShadowShift** -- Defaults to 1,1. Icons will have drop shadows drawn at the position offset by this number of pixels.
 * **redrawEdge** -- SCANsat takes quite a while to redraw the map. To do it less often, the plugin will only redraw the map itself when the marker denoting the active ship moves sufficiently far to the edge of the screen to warrant it. This value controls how far exactly, and defaults to 0.8, i.e. 80% counted from the opposite edge. This calculation pretends the screen is square, so on non-square monitors, this will be less than 80% of the width of the screen.
-* **iconColorSelf -- Color of the ship icon.
-* **iconColorTarget -- Color of the icon denoting the target vessel. This icon will not be drawn if there is no target or the target is not a vessel. *(KSP does not natively have any provision to target a spot on the ground no matter what MechJeb might want you to believe.)*
-* **iconColorUnvisitedAnomaly -- Color of anomalies that have not been detail scanned yet.
-* **iconColorVisitedAnomaly -- Color of anomalies that have been detail scanned.
-* **iconColorShadow -- Color of the icon shadows.
+* **iconColorSelf** -- Color of the ship icon.
+* **iconColorTarget** -- Color of the icon denoting the target vessel. This icon will not be drawn if there is no target or the target is not a vessel. *(KSP does not natively have any provision to target a spot on the ground no matter what MechJeb might want you to believe.)*
+* **iconColorUnvisitedAnomaly** -- Color of anomalies that have not been detail scanned yet.
+* **iconColorVisitedAnomaly** -- Color of anomalies that have been detail scanned.
+* **iconColorShadow** -- Color of the icon shadows.
 
