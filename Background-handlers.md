@@ -60,7 +60,7 @@ Caveats:
 * This is a separate plugin which needs to be loaded at a specific point in plugin loading order to work -- after SCANsat has been loaded *and* after RasterPropMonitor proper has been loaded. Since KSP loads plugins in alphabetical order of GameData directories, it needs to be in **GameData\SCANsatRPM** -- please keep it there. 
 * SCANsat map drawing routine assumes that pixels are square, i.e. that if your monitor texture is 512x256, the monitor is twice as wide as it is tall when in the IVA itself. Plan accordingly. While it is possible to correct for this during rendering in theory, it turned out to be easier to adjust the screen texture size instead.
 * Map zoom, drawing mode and color will persist, however, due to peculiarities of SCANsat internals, color/grayscale will affect every map drawn with SCANsat anywhere while the vessel with this module is active, i.e. on the GUI.
-* This module makes use of globalButtons functionality, and is not particularly fun without it, so it is recommended to put it in a monitor that has four of such buttons.
+* This module makes use of globalButtons functionality, and is not particularly fun without it, so it is recommended to put it in a monitor that has at least four such buttons.
 
 				BACKGROUNDHANDLER
 				{
@@ -76,6 +76,7 @@ Configuration options:
 * **buttonDown** -- Number of the globalButton that will zoom the map in.
 * **buttonEnter** -- Number of the globalButton that will switch between relief, slope and biome map drawing modes.
 * **buttonEsc** -- Number of the globalButton that will switch between color and grayscale map drawing modes.
+* **buttonHome** -- Number of the globalButton that will switch between showing and not showing trails and orbits.
 * **maxZoom** -- Maximum zoom level. The first zoom level will make SCANsat fit the map *width*, rather than height to screen. To adjust for this if you don't have a 2x1 screen, you can use the *zoomModifier* parameter.
 * **zoomModifier** -- You want to adjust this value so that the lowest zoom level does not wrap the map vertically, it defaults to 1.5, but that's what it was for the testing screen, yours is probably different.
 * **iconPixelSize** -- The icons will be this size in pixels when drawn onto the screen. The module uses stock map icons, which are square.
@@ -86,6 +87,7 @@ Configuration options:
 * **iconColorUnvisitedAnomaly** -- Color of anomalies that have not been detail scanned yet.
 * **iconColorVisitedAnomaly** -- Color of anomalies that have been detail scanned.
 * **iconColorShadow** -- Color of the icon shadows.
+* **orbitPoints** -- The module will attempt to draw the orbit of the vessel and the target vessel (if any) for the next orbital period. The orbits will be drawn with the same color as the icons of the vessel and the target respectively. This parameter sets the resolution of the line, i.e. how many individual points will be used to calculate it -- try to set the lowest you think looks good. Setting this to 0 will turn off the drawing of orbits.
 
 #### Positioning the scale bar
 
