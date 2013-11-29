@@ -1,11 +1,6 @@
-Boy, this list got long. 
+These are variables known to RasterPropMonitorComputer, the hidden PartModule that powers much of the internals of this kit, which the components load and attach to the part that houses their IVA as needed -- there is always only one per pod. Whenever this manual refers to variables, these are the ones it means. Over time, the list got very long and now contains something over 150 different values you can display or use to drive a prop.
 
-I am warning you that my understanding of the mathematics involved is
-practically nonexistent. If any variable isn't what you expect it should
-be, please detail in what way and if possible, what should I do to fix it.
-
-If you feel a useful variable is missing, I'm ready to add it in, provided
-I don't need to write more than a page of code to acquire it.
+I am warning you that my understanding of the mathematics involved is practically nonexistent. If any variable isn't what you expect it should be, please detail in what way and if possible, what should I do to fix it. If you feel a useful variable is missing, I'm ready to add it in, provided I don't need to write more than a page of code to acquire it.
 
 ## Speeds
 
