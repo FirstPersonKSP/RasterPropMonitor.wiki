@@ -159,5 +159,6 @@ sorted list.
 * **RANDOM** -- A random number between 0 and 1. Useless on itself but may be interesting when used as an input to JSIVariableAnimator.
 * **PODTEMPERATURE** -- The temperature of the exterior of the pod in some arbitrary units. Units become less arbitrary when using Deadly Reentry.
 * **SLOPEANGLE** -- The angle between the normal vector of the surface and vertical, i.e. how high would your pitch be if your vertically-oriented ship landed there. Always positive when it's known. Returns -1 if it isn't, so you can hide the output.
+* **BIOMENAME** -- The name of the biome the ship is currently in as per science experiment description -- exactly the way MechJeb returns it, because that is where the method originally comes from.
 
 Whew, that's about all of them.
