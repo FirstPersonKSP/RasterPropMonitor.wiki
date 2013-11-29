@@ -42,7 +42,7 @@ You need to have at least one page. There is no hard limit to the number of page
 #### Page text
 Page text can be defined in one of three ways:
 
-* A [[Page Handler|Page Handlers]]. This is defined by a **PAGEHANDLER{}** block and if found, takes precedence over interpreting the `text` option.
+* A [[Page Handler|Page Handlers]]. This is defined by a **PAGEHANDLER{}** block and if found, takes precedence over interpreting the `text` option. If the page handler did not load (either due to not being present in the system or due to linking to a foreign plugin that isn't) the `text` option will be interpreted.
 * A [[page definition file|Writing page definition files]]. The **text** option in the PAGE block is treated as an URL *(in the KSP sense, i.e. that starts just below GameData, like a MODEL texture URL)* of a text file that contains a complete screen definition. It must include a file extension if your file has one. Do not use ".cfg", KSP doesn't like it. Example: `text = MyModGamedataDirectory/Screens/ThatPage.txt`.
 * If the above fails, the **text** option is interpreted directly. In this case, "**$$$**" will be replaced with a line break. If you wish to use the **{** and **}** format string characters in such a screen definition, you need to replace **{** with **<=** and **}** with **=>**, because KSP mangles them upon reading from prop.cfg files.
 
@@ -50,7 +50,7 @@ Page text can be defined in one of three ways:
 
 A page background is defined in one of three ways:
 
-* A [[Background Handler|Background Handlers]]. This works just like a Page Handler but the block is named **BACKGROUNDHANDLER{}**. It takes precedence over other kinds of background.
+* A [[Background Handler|Background Handlers]]. This works just like a Page Handler but the block is named **BACKGROUNDHANDLER{}**. It takes precedence over other kinds of background. If the background handler did not load (either due to not being present in the system or due to linking to a foreign plugin that isn't) other background options will take effect.
 * A **cameraTransform** option, this is the name of a transform marking the location of an external camera. *(See [[Setting up cameras]])* If that option is present, an extra option, **fov**, sets the field of view of that camera in degrees. It takes precedence over a texture URL, which is...
 * A **textureURL** option. This is a texture URL in the usual KSP sense that will be used as a background for this page, and this page only. It will be painted onto the screen and stretched across the entirety of it.
 
