@@ -71,9 +71,9 @@ For example, this will create a "low fuel" alarm light that will engage when you
 
 ### JSIVariableLabel
 
-This module is appropriate to use when you need to display a variable somewhere, but a full RasterPropMonitor is overkill. It permits you to use all the variable processing features of RasterPropMonitor while displaying the text the same way the stock InternalSpeed module does it. The inherent drawback of the method is that you can only use the same font that InternalSpeed does, you can't supply your own. On the plus side, you can easily change the color of the text that will be printed, and it's nowhere as resource intensive as a full RPM. Configuration:
+This module is appropriate to use when you need to display a variable somewhere, but a full RasterPropMonitor is overkill. It permits you to use all the variable processing features of RasterPropMonitor while displaying the text the same way the stock InternalSpeed module does it. The inherent drawback of the method is that you can only use the same font that InternalSpeed does, you can't supply your own. On the plus side, it's nowhere as resource intensive as a full RPM. Configuration:
 
-* **labelText** -- The text to be printed and processed. Obeys the same rules as the text given directly in prop.cfg, i.e. **{** and **}** must be replaced with **<=** and **=>** respectively, but supports color tags in the `[#rrggbbaa]` format. By default, the text is printed in white, i.e. `[#ffffffff]`.
+* **labelText** -- The text to be printed and processed. Obeys the same rules as the text given directly in prop.cfg, i.e. **{** and **}** must be replaced with **<=** and **=>** respectively. Colortags are supported just like in the monitors. 
 * **transformName** -- The name of the transform the text will be attached to. The transform needs to be a Unity collider oriented Z- away from the surface the text is to be visible on and X+ to the right.
 * **fontSize** -- The size of the font. Defaults to 0.008, and is measured in somewhat bizarre units.
 * **refreshRate** -- How often the text will be recomputed.
