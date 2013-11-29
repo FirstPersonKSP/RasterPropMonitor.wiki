@@ -7,6 +7,10 @@ The special sequence of symbols "**$&$**" separates the text to be printed from 
 
 While debugging your page definition, it helps to know that the plugin reloads page definitions from disk, *(the ones stored in files, at least)* every time it is instantiated, which is every time the vessel is loaded -- which happens if you go back to the space center and return, or even simply switch to an out of range vessel and back.
 
+### Colortags
+
+The font can be tinted on the fly into any RGBA color. To do this, insert a tag in the form of `[#rrggbbaa]` where rr,gg,bb and aa are color components presented in hexadecimal just like in HTML colors. The tag remains active until the end of line, to switch back just insert another one - `[#ffffffff]` would be the default.. For a more detailed introduction into HTML colors consult a [HTML color chart](http://html-color-codes.info/) -- remember that it does not generate alpha as HTML only uses it occasionally, you need two extra symbols at the end which are the alpha -- "FF" is completely opaque, "00" is completely transparent.
+
 ### Extra formatting options
 
 The standard String.Format is extended with an extra format option:
