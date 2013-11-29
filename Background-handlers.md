@@ -98,3 +98,11 @@ The module can display the scale of the map in kilometers using the scale bar, w
 * **scaleBarSizeLimit** -- Every time the scale bar is to be drawn, the length it would take in pixels is computed and checked against this limit. If it is higher than this limit, the next highest value in scaleLevels will be used.
 
 The labels are always displayed immediately to the right of the bar itself, the height of the bar on screen is equal to the height of the label. The height of an individual label is computed based on their number and the height of the texture containing them.
+
+#### Trails
+
+The map module can draw trails depicting the path the vessel actually took. Trails are time rather than space dependent and they will not persist.
+
+* **trailLimit** -- Number of trail points to remember, defaults to 100. If you do not want to show trails, set it to 0.
+* **trailColor** -- Color of the trail line.
+* **trailPointEvery** -- Number of seconds that elapse between trail points. Defaults to 30.
