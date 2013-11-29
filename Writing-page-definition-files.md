@@ -11,6 +11,8 @@ While debugging your page definition, it helps to know that the plugin reloads p
 
 The font can be tinted on the fly into any RGBA color. To do this, insert a tag in the form of `[#rrggbbaa]` where rr,gg,bb and aa are color components presented in hexadecimal just like in HTML colors. The tag remains active until the end of line, to switch back just insert another one - `[#ffffffff]` would be the default.. For a more detailed introduction into HTML colors consult a [HTML color chart](http://html-color-codes.info/) -- remember that it does not generate alpha as HTML only uses it occasionally, you need two extra symbols at the end which are the alpha -- "FF" is completely opaque, "00" is completely transparent.
 
+Beware that if your font is natively bright white in the font bitmap, brighter colors might not result in a noticeable color change at all. For best results, make your font bitmap a 50% grey if you wish to use tinting throughout.
+
 ### Extra formatting options
 
 The standard String.Format is extended with an extra format option:
