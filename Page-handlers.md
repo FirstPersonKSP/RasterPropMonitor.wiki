@@ -39,6 +39,4 @@ The method that returns the page is named ShowLog, i.e. to add it to a page, you
 					name = JSIFlightLog
 					method = ShowLog
 					pageTitle = ========== Flight Log ==========
-					screenWidth = 32
-					screenHeight = 8
 				}
