@@ -77,7 +77,7 @@ Configuration options:
 * **buttonEnter** -- Number of the globalButton that will switch between relief, slope and biome map drawing modes.
 * **buttonEsc** -- Number of the globalButton that will switch between color and grayscale map drawing modes.
 * **maxZoom** -- Maximum zoom level. The first zoom level will make SCANsat fit the map *width*, rather than height to screen. To adjust for this if you don't have a 2x1 screen, you can use the *zoomModifier* parameter.
-* **zoomModifier** -- Increase this if the first zoom level has the map wrap vertically.
+* **zoomModifier** -- You want to adjust this value so that the lowest zoom level does not wrap the map vertically, it defaults to 1.5, but that's what it was for the testing screen, yours is probably different.
 * **iconPixelSize** -- The icons will be this size in pixels when drawn onto the screen.
 * **iconShadowShift** -- Defaults to 1,1. Icons will have drop shadows drawn at the position offset by this number of pixels.
 * **redrawEdge** -- SCANsat takes quite a while to redraw the map. To do it less often, the plugin will only redraw the map itself when the marker denoting the active ship moves sufficiently far to the edge of the screen to warrant it. This value controls how far exactly, and defaults to 0.8, i.e. 80% counted from the opposite edge. This calculation pretends the screen is square, so on non-square monitors, this will be less than 80% of the width of the screen.
@@ -87,3 +87,14 @@ Configuration options:
 * **iconColorVisitedAnomaly** -- Color of anomalies that have been detail scanned.
 * **iconColorShadow** -- Color of the icon shadows.
 
+#### Positioning the scale bar
+
+The module can display the scale of the map in kilometers using the scale bar, which requires two textures -- one for a horizontal bar, which will be resized to fit the appropriate number of meters on the map, and another to display a label saying how long the bar is. *(There is, unfortunately, no opportunity to report this to the monitor itself, so it has to be done this way.)*
+
+* **scaleBar** -- Texture for the scale bar itself. 4 pixels from every edge will not be scaled when stretching the bar.
+* **scaleLabels** -- Texture for the scale labels. Labels must be arranged on it vertically in descending order and have the same size.
+* **scaleLevels** -- A comma-separated list of values in meters corresponding to each label.
+* **scaleBarPosition** -- x,y of the bottom left corner of the bar, in pixels, from the bottom left corner of the screen.
+* **scaleBarSizeLimit** -- Every time the scale bar is to be drawn, the length it would take in pixels is computed and checked against this limit. If it is higher than this limit, the next highest value in scaleLevels will be used.
+
+The labels are always displayed immediately to the right of the bar itself, the height of the bar on screen is equal to the height of the label. The height of an individual label is computed based on their number and the height of the texture containing them.
