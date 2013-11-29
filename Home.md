@@ -19,7 +19,10 @@ this way at least avoids the dll conflicts.
 * [[Setting up cameras]]
 * [[Configuring a monitor]]
 * [[Writing page definition files]]
+* [[Defined variables]]
 * Auxiliary modules:
   * [[Internal modules]]
   * [[Prop modules]]
   * [[Part modules]]
+  * [[Page handlers]]
+  * [[Background handlers]]
