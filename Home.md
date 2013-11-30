@@ -26,3 +26,5 @@ this way at least avoids the dll conflicts.
   * [[Part modules]]
   * [[Page handlers]]
   * [[Background handlers]]
+
+![](http://i.imgur.com/68q5rv2.png)
