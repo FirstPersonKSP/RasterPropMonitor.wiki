@@ -67,6 +67,7 @@ Caveats:
 					name = JSISCANsatRPM
 					method = MapRenderer
 					buttonClickMethod = ButtonProcessor
+					pageActiveMethod = PageActive
 					...configuration options go here.
 				}
 
