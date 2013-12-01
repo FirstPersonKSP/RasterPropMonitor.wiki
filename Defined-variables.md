@@ -140,6 +140,11 @@ Some mod resources are also available by name:
 * **LSFOOD**, **LSFOODMAX**, **LSWATER**, **LSWATERMAX**, **LSOXYGEN**, **LSOXYGENMAX**, **LSCO2**, **LSCO2MAX**, **LSWASTE**, **LSWASTEMAX**, **LSWASTEWATER**, **LSWASTEWATERMAX** -- Resource names common to TAC and Ioncross life support systems.
 * **ECLSSCO2**, **ECLSSCO2MAX**, **ECLSSO2C**, **ECLSSO2CMAX** -- ECLSS for some reason uses it's own resource names.
 * **ABLATIVESHIELD**, **ABLATIVESHIELDMAX** -- Ablative shielding of Deadly Reentry.
+* **ISTTHERMALPOWER**, **ISTTHERMALPOWERMAX**, **ISTMEGAJOULES**, **ISTMEGAJOULESMAX**, **ISTANTIMATTER**, **ISTANTIMATTERMAX**, **ISTINTAKEATM**, **ISTINTAKEATMMAX**, **ISTUF4**, **ISTUF4MAX**, **ISTTHF4**, **ISTTHF4**, **ISTACTINIDES**, **ISTACTINIDESMAX**, **ISTDEPLETEDFUEL**, **ISTDEPLETEDFUELMAX**, **ISTSCIENCE**, **ISTSCIENCEMAX**, **ISTVACUUMPLASMA**, **ISTVACUUMPLASMAMAX**, **ISTARGON**, **ISTARGONMAX**, **ISTALIMINIUM**, **ISTALIMINIUMMAX**, **ISTEXOTICMATTER**, **ISTEXOTICMATTERMAX**, **ISTDEUTERIUM**, **ISTDEUTERIUMMAX**, **ISTLITHIUM**, **ISTLITHIUMMAX**, **ISTTRITIUM**, **ISTTRITIUMMAX**, **ISTWASTEHEAT**, **ISTWASTEHEATMAX**, **ISTLQDMETHANE**, **ISTLQDMETHANEMAX** -- KSP Interstellar resources.
+* **ELPROCKETPARTS**, **ELPROCKETPARTSMAX**, **ELPMETAL**, **ELPMETALMAX**, **ELPORE**, **ELPOREMAX** -- Extraplanetary Launchpads resources.
+* **NFARGON**, **NFARGONMAX**, **NFHYDROGEN**, **NFHYDROGENMAX**, **NFPTFE**, **NFPTFEMAX**, **NFSTOREDCHARGE**, **NFSTOREDCHARGEMAX**, **NFURANIUM**, **NFURANIUMMAX**, **NFDEPLETEDURANIUM**, **NFDEPLETEDURANIUMMAX** -- Near Future pack resources.
+
+So why does everyone need their own kind of uranium...
 
 An alphabetically sorted list of all resources present in the craft is available as well:
 
