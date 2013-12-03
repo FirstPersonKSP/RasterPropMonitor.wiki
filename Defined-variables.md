@@ -11,7 +11,12 @@ I am warning you that my understanding of the mathematics involved is practicall
 * **HORZVELOCITY** -- Horizontal component of surface velocity in m/s.
 * **TGTRELX**, **TGTRELY**, **TGTRELZ**, -- Components of speed relative to
   target, in m/s.
+
+## Atmosphere-specific
 * **EASPEED** -- Equivalent airspeed as per the standard equivalent airspeed equation. I'm told knowing that is very important if you use anything approaching realistic aerodynamics.
+* **ATMPRESSURE** -- Current atmospheric pressure.
+* **ATMDENSITY** -- Current atmospheric density.
+* **DYNAMICPRESSURE** -- Current dynamic pressure.
 
 ## Altitudes
 
