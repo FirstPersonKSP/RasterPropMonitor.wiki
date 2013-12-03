@@ -98,6 +98,10 @@ These variables produce numeric output. If you wish to format it into degrees, m
 
 * **TARGETEXISTS** -- Returns 1 if the target is a vessel, -1 if there's no
   target, and 0 if the target exists but isn't a vessel.
+* **TARGETISDOCKINGPORT** -- Returns 1 if the target is a a docking port, -1 if there's no
+  target, and 0 if the target exists but isn't a docking port.
+* **TARGETISCELESTIAL** -- Returns 1 if the target is a a celestial body, -1 if there's no
+  target, and 0 if the target exists but isn't a celestial body.
 * **TARGETSITUATION** -- Returns the same as SITUATION but for target, if it's
   a vessel. An empty string otherwise.
 * **TARGETORBITBODY** -- The name of the body your target orbits.
