@@ -156,6 +156,24 @@ VAL is the current value and MAX is the total storable quantity, so
 LISTR_0_NAME is the name of the first resource in an alphabetically
 sorted list.
 
+## Planetary reference information
+
+There are two sets of these, for the body currently being orbited (ORBITBODY) and for the body currently being targeted, if any (TARGETBODY). The latter set always returns -1 if the target is not a planetary body or if there is no target.
+
+* **ORBITBODYATMOSPHERE** -- 1 if the body has an atmosphere, -1 otherwise.
+* **ORBITBODYOXYGEN** -- 1 if that atmosphere contains oxygen, -1 otherwise.
+* **ORBITBODYSCALEHEIGHT** -- Atmosphere scale height in kilometers.
+* **ORBITBODYRADIUS** -- Radius in meters.
+* **ORBITBODYMASS** -- Mass in kilograms.
+* **ORBITBODYROTATIONPERIOD** -- Rotational period in seconds.
+* **ORBITBODYSOI** -- Radius of the sphere of influence in meters.
+* **ORBITBODYGEEASL** -- Gravitational acceleration at sea level in *g*.
+* **ORBITBODYGM** -- Grav parameter: Gravitational constant G multiplied by mass in kilograms.
+* **ORBITBODYATMOSPHERETOP** -- Altitude of the top edge of atmosphere. Actual atmosphere often peters out slightly below that.
+* **ORBITBODYESCAPEVEL** -- Escape velocity.
+* **ORBITBODYAREA** -- Surface area.
+* **TARGETBODYATMOSPHERE**, **TARGETBODYOXYGEN**, **TARGETBODYSCALEHEIGHT**, **TARGETBODYRADIUS**, **TARGETBODYMASS**, **TARGETBODYROTATIONPERIOD**, **TARGETBODYSOI**, **TARGETBODYGEEASL**, **TARGETBODYGM**, **TARGETBODYATMOSPHERETOP**, **TARGETBODYESCAPEVEL**, **TARGETBODYAREA** -- Equivalents of the above for the targeted celestial body, always return -1 if the target is not a celestial body of if there's no target
+
 ## Miscellanneous
 
 * **STAGE** -- Number of current stage.
