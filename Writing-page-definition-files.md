@@ -15,13 +15,36 @@ Beware that if your font is natively bright white in the font bitmap, brighter c
 
 ### Extra formatting options
 
-The standard String.Format is extended with an extra format option:
+The standard String.Format is extended with an extra format options:
+
+#### SI prefixes
+
+That is, kilo-meters, mega-meters, giga-meters, etc, which is very handy for altitudes and speeds.
 
     {0:SIP_05.2}m/s $&$ VARIABLE
 
 This will format a value with SI prefixes, i.e. this way 65000m can become 65km and your values can squeeze into smaller fields of fixed width.
 	
 Assuming VARIABLE is a number, it will be formatted to fit into *5* characters, with no more than *.2* digits after the decimal point *(That bit doesn't work quite well yet)*. Since it includes a *\_* marker, a space will be inserted between the SI prefix and the number, and since the number of characters starts with a *0*, it will be padded to the right with zeroes. *0*, *\_* and the post-decimal point specifier are optional -- if there's no zero, it will be padded to the right with spaces, if there's no decimal point, the plugin will decide how many digits after decimal are permissible.
+
+#### Degrees-minutes-seconds
+
+This will format an angle into degrees, minutes and seconds, inserting appropriate characters denoting those if required:
+
+* DMS -- format prefix
+* N,S,E,W -- Any of these characters will be replaced by the correct character depending on the sign of the value. N and S will mean latitude is used, E and W will mean longitude is used.
+* d -- degrees, no padding.
+* dd -- degrees, zero padding.
+* m -- minutes, no padding
+* mm -- minutes, zero padding.
+* s -- seconds, no padding.
+* ss - seconds, zero padding.
+* + -- replaced by the appropriate degree-minute-second symbol, if encountered immediately after d, m or s.
+
+Example usage:
+
+    {0:DMSd+ mm+ ss+ N} -- will format a latitude value exactly like the old LATITUDE_DMS variable would.
+    {0:DMSd+ mm+ ss+ E} -- will format a longitude value exactly like the old LONGITUDE_DMS variable would.
 
 ### Variables
 
