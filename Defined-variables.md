@@ -86,10 +86,9 @@ None of these parameters know anything about vectors and orientations, mind.
 
 * **LATITUDE** -- Latitude of the vessel in degrees. Negative is south.
 * **LONGITUDE** -- Longitude of the vessel in degrees. Negative is west.
-* **LATITUDE_DMS**,**LONGITUDE_DMS** -- Same, but as a string converted
-  to degrees, minutes and seconds.
-* **LATITUDETGT**, **LONGITUDETGT**, **LATITUDETGT_DMS**, 
-  **LONGITUDETGT_DMS** -- Same as above, but of a target vessel.
+* **LATITUDETGT**, **LONGITUDETGT** -- Same as above, but of a target vessel.
+
+These variables produce numeric output. If you wish to format it into degrees, minutes and seconds, use the [DMS formatting options](https://github.com/Mihara/RasterPropMonitor/wiki/Writing-page-definition-files#degrees-minutes-seconds).
 
 ## Orientation
 
