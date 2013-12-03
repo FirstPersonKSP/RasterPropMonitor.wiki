@@ -15,7 +15,8 @@ https://github.com/Mihara/RasterPropMonitor/
 While GPLv3 license leaves your hands free to do more or less whatever,
 this way at least avoids the dll conflicts.
 
-**Warning**: This manual reflects the current state of development, *(I literally edit it every time I change something)* and may *(and often does)* run ahead of the last published version. It should directly correspond to the current [development build](https://dl.dropboxusercontent.com/u/532373/RasterPropMonitor-dev.zip), but do not attempt to install it unless you know what you are doing, because it literally gets updated every time I press the build button.
+**Warning**: This manual reflects the current state of development, *(I literally edit it every time I change something)* and may *(and often does)* run ahead of the last published version. It should directly correspond to the current [development build](https://dl.dropboxusercontent.com/u/532373/RasterPropMonitor-dev.zip), but do not attempt to install it unless you know what you are doing, because it literally gets updated every time I press the build button, so it isn't guaranteed to work at all.
+
 * [[Making a prop for RasterPropMonitor]]
 * [[Setting up cameras]]
 * [[Configuring a monitor]]
