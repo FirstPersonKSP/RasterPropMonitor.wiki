@@ -15,7 +15,7 @@ Beware that if your font is natively bright white in the font bitmap, brighter c
 
 ### Extra formatting options
 
-The standard String.Format is extended with an extra format options:
+The standard String.Format is extended with several extra format options to handle KSP-specific formatting needs:
 
 #### SI prefixes
 
