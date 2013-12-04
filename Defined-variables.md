@@ -55,9 +55,9 @@ None of these parameters know anything about vectors and orientations, mind.
 ## Maneuver node
 
 * **MNODEEXISTS** -- Returns 1 if a maneuver node exists. -1 otherwise.
-* **MNODETIME** -- time until/after the current maneuver node. Due to peculiarities of Kerbal calendar this, as well as other timespans, is returned as a pre-formatted string in the vein of `<sign><number of whole years>:<number of whole days>:<hours>:<minutes>:<seconds>.<10ths of a second>` MNODETIME and TIMETOPE/TARGETTIMETOPE are the only ones that come with a sign.
+* **MNODETIMESECS** -- time until/after the current maneuver node, in seconds. Is negative before the node and positive after.
 * **MNODEDV** -- Delta V remaining in the current maneuver node.
-* **MNODEBURNTIME** -- A very rough estimation of the expected time required to complete the burn.
+* **MNODEBURNTIMESECS** -- A rough estimation of the expected time required to complete the burn, in seconds.
 
 ## Orbit parameters
 
@@ -68,14 +68,14 @@ None of these parameters know anything about vectors and orientations, mind.
 * **APOAPSIS** -- Periapsis of the current orbit in meters.
 * **INCLINATION** -- Inclination of the current orbit in degrees.
 * **ECCENTRICITY** -- Eccentricity of the current orbit.
-* **ORBPERIOD** -- Period of the current orbit, a formatted timespan.
-* **TIMETOAP** -- Time to apoapsis, a formatted timespan.
-* **TIMETOPE** -- Time to periapsis, a formatted timespan.
+* **ORBPERIODSECS** -- Period of the current orbit, in seconds.
+* **TIMETOAPSECS** -- Time to apoapsis, in seconds.
+* **TIMETOPESECS** -- Time to periapsis, in seconds.
 
 ## Time
 
-* **UT** -- Universal time.
-* **MET** -- Mission Elapsed Time.
+* **UTSECS** -- Universal time, in seconds.
+* **METSECS** -- Mission Elapsed Time, in seconds.
 
 ## Names
 
@@ -121,11 +121,11 @@ These variables produce numeric output. If you wish to format it into degrees, m
 * **TARGETANGLEX**, **TARGETANGLEY**, **TARGETANGLEZ** -- Angles between axes
   of the capsule and a target docking port.
 * **TARGETAPOAPSIS**, **TARGETPERIAPSIS**, **TARGETINCLINATION**, 
-  **TARGETECCENTRICITY**,  **TARGETORBITALVEL**,  **TARGETIMETOAP**,
-  **TARGETORBPERIOD**,  **TARGETTIMETOPE**,  **TARGETTIMETOAP** -- parameters
+  **TARGETECCENTRICITY**,  **TARGETORBITALVEL**,  **TARGETIMETOAPSECS**,
+  **TARGETORBPERIODSECS**,  **TARGETTIMETOPESECS**,  -- parameters
   of the target's orbit, if one exists. Same considerations as for the
   vessel's own orbital parameters apply.
-* **TIMETOANWITHTARGET**/**TIMETODNWITHTARGET** -- Time to ascending/descending node with target.
+* **TIMETOANWITHTARGETSECS**/**TIMETODNWITHTARGETSECS** -- Time to ascending/descending node with target.
 
 ## Resources
 
@@ -184,8 +184,7 @@ There are two sets of these, for the body currently being orbited (ORBITBODY) an
 * **STAGE** -- Number of current stage.
 * **SCIENCEDATA** -- Amount of science data in Mits stored in the entire vessel.
 * **GEAR**, **BRAKES**, **SAS**, **LIGHTS**, **RCS** -- Status of the said systems returned as 1 if they are turned on and 0 if they are turned off. To format it in a smooth fashion, use a variation on `{0:on;;OFF}` format string.
-* **TIMETOIMPACT** -- A very, very rough estimate of the time of contact with the ground, provided no further thrust is applied. Does not take atmosphere or slamming into the side of a mountain into consideration, nor does it account for the fact planets are round. Should still be useful.
-* **TIMETOIMPACTSECS** -- Same, but in raw seconds, returns -1 if you aren't falling down yet.
+* **TIMETOIMPACTSECS** -- A very, very rough estimate of the time of contact with the ground, provided no further thrust is applied. Does not take atmosphere or slamming into the side of a mountain into consideration, nor does it account for the fact planets are round. Should still be useful. Returns -1 if you aren't falling down yet.
 * **SITUATION** -- Current vessel situation, i.e "flying", "orbiting", etc. A predefined string.
 * **RANDOM** -- A random number between 0 and 1. Useless on itself but may be interesting when used as an input to JSIVariableAnimator.
 * **PODTEMPERATURE** -- The temperature of the exterior of the pod in some arbitrary units. Units become less arbitrary when using Deadly Reentry.
