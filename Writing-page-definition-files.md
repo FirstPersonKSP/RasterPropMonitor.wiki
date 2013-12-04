@@ -46,6 +46,31 @@ All other characters will be passed unaltered. Example usage:
     {0:DMSd+ mm+ ss+ N} -- will format a latitude value exactly like the old LATITUDE_DMS variable would.
     {0:DMSd+ mm+ ss+ E} -- will format a longitude value exactly like the old LONGITUDE_DMS variable would.
 
+#### Time formatting
+
+Kerbals have some special needs regarding the display of time -- for example, it makes no sense whatsoever to speak of Kerbal months. To fit those special needs, the KDT formatter was introduced. Notice that all of this refers to a "year" that is 365 days long, a "day" that is 24 hours long, etc -- actual orbital period of Kerbin is not used for Kerbal calendar anywhere in the game.
+
+* KDT -- format prefix
+* + -- Replaced by a plus sign if the time span is positive and a minus sign if the time span is negative.
+* - -- Replaced by a space if the time span is positive, and a minus sign if the time span is negative.
+* y -- Number of years.
+* d -- Number of days.
+* D -- Number of whole days, i.e. assuming that there will be no years in the output.
+* h -- Number of hours.
+* H -- Number of whole hours, i.e. assuming that there will be no days or years in the output.
+* m -- Number of minutes.
+* M -- Number of whole minutes, i.e. assuming that there will be no hours or above in the output.
+* s -- Number of seconds.
+* S -- Number of whole seconds, i.e. assuming that we're only showing seconds.
+* f -- Fractional seconds. Repeating this character will produce further sub-second resolution.
+
+All other characters are passed unchanged. Using one specifier character will insert the entire number, i.e. Repeating the specifier character more than once means that the resulting number will be padded with zeroes to produce a string of that many characters. Examples:
+
+    {0:KDTyy:ddd:hh:mm:ss.f} -- Most time values were previously returned like this: no sign, 
+                                two digit year, three digit day, two digit hour, two digit minute,
+                                two digits second, one digit fractional second.
+    {0:KDTy:d:h:m:s.f} -- Will show the same without padding values with zeroes.
+
 ### Variables
 
 For a full list of variables you can use, see [[Defined variables]].
