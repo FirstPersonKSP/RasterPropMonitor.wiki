@@ -132,32 +132,27 @@ These variables produce numeric output. If you wish to format it into degrees, m
 Notice that resource quantities are rounded down to 0.01, because otherwise
 they never become properly zero, which hinders the neat formatting features.
 If your resource requires a more fine grained measurement, poke me and we'll
-talk about it.
+talk about it. Every resource can be addressed as given (I.e. 'ELECTRIC') to get it's current quantity, suffixed with 'MAX' to get it's maximum possible quantity, and suffixed with 'PERCENT' to get the ratio of the two, a number from 0 to 1.
 
-* **ELECTRIC**, **ELECTRICMAX** -- Current and maximum quantity of ElectricCharge.
-* **FUEL**, **FUELMAX** -- Same for LiquidFuel
-* **OXIDIZER**, **OXIDIZERMAX** -- Same for Oxidizer
-* **MONOPROP**, **MONOPROPMAX** -- Same for MonoPropellant
-* **RSINTAKEAIR**, **RSINTAKEAIRMAX** -- Same for IntakeAir just in case you find a proper good use for it.
-* **XENON**, **XENONMAX** -- Same for XenonGas
+* **ELECTRIC**, **FUEL**, **OXIDIZER**, **MONOPROP**, **RSINTAKEAIR**, **XENON** -- Names for addressing stock resources.
 
 Some mod resources are also available by name:
 
-* **KETHANE**, **KETHANEMAX** -- obvious.
-* **MFLH2**, **MFLH2MAX**, **MFLOX**,	**MFLOXMAX**, **MFN2O4**, **MFN2O4MAX**, **MFMMH**, **MFMMHMAX**, **MFAEROZINE**, **MFAEROZINEMAX**, **MFUDMH**, **MFUDMHMAX**, **MFHYDRAZINE**, **MFHYDRAZINEMAX**, **MFMETHANE**, **MFMETHANEMAX**, **MFNUCLEARFUEL**, **MFNUCLEARFUELMAX**, **MFNUCLEARWASTE**, **MFNUCLEARWASTEMAX**. -- Real Fuels from ModularFuels mod. If you use it, you should easily guess which one is which.
-* **LSFOOD**, **LSFOODMAX**, **LSWATER**, **LSWATERMAX**, **LSOXYGEN**, **LSOXYGENMAX**, **LSCO2**, **LSCO2MAX**, **LSWASTE**, **LSWASTEMAX**, **LSWASTEWATER**, **LSWASTEWATERMAX** -- Resource names common to TAC and Ioncross life support systems.
-* **ECLSSCO2**, **ECLSSCO2MAX**, **ECLSSO2C**, **ECLSSO2CMAX** -- ECLSS for some reason uses it's own resource names.
-* **ABLATIVESHIELD**, **ABLATIVESHIELDMAX** -- Ablative shielding of Deadly Reentry.
-* **ISTTHERMALPOWER**, **ISTTHERMALPOWERMAX**, **ISTMEGAJOULES**, **ISTMEGAJOULESMAX**, **ISTANTIMATTER**, **ISTANTIMATTERMAX**, **ISTINTAKEATM**, **ISTINTAKEATMMAX**, **ISTUF4**, **ISTUF4MAX**, **ISTTHF4**, **ISTTHF4**, **ISTACTINIDES**, **ISTACTINIDESMAX**, **ISTDEPLETEDFUEL**, **ISTDEPLETEDFUELMAX**, **ISTSCIENCE**, **ISTSCIENCEMAX**, **ISTVACUUMPLASMA**, **ISTVACUUMPLASMAMAX**, **ISTARGON**, **ISTARGONMAX**, **ISTALIMINIUM**, **ISTALIMINIUMMAX**, **ISTEXOTICMATTER**, **ISTEXOTICMATTERMAX**, **ISTDEUTERIUM**, **ISTDEUTERIUMMAX**, **ISTLITHIUM**, **ISTLITHIUMMAX**, **ISTTRITIUM**, **ISTTRITIUMMAX**, **ISTWASTEHEAT**, **ISTWASTEHEATMAX**, **ISTLQDMETHANE**, **ISTLQDMETHANEMAX** -- KSP Interstellar resources.
-* **ELPROCKETPARTS**, **ELPROCKETPARTSMAX**, **ELPMETAL**, **ELPMETALMAX**, **ELPORE**, **ELPOREMAX** -- Extraplanetary Launchpads resources.
-* **NFARGON**, **NFARGONMAX**, **NFHYDROGEN**, **NFHYDROGENMAX**, **NFPTFE**, **NFPTFEMAX**, **NFSTOREDCHARGE**, **NFSTOREDCHARGEMAX**, **NFURANIUM**, **NFURANIUMMAX**, **NFDEPLETEDURANIUM**, **NFDEPLETEDURANIUMMAX** -- Near Future pack resources.
+* **KETHANE** -- obvious.
+* **MFLH2**, **MFLOX**,	**MFN2O4**, **MFMMH**, **MFAEROZINE**,  **MFUDMH**, **MFHYDRAZINE**,  **MFMETHANE**,  **MFNUCLEARFUEL**,  **MFNUCLEARWASTE**. -- Real Fuels from ModularFuels mod. If you use it, you should easily guess which one is which.
+* **LSFOOD**, **LSWATER**, **LSOXYGEN**, **LSCO2**, **LSWASTE**, **LSWASTEWATER**. -- Resource names common to TAC and Ioncross life support systems.
+* **ECLSSCO2**, **ECLSSO2C**. -- ECLSS for some reason uses it's own resource names.
+* **ABLATIVESHIELD** -- Ablative shielding of Deadly Reentry.
+* **ISTTHERMALPOWER**, **ISTMEGAJOULES**, **ISTANTIMATTER**, **ISTINTAKEATM**, **ISTUF4**,**ISTTHF4**,  **ISTACTINIDES**, **ISTDEPLETEDFUEL**, **ISTSCIENCE**, **ISTVACUUMPLASMA**, **ISTARGON**, **ISTALIMINIUM**, **ISTEXOTICMATTER**, **ISTDEUTERIUM**, **ISTLITHIUM**, **ISTTRITIUM**, **ISTWASTEHEAT**, **ISTLQDMETHANE**. -- KSP Interstellar resources.
+* **ELPROCKETPARTS**, **ELPMETAL**, **ELPORE**. -- Extraplanetary Launchpads resources.
+* **NFARGON**, **NFHYDROGEN**, **NFPTFE**, **NFSTOREDCHARGE**, **NFURANIUM**, **NFDEPLETEDURANIUM**. -- Near Future pack resources.
 
 So why does everyone need their own kind of uranium...
 
 An alphabetically sorted list of all resources present in the craft is available as well:
 
-* **LISTR_**<*id*>**_**<**NAME**|**VAL**|**MAX**> -- where id's start with 0,
-VAL is the current value and MAX is the total storable quantity, so
+* **LISTR_**<*id*>**_**<**NAME**|**VAL**|**MAX**|**PERCENT**> -- where id's start with 0,
+VAL is the current value and MAX is the total storable quantity, while PERCENT is the ratio, so
 LISTR_0_NAME is the name of the first resource in an alphabetically
 sorted list.
 
