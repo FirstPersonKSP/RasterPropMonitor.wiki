@@ -40,3 +40,33 @@ The method that returns the page is named ShowLog, i.e. to add it to a page, you
 					method = ShowLog
 					pageTitle = ========== Flight Log ==========
 				}
+
+### JSITargetMenu
+
+This page handler permits the user to select a target, be it a vessel, a vessel's docking port, or a celestial body, without ever leaving the IVA. It is essentially unusable when your monitor prop does not have global buttons, so beware:
+
+		PAGEHANDLER
+		{
+			name = JSITargetMenu
+			method = ShowMenu
+			buttonClickMethod = ButtonProcessor
+			pageActiveMethod = PageActive
+                        ...configuration options go here.
+		}
+
+Configuration options:
+
+* **pageTitle** -- The title of the menu page, if any. Suffers from the usual <=/=> replacement requirement if you wish to substitute variables.
+* **refreshMenuRate** -- List of vessels and docking ports available will be updated once every this number of frames. Defaults to 60.
+* **buttonUp** -- Number of global button that will navigate up in the currently displayed menu.
+* **buttonDown** -- Number of global button that will navigate down in the currently displayed menu.
+* **buttonEnter** -- Number of global button that will select the current menu item. For all menus except the root this will mean targeting it.
+* **buttonEsc** -- Number of global button that will go to an upper level menu.
+* **buttonHome** -- Number of global button that will switch the sorting order between alphabetic (default) and distance. Docking ports are not sorted by either.
+* **nameColor** -- Color of the item names in lists.
+* **distanceColor** -- Color of the distances in lists.
+* **selectedColor** -- Color of the currently targeted item. When a docking port is targeted, the vessel it belongs to also counts as targeted.
+* **distanceColumn** -- Names of vessels will be truncated to start the separate column of distances, this is how far it will be from the beginning of the line.
+* **distanceFormatString** -- Format string for the distance. Defaults to " <=0:SIP_6=>m".
+
+Menu of the target docking ports will only be available if the vessel is loaded, which, unless you use a mod that alters the loading distance, is 2.3km away from your vessel. It will be available when you select an already targeted vessel again.
