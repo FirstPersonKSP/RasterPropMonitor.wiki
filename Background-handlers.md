@@ -127,4 +127,4 @@ A markup line is defined using a top-level config section "JSISCANSATVECTORMARK"
 		vertex = 0,0
 	} 
 
-**body** is the name of the celestial body the section applies to, **color** is the color to draw the line with -- it is optional and defaults to white. **vertex** points are `<longitude>,<latitude>`, i.e. x,y. This example will draw a square on the map of Kerbin, which starts in longitude 0, latitude 0, goes on to 0,5 and eventually loops back to 0,0 completing the square, using a red color with alpha value 0.5.
+**body** is the name of the celestial body the section applies to, **color** is the color to draw the line with -- it is optional and defaults to white. **vertex** points are `<longitude>,<latitude>`, i.e. x,y, expressed as degrees with fractional values. This example will draw a square on the map of Kerbin, which starts in longitude 0, latitude 0, goes on to 0,5 and eventually loops back to 0,0 completing the square, using a red color with alpha value 0.5. You can use www.kerbalmaps.com to look up coordinates of the points -- remember that it lists latitude above longitude, while JSISCANsatRPM wants longitude first, latitude second.
