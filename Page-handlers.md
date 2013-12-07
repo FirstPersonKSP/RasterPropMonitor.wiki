@@ -70,4 +70,4 @@ Configuration options:
 * **distanceColumn** -- Names of vessels will be truncated to start the separate column of distances, this is how far it will be from the beginning of the line.
 * **distanceFormatString** -- Format string for the distance. Defaults to " <=0:SIP_6=>m".
 
-Menu of the target docking ports will only be available if the vessel is loaded, which, unless you use a mod that alters the loading distance, is 2.3km away from your vessel. It will be available when you select an already targeted vessel again.
+Menu of the target docking ports will only be available if the vessel is loaded, which, unless you use a mod that alters the loading distance, is 2.3km away from your vessel. It will be shown when you select an already targeted vessel again.
