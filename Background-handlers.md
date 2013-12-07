@@ -114,7 +114,7 @@ The map module can draw trails depicting the path the vessel actually took. Trai
 
 JSISCANsatRPM supports marking up the map with lines defined as a chain of longitude/latitude points on the sphere, which lets you draw airstrip approach "funnels" and otherwise draw on the map itself. The lines are drawn exactly like the orbits and trails are, i.e. with vectors. 
 
-A markup line is defined using a top-level config section "JSISCANSATVECTORMARK", which needs to be in it's own .cfg file. The file can be located anywhere at all, all markup sections defined anywhere in any file within GameData will be drawn. *(Unfortunately that means they will only refresh if you reload the gamedatabase)* Each section draws exactly one line, from start point to end. One file can contain any number of sections. For example:
+A markup line is defined using a top-level config section "JSISCANSATVECTORMARK", which needs to be in it's own .cfg file. The file can be located anywhere at all, all markup sections defined anywhere in any file within GameData will be drawn. *(Unfortunately that means they will only refresh if you reload the GameDatabase, which somewhat complicates editing.)* Each section draws exactly one line, from start point to end, i.e. it draws a line between each consecutive pair of points. One file can contain any number of sections. For example:
 
 	JSISCANSATVECTORMARK
 	{
@@ -127,4 +127,4 @@ A markup line is defined using a top-level config section "JSISCANSATVECTORMARK"
 		vertex = 0,0
 	} 
 
-This example will draw a square on the map of Kerbin, which starts in longitude 0, latitude 0, goes on to 0,5 and eventually loops back to 0,0 completing the square, using a red color with alpha value 0.5. 
+This example will draw a square on the map of Kerbin, which starts in longitude 0, latitude 0, goes on to 0,5 and eventually loops back to 0,0 completing the square, using a red color with alpha value 0.5. If the color is not defined, the line will be the default white.
