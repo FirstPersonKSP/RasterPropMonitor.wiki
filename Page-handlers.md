@@ -66,6 +66,7 @@ Configuration options:
 * **nameColor** -- Color of the item names in lists.
 * **distanceColor** -- Color of the distances in lists.
 * **selectedColor** -- Color of the currently targeted item. When a docking port is targeted, the vessel it belongs to also counts as targeted.
+* **unavailableColor** -- Color of the items that are not available. KSP does not let you target the celestial you are currently orbiting, as well as vessels in spheres of influence other than the one you're currently in.
 * **distanceColumn** -- Names of vessels will be truncated to start the separate column of distances, this is how far it will be from the beginning of the line.
 * **distanceFormatString** -- Format string for the distance. Defaults to " <=0:SIP_6=>m".
 
