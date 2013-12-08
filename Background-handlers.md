@@ -41,7 +41,7 @@ Configuration options:
 * **ballOpacity** -- The opacity of the ball image. Defaults to 0.8, 1 being the highest.
 * **ballColor** -- Tint color for the ball image, defaults to white.
 * **markerScale** -- Size of individual markers in units, or rather, distance from the center to the edge. Defaults to 0.1, i.e. 1/10th of the ball's diameter.
-* **progradeColor**, **maneuverColor**, **targetColor**, **normalColor**, **radialColor** -- Colors of the respective markers. Since marker alpha color is used to enable ghosting, alpha in these colors will be ignored.
+* **progradeColor**, **maneuverColor**, **targetColor**, **normalColor**, **radialColor**, **dockingColor** -- Colors of the respective markers. "Docking" is the target dock orientation marker. Since marker alpha color is used to enable ghosting, alpha in these colors will be ignored.
 * **headingBar** -- Texture URL of the heading bar, i.e. compass. You want it to be a long, thin horizontal ribbon that loops, starts at 0 degrees and covers the entire 360.
 * **headingBarPosition** -- x,y,width,height of the heading bar, in units.
 * **headingSpan** -- How much of the heading texture should be visible on the heading bar at any given time. Defaults to 0.25.
