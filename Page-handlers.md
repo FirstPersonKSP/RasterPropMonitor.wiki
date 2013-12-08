@@ -69,5 +69,6 @@ Configuration options:
 * **unavailableColor** -- Color of the items that are not available. KSP does not let you target the celestial you are currently orbiting, as well as vessels in spheres of influence other than the one you're currently in. This color will be used to grey them out.
 * **distanceColumn** -- Names of vessels will be truncated to start the separate column of distances, this is how far it will be from the beginning of the line.
 * **distanceFormatString** -- Format string for the distance. Defaults to " <=0:SIP_6=>m".
+* **menuTitleFormatString** -- Menu title format string. You can't use variables in this one, but the title of the menu predefined for various menu branches will be inserted in place of {0} -- which has to be written as <=0=> because it's being loaded from a .cfg file.
 
 Menu of the target docking ports will only be available if the vessel is loaded, which, unless you use a mod that alters the loading distance, is 2.3km away from your vessel. It will be shown when you select an already targeted vessel again.
