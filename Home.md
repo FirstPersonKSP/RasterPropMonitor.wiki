@@ -29,5 +29,6 @@ this way at least avoids the dll conflicts.
   * [[Page handlers]]
   * [[Background handlers]]
 * [[Changelog]]
+* [[Variables deprecated in v0.10]]
 
 ![](http://i.imgur.com/68q5rv2.png)
