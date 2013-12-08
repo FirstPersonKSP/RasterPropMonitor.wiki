@@ -37,7 +37,6 @@ Configuration options:
 * **navBallModel** -- The model URL for the actual navball. Required parameter. You want it to be mapped in such a way that the point marking 0,0,0 on the ball is the one you see if you look from a camera positioned in Z+ direction. You also want it to have a radius of 0.5 units, but how exactly to map a texture is entirely up to you.
 * **ballIsEmissive** -- Boolean, defaults to false. In the default case, the ball will be rendered using KSP/Unlit shader, in case this variable is true, KSP/Emissive/Diffuse will be used instead and the texture you supply will be used for both texture layers. Unlit looks slightly better, but Emissive/Diffuse is more resilient to the ball catching IVA spotlights.
 * **staticOverlay** -- The texture URL for static overlay elements of the navball assembly -- the 'plane' in the middle and other things. Will be mapped onto a generated square 2x2 units above the center of the navball.
-* **screenAspect** -- The width of the screen divided by it's height. Defaults to 1.35 for historical reasons.
 * **backgroundColor** -- The background color of the screen. Defaults to black, but if you want a clear screen you might want to try 0,0,0,0 instead.
 * **ballOpacity** -- The opacity of the ball image. Defaults to 0.8, 1 being the highest.
 * **ballColor** -- Tint color for the ball image, defaults to white.
