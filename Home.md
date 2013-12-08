@@ -28,7 +28,7 @@ this way at least avoids the dll conflicts.
   * [[Part modules]]
   * [[Page handlers]]
   * [[Background handlers]]
-* [[Change log|Changelog]]
+* [[Changelog|Change log]]
 * [[Variables deprecated in v0.10]]
 
 ![](http://i.imgur.com/68q5rv2.png)
