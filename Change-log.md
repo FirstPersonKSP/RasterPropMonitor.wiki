@@ -1,4 +1,33 @@
 
+### RasterPropMonitor 0.9
+
+#### Bugs fixed
+* Monitor would choke on pages which contained no sources of text. Not anymore.
+* When switching from a page with a working camera to a page where a camera is missing, the screen would keep showing the working one. Fixed.
+* An obscure API issue has been caught before anyone but me used it, whee.
+* Some inconsistencies which could have hindered using transparent colors for certain elements were corrected, if you previously tried to make a transparent display and it didn't work, try again the same way.
+
+#### New features
+* I promised SCANsat integration, and here it is, for suitably small values of "here": Meet JSISCANsatRPM. I'd wager those suitably small values will suffice for just about anyone, though. There probably still are some bugs in it. It will obviously remain inactive if SCANsat is not installed.
+* Colortags! All text on the monitors can now be colorised letter by letter by using [#rrggbbaa] color sequences in the text -- see the documentation. Associated changes make it easier to create a transparent display, since default text transparency can also be set.
+* JSISetInternalCameraFOV module can help you get around the fact that the FOV of IVA cameras is not configurable and fisheye deformation can be too high for some pod layouts.
+* By popular demand, slope of the surface in degrees is now available as a variable. Also, biome name. (Exactly the way MechJeb displays it). Also a shortened biome name for when you can't be bothered to use the full one.
+* Pages with background handlers that could not be loaded *(for example, if JSISCANsatRPM did not load, because the user doesn't have SCANsat)* will now fallback to camera or texture background if those are also present in the page configuration. The same thing will happen with page handlers -- if the handler did not load, the page will fallback to text defined by other means.
+* The example prop is replaced by the new MFD courtesy of alexustas, which lets me enable the navball plugin and the map plugin on it -- there's enough buttons now and some are left over. The old example prop will continue working if you installed it into any other pods, unless you do the silly thing and delete it.
+
+### RasterPropMonitor 0.8
+
+#### Bug fixes
+* JSIActionGroupSwitch would make sounds even if you're out of IVA, which is silly when JSIInternalBackgroundNoise makes a point not to.
+* JSIPrimaryFlightDisplay had the icons for direction to target and direction from target backwards.
+
+#### New features
+* JSIVariableLabel module introduced, to be used when making short variable-based labels that don't warrant the full monitor treatment... though that was out with version 0.7b.
+* A small breaking API change before anyone actually releases anything using it -- page handler functions now get the screen size in characters as arguments. If anyone has been using it and not telling me, sorry folks.
+* JSIExternalCameraSelector now displays a rough indication of where the camera is pointing while in the editor, (it's "rough" because it does not reflect the final field of view and uses the default of 60 degrees, since external camera parts can't know what it will be) and allows you to select the camera ID during construction. Mouse over the camera and press space to do increment the ID. Hold down U to display the fields of view of all bolt-on cameras. Camera IDs are selected in order as you add parts. (Except when you're adding parts in symmetry, in which case all symmetric parts start out with the same ID and changing it breaks symmetry.) This works for the cameras patched the into stock docking ports by the enclosed package as well. It might still be a little buggy, so if you break it, I'd love to see exact steps to replication.
+* Monitors and internal light switches, as well as the background noise module now require electric charge to work. They do NOT actually consume power -- I believe ModuleCommand's electric charge consumption is sufficient to reflect the power needs of flight instruments, and you should mess with that number instead -- they just shut down as ElectricCharge falls below 0.01 units. There's an option to turn that requirement off.
+* A few more new variables -- total effective ISP of all active engines, maneuver node burn time, pod temperature, support for ECLSS-specific resource names, and maybe something else that I missed.
+
 ### RasterPropMonitor 0.7
 
 #### Bug fixes
