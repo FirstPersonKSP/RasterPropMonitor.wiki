@@ -43,8 +43,10 @@ This will format an angle into degrees, minutes and seconds, inserting appropria
 
 All other characters will be passed unaltered. Example usage:
 
-    {0:DMSd+ mm+ ss+ N} -- will format a latitude value exactly like the old LATITUDE_DMS variable would.
-    {0:DMSd+ mm+ ss+ E} -- will format a longitude value exactly like the old LONGITUDE_DMS variable would.
+    {0:DMSd+ mm+ ss+ N} -- will format a latitude value exactly 
+                           like the old LATITUDE_DMS variable would.
+    {0:DMSd+ mm+ ss+ E} -- will format a longitude value exactly
+                           like the old LONGITUDE_DMS variable would.
 
 #### Time formatting
 
