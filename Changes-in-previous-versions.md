@@ -1,4 +1,3 @@
-
 ### RasterPropMonitor 0.9
 
 #### Bugs fixed
