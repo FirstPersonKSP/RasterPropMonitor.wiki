@@ -19,8 +19,6 @@
 * [[Changes in previous versions]]
 * [[Variables deprecated in v0.10]]
 
-### Important notice
-
 Please, if you use this plugin to create a screen of your own, distribute a copy of the plugin in this fashion with your mod package:
 
 * GameData\YourGamedataDirectory\Whatever
