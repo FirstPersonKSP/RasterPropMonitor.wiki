@@ -17,6 +17,7 @@ I am warning you that my understanding of the mathematics involved is practicall
 * **ATMPRESSURE** -- Current atmospheric pressure.
 * **ATMDENSITY** -- Current atmospheric density.
 * **DYNAMICPRESSURE** -- Current dynamic pressure.
+* **ATMOSPHEREDEPTH** -- A value between 0 (no atmosphere) to 1 (deepest atmosphere). Behaves much like the stock atmosphere gauge and can be used to drive your own atmosphere gauge of the same kind with JSIVariableAnimator, though not *quite* identical. 
 
 ## Altitudes
 
