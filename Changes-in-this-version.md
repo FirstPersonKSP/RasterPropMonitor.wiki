@@ -1,4 +1,4 @@
-RasterPropMonitor v0.10
+### RasterPropMonitor v0.10
 
 Special thanks to MOARdV who is responsible for numerous bug fixes and improvements in this release.
 
