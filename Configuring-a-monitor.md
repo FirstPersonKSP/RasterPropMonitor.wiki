@@ -19,7 +19,8 @@ There's one more module you will need, **JSIInternalPersistence**. Notice that i
 * **buttonClickVolume** -- Volume of the button click, defaults to 0.5. 
 * **refreshDrawRate**,**refreshTextRate**,**refreshDataRate** -- The three different refresh rates for the monitor, expressed in number of frames that will be skipped before the specified refresh occurs. *Draw* is how often the screen will be repainted -- any background, including a camera, will be repainted that often. *Text* is how often a page definition will be reassembled into actual characters. *Data* is how often certain more resource-intensive data collection operations will run.
 * **needsElectricCharge** -- Boolean, defaults to true. RasterPropMonitor does not actually consume electric charge *(if you feel it is warranted, you can just add the power consumption to ModuleCommand of your pod)* but if this variable is true, the monitor will go blank when no power is available.
-* **defaultFontTint** -- An RGBA color, this tint will be applied to the font when printing unless colortags change it. A normal non-transparent white is the default, if you, e.g. want a transparent font, you can make it something like 1,1,1,0.5
+* **defaultFontTint** -- Optional, defaults to 1,1,1,1. An RGBA color, this tint will be applied to the font when printing unless colortags change it. A normal non-transparent white is the default, if you, e.g. want a transparent font, you can make it something like 1,1,1,0.5
+* **noSignalTextureURL** -- Optional. If the page is supposed to display a camera view but can't, because the camera is missing or destroyed, the texture referenced by this URL will be displayed instead.
 
 Multiple screens in the same IVA will share their computing modules, but this also means that the lowest refreshTextRate and refreshDataRate among all those given will be used when computing variables. refreshDrawRate remains individual per monitor.
 
