@@ -25,6 +25,7 @@ Special thanks to MOARdV who is responsible for numerous bug fixes and improveme
 * New ATMOSPHEREDEPTH variable lets you replace the stock atmosphere depth gauge.
 * Multiple pages within the same monitor can now coexist on the same button. They will be cycled between when this button is pressed. This ensures the example prop will remain in service for quite a while. :)
 * Patches to put monitors into Mk1 and Mk2 lander cans and an improved patch adding an extra monitor into Mk1-2 pod courtesy of therealcrow999 are now included.
+* Supplied patch for docking ports now also adds cameras to all IACBM docking ports. This may change in the future if sumghai decides to add RPM to Karmony internals.
 * Patches to put monitors in B9 cockpits courtesy of Nazari are now included. This is completely unofficial -- should bac9/Taverius decide to do that themselves or complain about this inclusion, these patches will be discontinued.
 
 Please pay special attention to [documentation on new formatters](https://github.com/Mihara/RasterPropMonitor/wiki/Writing-page-definition-files). See the **full [list of deprecated variables and their suggested replacements](https://github.com/Mihara/RasterPropMonitor/wiki/Variables-deprecated-in-v0.10).**
