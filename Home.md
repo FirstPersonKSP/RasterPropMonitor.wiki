@@ -27,7 +27,8 @@ While GPLv3 license leaves your hands free to do more or less whatever, includin
   * [[Part modules]]
   * [[Page handlers]]
   * [[Background handlers]]
-* [[Change log]]
+* [[Changes in this version]]
+* [[Changes in previous versions]]
 * [[Variables deprecated in v0.10]]
 
 ![](http://i.imgur.com/68q5rv2.png)
