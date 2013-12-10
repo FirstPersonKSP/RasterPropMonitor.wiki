@@ -52,8 +52,18 @@ Page text can be defined in one of three ways:
 A page background is defined in one of three ways:
 
 * A **Background Handler**. This works just like a Page Handler but the block is named **BACKGROUNDHANDLER{}**. It takes precedence over other kinds of background. If the background handler did not load (either due to not being present in the system or due to linking to a foreign plugin that isn't) other background options will take effect. See [[Background Handlers]].
-* A **cameraTransform** option, this is the name of a transform marking the location of an external camera. *(See [[Setting up cameras]])* If that option is present, an extra option, **fov**, sets the field of view of that camera in degrees. It takes precedence over a texture URL, which is...
+* A **cameraTransform** option, this is the name of a transform marking the location of an external camera. *(See [[Setting up cameras]] and below)* It takes precedence over a texture URL, which is...
 * A **textureURL** option. This is a texture URL in the usual KSP sense that will be used as a background for this page, and this page only. It will be painted onto the screen and stretched across the entirety of it.
+
+#### Extra camera configuration options
+
+Cameras, beyond the primary `cameraTransform` option which defines where the camera will be and where it will point have extra options that define their field of view -- i.e. zoom level:
+
+* **fov** -- A fixed field of view in degrees. This takes precedence over a mutable field of view, which is defined by these options:
+* **zoomFov** -- `<minimumFOV>,<maximumFOV>,<number_of_steps>`. The first two values are in degrees, the third is the number of steps that this range will be divided into. Cameras will start out at maximumFOV, the current zoom level will not persist.
+* **zoomButtons** -- `<zoomOut>,<zoomIn>` are numbers of globalButtons that will be taken to mean 'zoom out' and 'zoom in' respectively and pressing these buttons will step through the FOV range.
+
+Beware that page handlers will also receive those button presses, which makes zooming cameras incompatible with those of them that require button presses.
 
 ### JSIInternalPersistence configuration.
 
