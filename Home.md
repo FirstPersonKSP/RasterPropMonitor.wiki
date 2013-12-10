@@ -33,4 +33,4 @@ While GPLv3 license leaves your hands free to do more or less whatever, includin
 * [[Changes in previous versions]]
 * [[Variables deprecated in v0.10]]
 
-<img url="http://i.imgur.com/68q5rv2.png" width=450 />
+<img src="http://i.imgur.com/68q5rv2.png" width=450 />
