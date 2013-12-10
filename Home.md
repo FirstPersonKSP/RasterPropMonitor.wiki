@@ -1,5 +1,7 @@
 ## RasterPropMonitor: Developer's manual.
 
+<p align="center"><img src="http://i.imgur.com/68q5rv2.png" width="500" /></p>
+
 ### Important notice
 
 Please, if you use this plugin to create a screen of your own, distribute a copy of the plugin in this fashion with your mod package:
@@ -15,8 +17,6 @@ https://github.com/Mihara/RasterPropMonitor/
 While GPLv3 license leaves your hands free to do more or less whatever, including taking over the project if I no longer have the interest to continue it, this way at least avoids the dll conflicts.
 
 **Warning**: This manual reflects the current state of development, *(I literally edit it every time I change something)* and may *(and often does)* run ahead of the last published version. A snapshot of it reflecting the state at the moment of release is included in the release since version 0.10, so in case of doubt, please refer to that. The version on the wiki should directly correspond to the current [development build](https://dl.dropboxusercontent.com/u/532373/RasterPropMonitor-dev.zip), but do not attempt to install it unless you know what you are doing, because it literally gets updated every time I press the build button, so it isn't guaranteed to work at all.
-
-<p align="center"><img src="http://i.imgur.com/68q5rv2.png" width="450" /></p>
 
 ### Contents
 
