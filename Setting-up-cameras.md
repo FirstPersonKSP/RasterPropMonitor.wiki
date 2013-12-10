@@ -7,5 +7,5 @@ expect.
 
 The camera's aspect ratio is set in the RasterPropMonitor module, using the `cameraAspect = ...` option, so you can tune the aspect ratio to your monitor's size. A perfectly proportioned 4:3 screen has a cameraAspect of ~1.3333.
 
-The `fov` option set inside the page definition block will determine the field of view of the camera.
+Everything else about the camera is set up within page definition blocks.
 
