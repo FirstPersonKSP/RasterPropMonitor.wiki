@@ -11,6 +11,7 @@ Special thanks to MOARdV who is responsible for numerous bug fixes and improveme
 * JSISCANsatRPM now correctly draws lines that cross the map around the back, which it previously had to avoid drawing at all.
 * InternalCameraTargetHelper will now prevent all doubleclicking from clearing your target while you're in IVA, not just doubleclicking that results in looking through windows. If you dislike that behaviour, you just need to remove `MODULE {name=InternalCameraTargetHelper}` from configuration.
 * Time to impact calculations should handle descent in atmosphere and under acceleration better.
+* It was possible for an immutable page to remain on the monitor if it needs electric charge and there is no electric charge in the ship.
 
 ### New features
 * One more small breaking API change before I catch anyone else using it, hopefully the last one of those: Background handlers now receive the cameraAspect as a parameter beyond the actual RenderTexture. Which means that JSIPrimaryFlightDisplay no longer needs the screenAspect parameter and will ignore it.
