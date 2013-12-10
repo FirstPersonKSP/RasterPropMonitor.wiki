@@ -23,7 +23,7 @@ Special thanks to MOARdV who is responsible for numerous bug fixes and improveme
 * All named resources and alphabetically listed resources now also have variables that return percent of total capacity as a number from 0 to 1.
 * Reference information about planetary bodies is now available as variables, for body currently being orbited and for a target celestial body.
 * New ATMOSPHEREDEPTH variable lets you replace the stock atmosphere depth gauge.
-* Multiple pages within the same monitor can now coexist on the same button. They will be cycled between when this button is pressed.
+* Multiple pages within the same monitor can now coexist on the same button. They will be cycled between when this button is pressed. This ensures the example prop will remain in service for quite a while. :)
 * Patches to put monitors into Mk1 and Mk2 lander cans courtesy of therealcrow999 are now included.
 * Patches to put monitors in B9 cockpits courtesy of Nazari are now included. This is completely unofficial -- should bac9/Taverius decide to do that themselves or complain about this inclusion, these patches will be discontinued.
 
