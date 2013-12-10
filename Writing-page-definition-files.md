@@ -4,7 +4,7 @@ some examples you can see [this handy blog post](http://blog.stevex.net/string-f
 
     Altitude is {0:##0.00} $&$ ALTITUDE
 
-The special sequence of symbols "**$&$**" separates the text to be printed from a space-separated list of variables to be inserted into the format specifiers on the line. It might not be very obvious, but the first character of the {} format specifier is the index of the variable in the list, starting with 0. There are a lot of tricks you can do by abusing the capability of String.Format to select between different formats *(and by extension, select what to print at all)* depending on whether a certain variable is positive, negative or zero. For this reason, special variables that return -1 or 1  in specific situations are included.
+The special sequence of symbols "**$&$**" separates the text to be printed from a space-separated list of variables to be inserted into the format specifiers on the line. It might not be very obvious, but the first character of the {} format specifier is the index of the variable in the list, starting with 0. There are a lot of tricks you can do by abusing the capability of String.Format to select between different formats *(and by extension, select whether to print anything at all)* depending on whether a certain variable is positive, negative or zero. For this reason, special variables that return -1 or 1  in specific situations are included.
 
 While debugging your page definition, it helps to know that the plugin reloads page definitions from disk, *(the ones stored in files, at least)* every time it is instantiated, which is every time the vessel is loaded -- which happens if you go back to the space center and return, or even simply switch to an out of range vessel and back.
 
