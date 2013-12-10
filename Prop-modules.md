@@ -74,3 +74,11 @@ This module is appropriate to use when you need to display a variable somewhere,
 * **transformName** -- The name of the transform the text will be attached to. The transform needs to be a Unity collider oriented Z- away from the surface the text is to be visible on and X+ to the right.
 * **fontSize** -- The size of the font. Defaults to 0.008, and is measured in somewhat bizarre units. Don't blame me, I'm just reaching into the guts of a stock feature here. :)
 * **refreshRate** -- How often the text will be recomputed.
+
+### JSIRemoteButton
+
+Sometimes, it is necessary for one reason or another to have a monitor as one prop, but buttons that control it as a completely different prop in a different corner of the capsule. This module solves this problem by creating extra buttons which remotely click the buttons in some other prop. The buttons on the remote end must exist, although they need not be visible or actually clickable by the user. 
+
+* **localButtonTransform** -- Name of the local button transform in the prop that JSIRemoteButton lives in.
+* **remoteButtonTransform** -- Name of the remote button transform in that other prop JSIRemoteButton is supposed to control.
+* **remoteButtonPropID** -- The prop ID of that other prop. Prop IDs are numbers in order of occurence of the PROP{} block in internal.cfg, starting with 0. Beware, upon saving an IVA from Unity, prop IDs may change, as PropTools reorders them alphabetically.
