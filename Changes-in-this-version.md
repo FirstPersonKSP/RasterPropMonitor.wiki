@@ -1,3 +1,5 @@
-### RasterPropMonitor v0.11
+### RasterPropMonitor v0.11-dev
 
-None yet -- just made a public release of v0.10. See [PLANS](https://github.com/Mihara/RasterPropMonitor/blob/master/PLANS.md).
+* JSIRemoteButton introduced to allow you to have buttons that control a monitor *(Actually, they work for any button or switch in the package, because everything in here uses the same button class.)* separate from the monitor itself.
+
+See also [PLANS](https://github.com/Mihara/RasterPropMonitor/blob/master/PLANS.md).
