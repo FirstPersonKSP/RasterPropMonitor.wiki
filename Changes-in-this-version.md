@@ -6,7 +6,7 @@ Special thanks to MOARdV who is responsible for numerous bug fixes and improveme
 * The SI prefix formatter is now very definitely behaving to spec.
 * Targeting variables now correctly handle special targetable types introduced by MechJeb, i.e. a point on the ground, as well as their names.
 * Targeting variables applicable to celestial bodies will now return correct information about those.
-* Cameras will now try to show the effects produced by the Visual Enhancements mod. I'm not sure I like the results, but it's better than nothing. Proper support will be available when an upcoming release of Visual Enhancements gives unique names to the special camera objects it creates.
+* Cameras will now try to show the effects produced by the Visual Enhancements mod, inadequately. Proper support will be available when an upcoming release of Visual Enhancements gives unique names to the special camera objects it creates.
 * Color tags were handled incorrectly in cases of two consecutive color tags or a color tag ending the line with no subsequent spaces, which is now fixed.
 * JSISCANsatRPM now correctly draws lines that cross the map around the back, which it previously had to avoid drawing at all.
 * InternalCameraTargetHelper will now prevent all doubleclicking from clearing your target while you're in IVA, not just doubleclicking that results in looking through windows. If you dislike that behaviour, you just need to remove `MODULE {name=InternalCameraTargetHelper}` from configuration.
