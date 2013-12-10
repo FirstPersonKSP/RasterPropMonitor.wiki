@@ -20,7 +20,7 @@ The standard String.Format is extended with several extra format options to hand
 
 #### SI prefixes
 
-That is, kilo-meters, mega-meters, giga-meters, etc, which is very handy for altitudes and speeds.
+That is, kilo-meters, mega-meters, giga-meters, etc, which is very handy for altitudes, distances and speeds.
 
     {0:SIP_05.2}m/s $&$ VARIABLE
 
@@ -32,15 +32,15 @@ Assuming VARIABLE is a number, it will be formatted to fit into *5* characters, 
 
 This will format an angle into degrees, minutes and seconds, inserting appropriate characters denoting those if required:
 
-* DMS -- format prefix
-* N,S,E,W -- Any of these characters will be replaced by the correct character depending on the sign of the value. N and S will mean latitude is used, E and W will mean longitude is used.
-* d -- degrees, no padding.
-* dd -- degrees, zero padding.
-* m -- minutes, no padding
-* mm -- minutes, zero padding.
-* s -- seconds, no padding.
-* ss - seconds, zero padding.
-* + -- replaced by the appropriate degree-minute-second symbol, if encountered immediately after d, m or s.
+* **DMS** -- format prefix
+* **N**,**S**,**E**,**W** -- Any of these characters will be replaced by the correct character depending on the sign of the value. N and S will mean latitude is used, E and W will mean longitude is used.
+* **d** -- degrees, no padding.
+* **dd** -- degrees, zero padding.
+* **m** -- minutes, no padding
+* **mm** -- minutes, zero padding.
+* **s** -- seconds, no padding.
+* **ss** - seconds, zero padding.
+* **+** -- replaced by the appropriate degree-minute-second symbol, if encountered immediately after d, m or s.
 
 All other characters will be passed unaltered. Example usage:
 
@@ -51,23 +51,23 @@ All other characters will be passed unaltered. Example usage:
 
 #### Time formatting
 
-Kerbals have some special needs regarding the display of time -- for example, it makes no sense whatsoever to speak of Kerbal months. To fit those special needs, the KDT formatter was introduced. Notice that all of this refers to a "year" that is 365 days long, a "day" that is 24 hours long, etc -- actual orbital period of Kerbin is not used for Kerbal calendar anywhere in the game.
+Kerbals have some special needs regarding the display of time -- for example, it makes no sense whatsoever to speak of Kerbal months. To fit those special needs, the KDT formatter was introduced. Notice that all of this refers to a "year" that is 365 days long, a "day" that is 24 hours long, etc -- actual orbital and rotational periods of Kerbin are not used for Kerbal calendar anywhere in the game, and the real Kerbin year is just over 100 calendar days long.
 
-* KDT -- format prefix
-* + -- Replaced by a plus sign if the time span is positive and a minus sign if the time span is negative.
-* - -- Replaced by a space if the time span is positive, and a minus sign if the time span is negative.
-* y -- Number of years.
-* d -- Number of days.
-* D -- Number of whole days, i.e. assuming that there will be no years in the output.
-* h -- Number of hours.
-* H -- Number of whole hours, i.e. assuming that there will be no days or years in the output.
-* m -- Number of minutes.
-* M -- Number of whole minutes, i.e. assuming that there will be no hours or above in the output.
-* s -- Number of seconds.
-* S -- Number of whole seconds, i.e. assuming that we're only showing seconds.
-* f -- Fractional seconds. Repeating this character will produce further sub-second resolution.
+* **KDT** -- format prefix
+* **+** -- Replaced by a plus sign if the time span is positive and a minus sign if the time span is negative.
+* **-** -- Replaced by a space if the time span is positive, and a minus sign if the time span is negative.
+* **y** -- Number of years.
+* **d** -- Number of days.
+* **D** -- Number of whole days, i.e. assuming that there will be no years in the output.
+* **h** -- Number of hours.
+* **H** -- Number of whole hours, i.e. assuming that there will be no days or years in the output.
+* **m** -- Number of minutes.
+* **M** -- Number of whole minutes, i.e. assuming that there will be no hours or above in the output.
+* **s** -- Number of seconds.
+* **S** -- Number of whole seconds, i.e. assuming that we're only showing seconds.
+* **f** -- Fractional seconds. Repeating this character will produce further sub-second resolution.
 
-All other characters are passed unchanged. Using one specifier character will insert the entire number, i.e. Repeating the specifier character more than once means that the resulting number will be padded with zeroes to produce a string of that many characters. Examples:
+All other characters are passed unchanged. Using one specifier character will insert the entire number, without padding, no matter how long it ends up being. Repeating the specifier character more than once means that the resulting number will be padded with zeroes to produce a string of that many characters. Characters are not trimmed, so if there are more digits than would fit in the space given, they will overflow. Examples:
 
     {0:KDTyy:ddd:hh:mm:ss.f} -- Most time values were previously returned like this: no sign, 
                                 two digit year, three digit day, two digit hour, two digit minute,
