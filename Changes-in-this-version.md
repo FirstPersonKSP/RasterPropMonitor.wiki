@@ -27,6 +27,7 @@ Special thanks to MOARdV who is responsible for numerous bug fixes and improveme
 * Multiple pages within the same monitor can now coexist on the same button. They will be cycled between when this button is pressed. This ensures the example prop will remain in service for quite a while. :)
 * Multiple handler blocks (both page and background) are now allowed per page. The first one that successfully loads will be used -- which will be important when there are more alien plugin integration handlers.
 * Cameras can now optionally have their zoom levels (i.e. FOV) controllable by globalButtons.
+* Cameras can now optionally display a "no signal" texture if the camera was not found.
 * Supplied patch for docking ports now also adds cameras to all IACBM and SDHI docking ports. *(Except the developer preview version. Because sumghai mentioned native RPM use in Karmony IVAs.)*
 * Numerous patches for stock and mod capsules by Nazari and therealcrow are included.
 
