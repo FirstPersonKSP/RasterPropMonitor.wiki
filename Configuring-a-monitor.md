@@ -35,7 +35,7 @@ Page definitions are blocks of PAGE within the module configuration:
 
 Parameters within the PAGE block are:
 
-* **button** -- Button transform that will trigger that particular page.
+* **button** -- Button transform that will trigger that particular page. Multiple pages within the same monitor instance can share the same button transform -- if they do, clicking on this button will cycle between them. Sharing a button between multiple monitor instances within the same prop will produce errors, don't do that.
 * **default** -- If this parameter is set to anything, this page will be the one on the screen when the module finishes loading. If you include JSIInternalPersistence module in your prop.cfg for the pod, the page selected afterwards will persist upon reload of the vessel. *(see below)*
 
 You need to have at least one page. There is no hard limit to the number of pages. If there is a button option, but neither any text nor a background to in the page block, the screen will be blanked when this button is pressed.
