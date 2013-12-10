@@ -1,6 +1,6 @@
 ## RasterPropMonitor: Developer's manual.
 
-<p align="center"><img src="http://i.imgur.com/68q5rv2.png" width="500" /></p>
+<p align="center"><img src="http://i.imgur.com/68q5rv2.png" width="600" /></p>
 
 ### Important notice
 
