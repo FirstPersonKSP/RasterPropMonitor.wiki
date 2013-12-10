@@ -18,10 +18,7 @@ A function is included to enable and disable a light on the internal model, so y
   
 ### JSIPropTextureShift
 
-This module will shift a texture on the prop it is attached to once upon startup.
-Initially made to allow to use one model and one texture full of button names to
-create lots of individual switches, it can probably have other uses.
-Configuration options:
+This module will shift a texture on the prop it is attached to once upon startup. Initially made to allow to use one model and one texture full of button labels to create lots of individual buttons, it can probably have other uses. Configuration options:
 
 * **transformToShift** -- The name of the transform the texture on which will be shifted.
 * **layerToShift** -- Space-separated list of the layers to operate on. "\_MainTex" by default.
@@ -75,5 +72,5 @@ This module is appropriate to use when you need to display a variable somewhere,
 
 * **labelText** -- The text to be printed and processed. Obeys the same rules as the text given directly in prop.cfg, i.e. **{** and **}** must be replaced with **<=** and **=>** respectively. Colortags are supported just like in the monitors. 
 * **transformName** -- The name of the transform the text will be attached to. The transform needs to be a Unity collider oriented Z- away from the surface the text is to be visible on and X+ to the right.
-* **fontSize** -- The size of the font. Defaults to 0.008, and is measured in somewhat bizarre units.
+* **fontSize** -- The size of the font. Defaults to 0.008, and is measured in somewhat bizarre units. Don't blame me, I'm just reaching into the guts of a stock feature here. :)
 * **refreshRate** -- How often the text will be recomputed.
