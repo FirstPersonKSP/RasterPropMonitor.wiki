@@ -1,5 +1,9 @@
 ### RasterPropMonitor v0.11-dev
 
+#### Bugs fixed
+* Despite all precautions, targeting the Sun would still produce nonsensical results because it has no orbit. Fixed.
+
+#### New features
 * JSIRemoteButton introduced to allow you to have buttons that control a monitor *(Actually, they work for any button or switch in the package, because everything in here uses the same button class, but monitors are the only case where anyone's likely to need them.)* separate from the monitor itself.
 
 See also [PLANS](https://github.com/Mihara/RasterPropMonitor/blob/master/PLANS.md).
