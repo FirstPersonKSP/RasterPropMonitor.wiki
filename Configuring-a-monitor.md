@@ -61,7 +61,7 @@ A page background is defined in one of three ways:
 Cameras, beyond the primary `cameraTransform` option which defines where the camera will be and where it will point have extra options that define their field of view -- i.e. zoom level:
 
 * **fov** -- A fixed field of view in degrees. This takes precedence over a mutable field of view, which is defined by these options:
-* **zoomFov** -- `<minimumFOV>,<maximumFOV>,<number_of_steps>`. The first two values are in degrees, the third is the number of steps that this range will be divided into. Cameras will start out at maximumFOV, the current zoom level will not persist.
+* **zoomFov** -- `<minimumFOV>,<maximumFOV>,<number_of_steps>`. The first two values are in degrees, the third is the number of button clicks it will take to reach from one to the other, with actual FOV values spread linearly between them. Cameras will start out at maximumFOV, the current zoom level will not persist.
 * **zoomButtons** -- `<zoomOut>,<zoomIn>` are numbers of globalButtons that will be taken to mean 'zoom out' and 'zoom in' respectively and pressing these buttons will step through the FOV range.
 
 Beware that page handlers will also receive those button presses, which makes zooming cameras incompatible with those of them that require button presses.
