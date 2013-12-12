@@ -35,8 +35,8 @@ to the output of a variable. The variables are the same as for the RasterPropMon
 * **animationName** -- Name of the animation.
 * **reverse** -- A boolean. If true, the animation will be reversed.
 * **refreshRate** -- Update the state of the prop once this number of frames.
-* **scale** -- <*VARIABLE*|*float value*>, <*VARIABLE*|*float value*> -- the first variable or value corresponds to the first frame of the animation, second variable or value corresponds to the last frame. 
-* **variableName** -- Name of the driving variable.
+* **scale** -- `<variable or float value>,<variable or float value>` -- the first variable or value corresponds to the first frame of the animation, second variable or value corresponds to the last frame. 
+* **variableName** -- Name of the driving variable. This is actually something of a misnomer, in that it can also be a floating point number, i.e. you can drive a scale around a static number if you want to.
 
 For example, to drive a fuel gauge, you give it `scale = 0,FUELMAX` and
 `variableName = FUEL`.
