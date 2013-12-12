@@ -128,6 +128,42 @@ A markup line is defined using a top-level config section "JSISCANSATVECTORMARK"
 
 **body** is the name of the celestial body the section applies to, **color** is the color to draw the line with -- it is optional and defaults to white. **vertex** points are `<longitude>,<latitude>`, i.e. x,y, expressed as degrees with fractional values. This example will draw a square on the map of Kerbin, which starts in longitude 0, latitude 0, goes on to 0,5 and eventually loops back to 0,0 completing the square, using a red color with alpha value 0.5. You can use www.kerbalmaps.com to look up coordinates of the points -- remember that it lists latitude above longitude, while JSISCANsatRPM wants longitude first, latitude second.
 
+### JSISteerableCamera
+
+This background handler provides an enhanced camera, allowing buttons in IVA to control not only the camera zoom, but pan as well (aiming the camera side-to-side and up-and-down).  Zoom and pan features are smooth and continuous while the associated buttons are held down.
+
+Caveats:
+
+* Cameras mounted on a ship can clip through the surface of the ship, which looks pretty bad.  This is especially easy to see when using negative pitch values, so remember to check how things look at all of the pan extents.
+* This module makes use of global buttons.  It needs at least one to do anything interactive, and really needs at least two.
+* Unless you have six global buttons available, you will not be able to have a camera that features full movement.
+
+				BACKGROUNDHANDLER
+				{
+					name = JSISteerableCamera
+					method = RenderCamera
+
+					buttonClickMethod = ClickProcessor
+					buttonReleaseMethod = ReleaseProcessor
+					...configuration options go here.
+				}
+
+Configuration options:
+
+* **cameraTransform** -- Name of the camera transform that will be used to draw the background for the page.
+* **fovLimits** -- the maximum and minimum field-of-view for the camera, in degrees.
+* **zoomRate** -- controls how quickly the zoom transitions, in degrees-per-second.
+* **yawLimits** -- the maximum amount the camera can pan to the left and right.  Negative values are to the left.  The left limit must be zero or less, while the right limit must be zero or more.
+* **yawRate** -- controls how quickly the camera pans from side-to-side, in degrees-per-second.
+* **pitchLimits** -- the maximum amount the camera can pan up and down.  Negative values are down.  The down limit must be zero or less, while the up limit must be zero or more.
+* **pitchRate** -- controls how quickly the camera pans up and down, in degrees-per-second.
+* **zoomIn** -- Number of the globalButton that will zoom the camera in.
+* **zoomOut** -- Number of the globalButton that will zoom the camera out.
+* **yawLeft** -- Number of the globalButton that will pan the camera left.
+* **yawRight** -- Number of the globalButton that will pan the camera right.
+* **pitchUp** -- Number of the globalButton that will pan the camera up.
+* **pitchDown** -- Number of the globalButton that will pan the camera down.
+
 ### JSIVariableGraph
 
 This background handler will draw a nice time-based graph of whichever variables you wish. *(See [[Defined variables]])* Limitations:
