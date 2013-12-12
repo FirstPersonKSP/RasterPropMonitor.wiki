@@ -26,7 +26,7 @@ Multiple screens in the same IVA will share their computing modules, but this al
 
 ### A note on buttons
 
-All the components of RasterPropMonitor use the same button handling routines, and beyond a simple name of a transform (which must be located within the same prop as the module that will consume this button) they can also handle expressions in the form of `<transform name>|<prop ID>`, where "prop ID" is the number of the prop that the button should be located on in the list of props within the internal.cfg, starting with 0. Beware, every time you save the internal from Unity, it will sort the props alphabetically, which may cause prop IDs to change!
+All the components of RasterPropMonitor use the same button handling routines, and beyond a simple name of a transform (which must be located within the same prop as the module that will consume this button) they can also handle expressions in the form of `<transform name>|<prop ID>`, where "prop ID" is the number of the prop that the button should be located on in the list of props within the internal.cfg, starting with 0. This also works in lists of globalButtons. Beware, every time you save the internal from Unity, it will sort the props alphabetically, which may cause prop IDs to change! This may also make configurations which use multiple identical monitors very difficult to maintain, so it's not recommended to use this feature unless you need a unique monitor.
 
 ### Page definitions.
 
