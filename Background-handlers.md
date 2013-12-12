@@ -127,3 +127,53 @@ A markup line is defined using a top-level config section "JSISCANSATVECTORMARK"
 	} 
 
 **body** is the name of the celestial body the section applies to, **color** is the color to draw the line with -- it is optional and defaults to white. **vertex** points are `<longitude>,<latitude>`, i.e. x,y, expressed as degrees with fractional values. This example will draw a square on the map of Kerbin, which starts in longitude 0, latitude 0, goes on to 0,5 and eventually loops back to 0,0 completing the square, using a red color with alpha value 0.5. You can use www.kerbalmaps.com to look up coordinates of the points -- remember that it lists latitude above longitude, while JSISCANsatRPM wants longitude first, latitude second.
+
+### JSIVariableGraph
+
+This background handler will draw a nice time-based graph of whichever variables you wish. *(See [[Defined variables]])* Limitations:
+
+* There is no hard limit of number of variables per graph, but all the variables within the same graph will be graphed to the same scale.
+* Graph data points will not persist.
+
+		BACKGROUNDHANDLER
+		{
+			name = JSIVariableGraph
+			method = RenderGraphs
+			...configuration options go here
+		}
+
+Configuration options:
+
+* **graphSet** -- Name of the graph set to draw, see below. Required.
+* **graphRect** -- `<left>,<bottom>,<right>,<top>` -- Edges of the graph on the screen, in pixels, counting from the bottom left corner of the screen.
+* **xSpan** -- Number of seconds that fits in the graph across X.
+* **ySpan** -- `<minimum>,<maximum>` -- Minimum and maximum of the graph across Y.
+* **secondsBetweenSamples** -- How often will the values be sampled for inclusion in the graph. Defaults to once per 0.5 seconds.
+* **borderColor** -- Color that will be used to draw the lines denoting the edges of the graph. Defaults to white.
+* **borders** -- 0, 2 or 4. If 0, no borders will be drawn. If 2, two lines will be drawn - the minimum X and minimum Y, this is the default. If 4, all four borders will be drawn.
+* **backgroundColor** -- Defaults to black.
+* **backgroundTextureURL** -- If this URL is present, that texture will be used for background instead of the color.
+
+#### Defining graph sets
+
+Due to limitations of KSP's configuration reading system, graph sets need to be defined in a separate file. This file can be located anywhere within GameData, the appropriate block will be found by name:
+
+	JSIGRAPHSET
+	{
+		name = ExperimentalGraphSet
+		GRAPH
+		{
+			variableName = ALTITUDE
+			color = 1,0,0,1
+		}
+		GRAPH
+		{
+			variableName = HORZVELOCITY
+			color = 0,1,0,1
+		}
+	}
+
+* **variableName** -- Name of a defined variable. You can obviously only use variables that return numbers.
+* **color** -- Color the graph line will be drawn with.
+
+You can have any number of separate graph sets or any number of individual variables within the graph set.
