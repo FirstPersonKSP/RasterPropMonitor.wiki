@@ -6,7 +6,7 @@
 * Incorrectly giving the name of a button transform will not cause log spam obscuring the real problem, it will just output an error message in the log and continue on it's merry way with a non-working button. Time will tell if that's a better way to deal with what actually is a fatal error that should cause the entire program to quit.
 
 #### New features
-* JSIRemoteButton introduced to allow you to have buttons that control a monitor *(Actually, they work for any button or switch in the package, because everything in here uses the same button class, but monitors are the only case where anyone's likely to need them -- unless you maybe want to stop an alarm by a button other than the alarm light.)* separate from the monitor itself.
+* All buttons can now be located on any other prop in the pod, not just the same prop the module lives in.
 * JSIVariableGraph background handler lets you draw pretty graphs of variables changing over time, with certain limitations.
 * JSIVariablePageTextSwitcher page handler permits you to select between two different page definition files based on the value of a variable, which can take away some of the pain involving particularly complex screens which exist in one of two states.
 * A side effect of the above is that in JSIVariableAnimator, "variableName" can also be a fixed number if you like.
