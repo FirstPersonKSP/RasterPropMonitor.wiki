@@ -24,6 +24,10 @@ There's one more module you will need, **JSIInternalPersistence**. Notice that i
 
 Multiple screens in the same IVA will share their computing modules, but this also means that the lowest refreshTextRate and refreshDataRate among all those given will be used when computing variables. refreshDrawRate remains individual per monitor.
 
+### A note on buttons
+
+All the components of RasterPropMonitor use the same button handling routines, and beyond a simple name of a transform (which must be located within the same prop as the module that will consume this button) they can also handle expressions in the form of `<transform name>,<prop ID>`, where "prop ID" is the number of the prop that the button should be located on in the list of props within the internal.cfg, starting with 0.
+
 ### Page definitions.
 
 Page definitions are blocks of PAGE within the module configuration:
