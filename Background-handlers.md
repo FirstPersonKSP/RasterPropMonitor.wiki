@@ -156,7 +156,7 @@ Configuration options:
 
 #### Defining graph sets
 
-Due to limitations of KSP's configuration reading system, graph sets need to be defined in a separate file. This file can be located anywhere within GameData, the appropriate block will be found by name:
+Due to limitations of KSP's configuration reading system, graph sets need to be defined in a separate file. This file must have the .cfg extension, but can be located anywhere within GameData, the appropriate block will be found by name:
 
 	JSIGRAPHSET
 	{
