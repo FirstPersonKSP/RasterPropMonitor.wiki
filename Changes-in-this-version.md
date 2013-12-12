@@ -6,7 +6,7 @@
 * Incorrectly giving the name of a button transform will not cause log spam obscuring the real problem. Now it will just output an error message in the log and continue on it's merry way with a non-working button. Time will tell if that's a better way to deal with what actually is a fatal error that should cause the entire program to quit.
 
 #### New features
-* All buttons can now be located on any other prop in the pod, not just the same prop the module lives in.
+* All buttons can now be located on any other prop in the pod, not just the same prop the module lives in. If you wanted to make an Enterprise display with a control pad located by the captain's seat, that's how you do it.
 * JSIVariableGraph background handler lets you draw pretty graphs of variables changing over time, with certain limitations.
 * Courtesy of MOARdV, JSISteerableCamera background handler lets you make a camera that doesn't just zoom in and out but can also yaw and pitch.
 * JSIVariablePageTextSwitcher page handler permits you to select between two different page definition files based on the value of a variable, which can take away some of the pain involving particularly complex screens which exist in one of two states.
