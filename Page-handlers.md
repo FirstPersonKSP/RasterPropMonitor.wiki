@@ -86,8 +86,8 @@ This page handler does not do anything interesting per se -- it just selects bet
 	}
 	
 Configuraiton options:
-* **variableName** -- Name of the variable to track.
 * **scale** -- `<variable name or value>,<variable name or value>` Just like in JSIVariableAnimator, this lets you define the bottom and top ends of the scale.
+* **variableName** -- Name of the variable to track. This is actually something of a misnomer, in that it can also be a floating point number, i.e. you can drive a scale around a static number if you want to.
 * **threshold** -- `<bottom of the threshold range>,<top of the threshold range>` -- Threshold range.
 * **definitionIn**,**definitionOut** -- Page definition just like in a `text` option of a PAGE{} block. The "In" one will be displayed when the threshold condition matches, "Out" one otherwise.
 * **refreshRate** -- How many frames to skip before checking the variable again. Defaults to 10.
