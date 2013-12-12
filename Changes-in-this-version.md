@@ -9,6 +9,7 @@
 * JSIVariableGraph background handler lets you draw pretty graphs of variables changing over time, with certain limitations.
 * JSIVariablePageTextSwitcher page handler permits you to select between two different page definition files based on the value of a variable, which can take away some of the pain involving particularly complex screens which exist in one of two states.
 * Patches to make the GenericSpace cockpits actually usable, courtesy of therealcrow, are now included.
+* Patches to support more mod docking ports as cameras, courtesy of therealcrow, are now included.
 
 For prior changes, see [[Changes in previous versions]].
 
