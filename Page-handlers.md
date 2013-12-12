@@ -72,3 +72,22 @@ Configuration options:
 * **menuTitleFormatString** -- Menu title format string. You can't use variables in this one, but the title of the menu predefined for various menu branches will be inserted in place of {0} -- which has to be written as <=0=> because it's being loaded from a .cfg file.
 
 Menu of the target docking ports will only be available if the vessel is loaded, which, unless you use a mod that alters the loading distance, is 2.3km away from your vessel. It will be shown when you select an already targeted vessel again. KSP will also prevent the docking port from staying targeted unless you much closer than that -- I wish I knew how far exactly.
+
+### JSIVariablePageTextSwitcher
+
+This page handler does not do anything interesting per se -- it just selects between one or the other page text definition based on the output of a variable. This is handy if you find that you want the page to exist in two different states, *(for example, one if there is a target selected and one if there isn't)* but editing it in such a fashion using string.format tricks is proving too cumbersome. It is very similar in function to JSIVariableAnimator in threshold mode, and actually shares some code with it. 
+
+	PAGEHANDLER
+	{
+		name = JSIVariablePageTextSwitcher
+		method = ShowPage
+		pageActiveMethod = PageActive
+		...configuration options go here.
+	}
+	
+Configuraiton options:
+* **variableName** -- Name of the variable to track.
+* **scale** -- `<variable name or value>,<variable name or value>` Just like in JSIVariableAnimator, this lets you define the bottom and top ends of the scale.
+* **threshold** -- `<bottom of the threshold range>,<top of the threshold range>` -- Threshold range.
+* **definitionIn**,**definitionOut** -- Page definition just like in a `text` option of a PAGE{} block. The "In" one will be displayed when the threshold condition matches, "Out" one otherwise.
+* **refreshRate** -- How many frames to skip before checking the variable again. Defaults to 10.
