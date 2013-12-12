@@ -3,6 +3,7 @@
 #### Bugs fixed
 * Despite all precautions, targeting the Sun would still produce nonsensical results and log spam because it has no orbit. Fixed.
 * Failure to specify any noSignalTextureURL could cause the monitor to fail to load. Fixed. Until the release of 0.11, please make sure the option is present in the config file and empty even if you don't want to use a noSignalTextureURL;
+* Incorrectly giving the name of a button transform will not cause log spam obscuring the real problem, it will just output an error message in the log and continue on it's merry way with a non-working button. Time will tell if that's a better way to deal with what actually is a fatal error that should cause the entire program to quit.
 
 #### New features
 * JSIRemoteButton introduced to allow you to have buttons that control a monitor *(Actually, they work for any button or switch in the package, because everything in here uses the same button class, but monitors are the only case where anyone's likely to need them -- unless you maybe want to stop an alarm by a button other than the alarm light.)* separate from the monitor itself.
