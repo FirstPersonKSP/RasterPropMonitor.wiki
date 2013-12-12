@@ -9,4 +9,6 @@
 * JSIVariableGraph background handler lets you draw pretty graphs of variables changing over time, with certain limitations.
 * Patches to make the GenericSpace cockpits actually usable, courtesy of therealcrow, are now included.
 
+For prior changes, see [[Changes in previous versions]].
+
 See also [PLANS](https://github.com/Mihara/RasterPropMonitor/blob/master/PLANS.md).
