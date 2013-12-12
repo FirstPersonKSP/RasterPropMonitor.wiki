@@ -7,6 +7,7 @@
 #### New features
 * JSIRemoteButton introduced to allow you to have buttons that control a monitor *(Actually, they work for any button or switch in the package, because everything in here uses the same button class, but monitors are the only case where anyone's likely to need them -- unless you maybe want to stop an alarm by a button other than the alarm light.)* separate from the monitor itself.
 * JSIVariableGraph background handler lets you draw pretty graphs of variables changing over time, with certain limitations.
+* JSIVariablePageTextSwitcher page handler permits you to select between two different page definition files based on the value of a variable, which can take away some of the pain involving particularly complex screens which exist in one of two states.
 * Patches to make the GenericSpace cockpits actually usable, courtesy of therealcrow, are now included.
 
 For prior changes, see [[Changes in previous versions]].
