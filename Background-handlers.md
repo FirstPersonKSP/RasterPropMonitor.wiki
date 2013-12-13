@@ -17,6 +17,8 @@ Notice that this happens before any matrix operations on the RenderTexture are p
 
 The same optional parameters as for Page Handlers regarding pageActiveMethod and buttonClickMethod as well as the multiHandler are also available. Notice that one page can have both a page handler and a background handler, and in case of a buttonClickMethod and pageActiveMethod, both handlers will receive the method call, unless you pointed those parameters to the same method on the same instance of your module. Notice also that while the same plugin can be both a page handler and a background handler, two separate copies will be loaded in the same page unless the multiHandler option is used.
 
+There is one extra optional parameter that only makes sense for background handlers: `showNoSignal`. If this parameter is present in the background handler definition block, in cases where the background handler returns false, the screen will be cleared to the no signal texture, rather than with the blanking color, which is the default.
+
 ## Included background handlers
 
 ### JSIPrimaryFlightDisplay
