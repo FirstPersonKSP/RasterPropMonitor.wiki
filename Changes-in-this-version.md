@@ -7,7 +7,7 @@
 * Trying to print a character that isn't present in the font will no longer cause log spam either, instead producing a warning only once.
 
 #### New features
-* All buttons can now be located on any other prop in the pod, not just the same prop the module lives in. One button can now be used to trigger any number of things simultaneously. If you wanted to make an Enterprise display with a control pad located by the captain's seat, you have the tools now.
+* All buttons can now be located on any other prop in the pod, not just the same prop the module lives in. They can even be located on the internal model itself. One button can now be used to trigger any number of things simultaneously. If you wanted to make an Enterprise display with a control pad located by the captain's seat, you have the tools now.
 * JSITargetMenu now has a submenu that lets you select the reference point of your vessel, as if you clicked "control from here" on it while you're still in IVA. *(Going IVA normally makes the pod you're in the reference point.)* That's the last missing piece for docking without ever poking your nose out of IVA.
 * JSIVariableGraph background handler lets you draw pretty graphs of variables changing over time, with certain limitations.
 * Courtesy of MOARdV, JSISteerableCamera background handler lets you make a camera that doesn't just zoom in and out but can also yaw and pitch.
