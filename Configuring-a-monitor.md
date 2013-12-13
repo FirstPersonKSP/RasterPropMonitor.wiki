@@ -26,7 +26,9 @@ Multiple screens in the same IVA will share their computing modules, but this al
 
 ### A note on buttons
 
-All the components of RasterPropMonitor use the same button handling routines, and beyond a simple name of a transform (which must be located within the same prop as the module that will consume this button) they can also handle expressions in the form of `<transform name>|<prop ID>`, where "prop ID" is the number of the prop that the button should be located on in the list of props within the internal.cfg, starting with 0. This also works in lists of globalButtons. Beware, every time you save the internal from Unity, it will sort the props alphabetically, which may cause prop IDs to change! This may also make configurations which use multiple identical monitors very difficult to maintain, so it's not recommended to use this feature unless you need a unique monitor.
+All the components of RasterPropMonitor use the same button handling routines, and beyond a simple name of a transform (which must be located within the same prop as the module that will consume this button) they can also handle expressions in the form of `<transform name>|<prop ID>`, *(i.e. separated by a pipe character)* where "prop ID" is the number of the prop that the button should be located on in the list of props within the internal.cfg, starting with 0. If the prop ID is negative, the internal model itself will be searched for the transform instead. This also works in lists of globalButtons, for JSIActionGroupSwitch and any other button consumer.
+
+Beware, every time you save the internal from Unity, it will sort the props alphabetically, which may cause prop IDs to change! This may also make configurations which use multiple identical monitors very difficult to maintain, so it's not recommended to use this feature unless you need a unique monitor.
 
 In general, the same button transform can be shared between any number of actions, and they will always trigger simultaneously -- the only exception being page selection buttons, which behave in a somewhat more complicated manner. *(see below)*
 
