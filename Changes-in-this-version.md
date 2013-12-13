@@ -11,6 +11,7 @@
 * JSITargetMenu now has a submenu that lets you select the reference point of your vessel, as if you clicked "control from here" on it while you're still in IVA. *(Going IVA normally makes the pod you're in the reference point.)* That's the last missing piece for docking without ever poking your nose out of IVA.
 * JSIVariableGraph background handler lets you draw pretty graphs of variables changing over time, with certain limitations.
 * Courtesy of MOARdV, JSISteerableCamera background handler lets you make a camera that doesn't just zoom in and out but can also yaw and pitch.
+* A useful side effect of that is that now handler modules can also take action not only on when buttons are pressed, but also when they are released.
 * JSIVariablePageTextSwitcher page handler permits you to select between two different page definition files based on the value of a variable, which can take away some of the pain involving particularly complex screens which exist in one of two states.
 * A side effect of the above is that in JSIVariableAnimator, "variableName" can also be a fixed number if you like.
 * Switches made with JSIActionGroupSwitch are no longer required to be animated.
