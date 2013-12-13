@@ -145,6 +145,7 @@ Caveats:
 					name = JSISteerableCamera
 					method = RenderCamera
 
+					showNoSignal = yes
 					buttonClickMethod = ClickProcessor
 					buttonReleaseMethod = ReleaseProcessor
 					...configuration options go here.
