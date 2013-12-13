@@ -7,7 +7,7 @@
 * Trying to print a character that isn't present in the font will no longer cause log spam either, instead producing a warning only once.
 
 #### New features
-* All buttons can now be located on any other prop in the pod, not just the same prop the module lives in. One button can now be used to trigger just about any number of things simultaneously. If you wanted to make an Enterprise display with a control pad located by the captain's seat, that's how you do it.
+* All buttons can now be located on any other prop in the pod, not just the same prop the module lives in. One button can now be used to trigger any number of things simultaneously. If you wanted to make an Enterprise display with a control pad located by the captain's seat, you have the tools now.
 * JSIVariableGraph background handler lets you draw pretty graphs of variables changing over time, with certain limitations.
 * Courtesy of MOARdV, JSISteerableCamera background handler lets you make a camera that doesn't just zoom in and out but can also yaw and pitch.
 * JSIVariablePageTextSwitcher page handler permits you to select between two different page definition files based on the value of a variable, which can take away some of the pain involving particularly complex screens which exist in one of two states.
