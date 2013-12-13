@@ -7,7 +7,7 @@ This module will attach an IVA prop to an action group so that clicking on the p
 A function is included to enable and disable a light on the internal model, so you can make a light switch -- to get it's state saved in the persistence file, JSIInternalPersistence needs to be in the part configuration file, just like for the monitors. Configuration options:
 
 * **switchTransform** -- name of the collider transform on the switch that the user will be clicking.
-* **animationName** -- name of the animation to run. First frame of the animation is the 'off' position and last frame is the 'on' position.
+* **animationName** -- name of the animation to run. First frame of the animation is the 'off' position and last frame is the 'on' position. This is not a mandatory variable -- the switch doesn't have to be animated if, for example, you want it to use this module only for the sound effect instead.
 * **reverse** -- true if the animation is to be played backwards, i.e. the "on" position is the first frame.
 * **customSpeed** -- A speed multiplier, permitting you to play the animation faster or slower than it normally is. 1 is normal speed and default.
 * **actionName** -- name of the action group or custom action. Valid names are: *gear*, *brakes*, *lights*, *rcs*, *sas*, *abort*, *stage*, *custom01*..*custom10*, *intlight*, *dummy*. The dummy action will produce a switch that animates but doesn't do anything, which can be used purely for effect or when the animation is the intended effect. "intlight" action will toggle an internal light source.
