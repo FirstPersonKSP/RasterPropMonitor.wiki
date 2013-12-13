@@ -43,7 +43,7 @@ The method that returns the page is named ShowLog, i.e. to add it to a page, you
 
 ### JSITargetMenu
 
-This page handler permits the user to select a target, be it a vessel, a vessel's docking port, or a celestial body, without ever leaving the IVA. It is essentially unusable when your monitor prop does not have global buttons, so beware:
+This page handler permits the user to select a target, be it a vessel, a vessel's docking port, or a celestial body, without ever leaving the IVA, as well as select the reference part of your vessel as if you clicked "Control from here" without actually going outside to do it. It is essentially unusable when your monitor prop does not have global buttons, so beware:
 
 		PAGEHANDLER
 		{
