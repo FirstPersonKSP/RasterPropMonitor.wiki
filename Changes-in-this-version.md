@@ -12,6 +12,7 @@
 * Courtesy of MOARdV, JSISteerableCamera background handler lets you make a camera that doesn't just zoom in and out but can also yaw and pitch.
 * JSIVariablePageTextSwitcher page handler permits you to select between two different page definition files based on the value of a variable, which can take away some of the pain involving particularly complex screens which exist in one of two states.
 * A side effect of the above is that in JSIVariableAnimator, "variableName" can also be a fixed number if you like.
+* Switches made with JSIActionGroupSwitch are no longer required to be animated.
 * Patches to make the GenericSpace cockpits actually usable, courtesy of therealcrow, are now included.
 * Patches to support more mod docking ports as cameras, courtesy of therealcrow, are now included.
 
