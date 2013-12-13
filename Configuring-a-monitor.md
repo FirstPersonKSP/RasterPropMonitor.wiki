@@ -26,7 +26,7 @@ Multiple screens in the same IVA will share their computing modules, but this al
 
 ### A note on buttons
 
-All the components of RasterPropMonitor use the same button handling routines, and beyond a simple name of a transform (which must be located within the same prop as the module that will consume this button) they can also handle expressions in the form of `<transform name>|<prop ID>`, where "prop ID" is the number of the prop that the button should be located on in the list of props within the internal.cfg, starting with 0. This also works in lists of globalButtons. Beware, every time you save the internal from Unity, it will sort the props alphabetically, which may cause prop IDs to change! This may also make configurations which use multiple identical monitors very difficult to maintain, so it's not recommended to use this feature unless you need a unique monitor.
+All the components of RasterPropMonitor use the same button handling routines, and beyond a simple name of a transform (which must be located within the same prop as the module that will consume this button) they can also handle expressions in the form of `<transform name>|<prop ID>`, where "prop ID" is the number of the prop that the button should be located on in the list of props within the internal.cfg, starting with 0. This also works in lists of globalButtons. Beware, every time you save the internal from Unity, it will sort the props alphabetically, which may cause prop IDs to change! This may also make configurations which use multiple identical monitors very difficult to maintain, so it's not recommended to use this feature unless you need a unique monitor. In general, the same button transform can be used to trigger any number of actions simultaneously, the only exception being page selection buttons. *(see below)*
 
 ### Page definitions.
 
@@ -40,10 +40,10 @@ Page definitions are blocks of PAGE within the module configuration:
 
 Parameters within the PAGE block are:
 
-* **button** -- Button transform that will trigger that particular page. Multiple pages within the same monitor instance can share the same button transform -- if they do, clicking on this button will cycle between them. Sharing a button between multiple monitor instances within the same prop will produce errors, don't do that. Sharing a button between a monitor and a different InternalModule from this package is possible -- in which case, all the functions assigned to the button will trigger at the same time.
+* **button** -- Button transform that will trigger that particular page. Multiple pages, in any number of monitors, can share the same button -- if they do, clicking on this button will cycle between them. This cycling is in order of definition and one page switch per keypress, i.e. if monitor A's page 1 and monitor B's page 2 share a button, clicking it will first cause monitor A to show page 1, then cause monitor B to show page 2, regardless of what happens to monitor A's output in the meantime.
 * **default** -- If this parameter is set to anything, this page will be the one on the screen when the module finishes loading. If you include JSIInternalPersistence module in your prop.cfg for the pod, the page selected afterwards will persist upon reload of the vessel. *(see below)*
 
-You need to have at least one page. There is no hard limit to the number of pages. If there is a button option, but neither any text nor a background to in the page block, the screen will be blanked when this button is pressed.
+A monitor needs to have at least one page. There is no hard limit to the number of pages. If there is a button option, but neither any text nor a background to in the page block, the screen will be blanked when this button is pressed. A page does not actually require having a button, but if it doesn't, it will be impossible to switch to it again.
 
 #### Page text
 Page text can be defined in one of three ways:
