@@ -29,11 +29,13 @@ This background handler might be used to construct a Primary Flight Display, whi
 				{
 					name = JSIPrimaryFlightDisplay
 					method = RenderPFD
+					buttonClickMethod = ButtonProcessor
 					...configuration options go here.
 				}
 
 Configuration options:
 
+* **speedModeButton** -- Number of globalButton pressing which will switch speed display mode, which affects what prograde/retrograde markers actually designate. Defaults to 4. The effect is the same as clicking the speed indicator in normal GUI or clicking the InternalSpeedDisplay prop, so it's not exactly required -- if you don't wish to use it, set this value to -1 or omit the "buttonClickMethod" option.
 * **drawingLayer** -- There is considerable confusion about which Unity object layers are available to safely use in KSP for a purpose like this. Apparently, 17 is unoccupied, so this is the default. Altering it to something else can produce amusing results or actually be an improvement.
 * **horizonTexture** -- The texture URL for the actual navball. Required parameter.
 * **navBallModel** -- The model URL for the actual navball. Required parameter. You want it to be mapped in such a way that the point marking 0,0,0 on the ball is the one you see if you look from a camera positioned in Z+ direction. You also want it to have a radius of 0.5 units, but how exactly to map a texture is entirely up to you.
