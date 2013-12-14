@@ -6,6 +6,7 @@
 * Incorrectly giving the name of a button transform will not cause log spam obscuring the real problem. Now it will just output an error message in the log and continue on it's merry way with a non-working button. Time will tell if that's a better way to deal with what actually is a fatal error that should cause the entire program to quit.
 * Trying to print a character that isn't present in the font will no longer cause log spam either, instead producing a warning only once.
 * Turns out, the position of prograde/retrograde markers is supposed to be dependent on speed display modes, which JSIPrimaryFlightDisplay previously did not handle at all. In "Target" speed display mode, prograde and retrograde markers point at what MechJeb calls "TGT+" and "TGT-" respectively. This necessitated introducing a button to switch display modes and a SPEEDDISPLAYMODE variable to show the current mode. Strangely, markers on PFD correspond nicely to MechJeb's directions, but are off from what the stock IVA navball shows when the reference part is not itself, but from that I conclude that the stock IVA navball doesn't expect the reference part could be something other than the pod. *(The sun's light source certainly doesn't either!)* If you have previously used JSIPrimaryFlightDisplay to make your own navball page, please check the manual for changes.
+* JSIFlightLog gave no indication that the log is empty when it actually was, which confused users. Fixed.
 
 #### New features
 * All buttons can now be located on any other prop in the pod, not just the same prop the module lives in. They can even be located on the internal model itself. One button can now be used to trigger any number of things simultaneously. If you wanted to make an Enterprise display with a control pad located by the captain's seat, you have the tools now.
@@ -17,6 +18,7 @@
 * A side effect of the above is that in JSIVariableAnimator, "variableName" can also be a fixed number if you like.
 * Due to the changes needed to make JSIPrimaryFlightDisplay conform closer to what the stock navball can do, there are now SPEEDDISPLAYMODE and SELECTEDSPEED variables.
 * Switches made with JSIActionGroupSwitch are no longer required to be animated.
+* Because more than a few users were confused about which external camera to use when and how to configure that, the MFD in the package now has buttons configured both for the cameras it embeds into the docking ports and ASET ALCOR external cameras.
 * Patches to make the GenericSpace cockpits actually usable, courtesy of therealcrow, are now included.
 * Patches to support more mod docking ports as cameras, courtesy of therealcrow, are now included.
 
