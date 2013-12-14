@@ -15,6 +15,7 @@
 * A useful side effect of that is that now handler modules can also take action not only on when buttons are pressed, but also when they are released.
 * JSIVariablePageTextSwitcher page handler permits you to select between two different page definition files based on the value of a variable, which can take away some of the pain involving particularly complex screens which exist in one of two states.
 * A side effect of the above is that in JSIVariableAnimator, "variableName" can also be a fixed number if you like.
+* Due to the changes needed to make JSIPrimaryFlightDisplay conform closer to what the stock navball can do, there are now SPEEDDISPLAYMODE and SELECTEDSPEED variables.
 * Switches made with JSIActionGroupSwitch are no longer required to be animated.
 * Patches to make the GenericSpace cockpits actually usable, courtesy of therealcrow, are now included.
 * Patches to support more mod docking ports as cameras, courtesy of therealcrow, are now included.
