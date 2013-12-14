@@ -9,8 +9,8 @@ I am warning you that my understanding of the mathematics involved is practicall
 * **ORBTSPEED** -- Orbital speed in m/s.
 * **TRGTSPEED** -- Speed relative to target in m/s.
 * **HORZVELOCITY** -- Horizontal component of surface velocity in m/s.
-* **TGTRELX**, **TGTRELY**, **TGTRELZ**, -- Components of speed relative to
-  target, in m/s.
+* **TGTRELX**, **TGTRELY**, **TGTRELZ**, -- Components of speed relative to target, in m/s.
+* **SELECTEDSPEED** -- Speed value that depends on which speed display mode (orbit, surface, target) is currently globally selected. 
 
 ## Atmosphere-specific
 * **EASPEED** -- Equivalent airspeed as per the standard equivalent airspeed equation. I'm told knowing that is very important if you use anything approaching realistic aerodynamics.
