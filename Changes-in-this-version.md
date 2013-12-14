@@ -18,6 +18,7 @@
 * A side effect of the above is that in JSIVariableAnimator, "variableName" can also be a fixed number if you like.
 * Due to the changes needed to make JSIPrimaryFlightDisplay conform closer to what the stock navball can do, there are now SPEEDDISPLAYMODE and SELECTEDSPEED variables.
 * Switches made with JSIActionGroupSwitch are no longer required to be animated.
+* DLL files of the package will now detect being installed into incorrect locations and complain bitterly.
 * Because more than a few users were confused about which external camera to use when and how to configure that, the MFD in the package now has buttons configured both for the cameras it embeds into the docking ports and ASET ALCOR external cameras.
 * Patches to make the GenericSpace cockpits actually usable, courtesy of therealcrow, are now included.
 * Patches to support more mod docking ports as cameras, courtesy of therealcrow, are now included.
