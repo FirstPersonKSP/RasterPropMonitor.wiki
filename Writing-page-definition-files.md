@@ -18,7 +18,7 @@ Beware that if your font is natively bright white in the font bitmap, brighter c
 
 Sometimes, you may find yourself with a need to shift the symbols by a specific number of pixels, rather than a full symbol position, which is especially important if you're drawing them on top of a graphical background of one kind or another. To do this, you can use nudge tags in the form of `[@x<offset>]` and `[@y<offset>]`, i.e. `[@x-8]` will nudge the symbols 8 pixels to the left and `[@y8]` will nudge the line 8 pixels down. There is no limit to how far you can nudge them.
 
-Nudge tags introduce a permanent offset to the symbols printed after them, and remain in effect until the end of line, or until reset *(i.e. `[@x0]` will reset the nudge offset to zero)*.
+Nudge tags introduce a permanent offset to the symbols printed after them, and remain in effect until the end of line, or until reset - `[@x0]` or `[@y0]` will reset the respective nudge offsets to zero.
 
 ### Escaping tags
 
