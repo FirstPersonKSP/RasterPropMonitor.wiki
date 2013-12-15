@@ -24,6 +24,10 @@ Sometimes, you may find yourself with a need to shift the symbols by a specific 
 
 Nudge tags introduce a permanent offset to the symbols printed after them, and remain in effect until the end of line, or until reset - `[@x0]` or `[@y0]` will reset the respective nudge offsets to zero.
 
+#### Superscript and subscript
+
+You can also print text in superscript and subscript, which is accomplished by squishing the font by half vertically and printing it in the upper or lower half of it's normal position, by using the `[sup]` tag for superscript and `[sub]` for subscript, with `[/sup]` and `[/sub]` resetting text to normal. Like all other tags, superscript and subscript only remain in effect until the end of line.
+
 #### Escaping tags
 
 Sometimes you may find yourself with the need to print symbol sequences which would otherwise get recognized as tags, i.e. '[@' or '[#'. In this case, you can escape the opening square bracket by taking into a separate pair of square brackets. 
