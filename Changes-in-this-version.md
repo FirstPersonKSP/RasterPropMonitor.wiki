@@ -19,7 +19,7 @@
 * There are now tags for superscript and subscript, which do exactly what you would expect. It doesn't look particularly good, but should suffice for things like "m/s²"
 * JSIVariablePageTextSwitcher page handler permits you to select between two different page definition files based on the value of a variable, which can take away some of the pain involving particularly complex screens which exist in one of two states.
 * A side effect of the above is that in JSIVariableAnimator, "variableName" can also be a fixed number if you like.
-* Due to the changes needed to make JSIPrimaryFlightDisplay conform closer to what the stock navball can do, there are now SPEEDDISPLAYMODE and SELECTEDSPEED variables.
+* New variables SPEEDDISPLAYMODE and SELECTEDSPEED *(to make the PFD more closely match the capabilities of the stock navball)* and TARGETANGLEDEV *(look at the target screen in the example prop and you'll see how this can be used)*.
 * Switches made with JSIActionGroupSwitch are no longer required to be animated.
 * DLL files of the package will now detect being installed into incorrect locations and complain bitterly.
 * Because more than a few users were confused about which external camera to use when and how to configure that, the MFD in the package now has buttons configured both for the cameras it embeds into the docking ports and ASET ALCOR external cameras.
