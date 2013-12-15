@@ -10,9 +10,19 @@ While debugging your page definition, it helps to know that the plugin reloads p
 
 ### Colortags
 
-The font can be tinted on the fly into any RGBA color. To do this, insert a tag in the form of `[#rrggbbaa]` where rr,gg,bb and aa are color components presented in hexadecimal just like in HTML colors. The tag remains active until the end of line, to switch back just insert another one - `[#ffffffff]` would be the default.. For a more detailed introduction into HTML colors consult a [HTML color chart](http://html-color-codes.info/) -- remember that it does not generate alpha as HTML only uses it occasionally, you need two extra symbols at the end which are the alpha -- "FF" is completely opaque, "00" is completely transparent.
+The font can be tinted on the fly into any RGBA color. To do this, insert a tag in the form of `[#rrggbbaa]` where rr,gg,bb and aa are color components presented in hexadecimal just like in HTML colors. You can use the abbreviated `[#rrggbb]` variant, in which case the alpha component is assumed to be 'ff'. The tag remains active until the end of line, to switch back just insert another one - `[#ffffffff]` would be the default. At the beginning of the line, the color is reset to default. For a more detailed introduction into HTML colors consult a [HTML color chart](http://html-color-codes.info/) -- remember that it does not generate alpha as HTML only uses it occasionally, you need two extra symbols at the end which are the alpha -- "FF" is completely opaque, "00" is completely transparent.
 
 Beware that if your font is natively bright white in the font bitmap, brighter colors might not result in a noticeable color change at all. For best results, make your font bitmap a 50% grey if you wish to use tinting throughout. Notice that this applies to alpha levels as well.
+
+### Nudge tags
+
+Sometimes, you may find yourself with a need to shift the symbols by a specific number of pixels, rather than a full symbol position, which is especially important if you're drawing them on top of a graphical background of one kind or another. To do this, you can use nudge tags in the form of `[@x<offset>]` and `[@y<offset>]`, i.e. `[@x-8]` will nudge the symbols 8 pixels to the left and `[@y8]` will nudge the line 8 pixels down. There is no limit to how far you can nudge them.
+
+Nudge tags introduce a permanent offset to the symbols printed after them, and remain in effect until the end of line, or until reset *(i.e. `[@x0]` will reset the nudge offset to zero)*.
+
+### Escaping tags
+
+Sometimes you may find yourself with the need to print symbol sequences which would otherwise get recognized as tags, i.e. '[@' or '[#'. In this case, you can escape the opening square bracket by replacing it with `[[]`. 
 
 ### Extra formatting options
 
