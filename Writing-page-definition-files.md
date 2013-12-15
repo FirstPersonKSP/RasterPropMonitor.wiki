@@ -22,7 +22,7 @@ Nudge tags introduce a permanent offset to the symbols printed after them, and r
 
 ### Escaping tags
 
-Sometimes you may find yourself with the need to print symbol sequences which would otherwise get recognized as tags, i.e. '[@' or '[#'. In this case, you can escape the opening square bracket by replacing it with `[[]`. 
+Sometimes you may find yourself with the need to print symbol sequences which would otherwise get recognized as tags, i.e. '[@' or '[#'. In this case, you can escape the opening square bracket by taking into a separate pair of square brackets. 
 
 ### Extra formatting options
 
