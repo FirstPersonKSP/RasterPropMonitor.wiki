@@ -127,6 +127,7 @@ These variables produce numeric output. If you wish to format it into degrees, m
   of the target's orbit, if one exists. Same considerations as for the
   vessel's own orbital parameters apply.
 * **TIMETOANWITHTARGETSECS**/**TIMETODNWITHTARGETSECS** -- Time to ascending/descending node with target.
+* **TARGETANGLEDEV** -- Angle between the vector pointing directly at target and the vessel's heading, from 0 to 180. Equals to 180 when there's no target.
 
 ## Resources
 
