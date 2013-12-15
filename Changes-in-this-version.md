@@ -16,6 +16,7 @@
 * A useful side effect of that is that now handler modules can also take action not only on when buttons are pressed, but also when they are released.
 * Color tags now permit you to omit the alpha value, in which case it will be assumed to be maximum -- that's less of a mouthful to type.
 * The introduction of 'nudge tags' allows you to shift symbols by specific number of pixels, which may be important when adjusting them to fit a graphical background.
+* There are now tags for superscript and subscript, which do exactly what you would expect. It doesn't look particularly good, but should suffice for things like "m/s²"
 * JSIVariablePageTextSwitcher page handler permits you to select between two different page definition files based on the value of a variable, which can take away some of the pain involving particularly complex screens which exist in one of two states.
 * A side effect of the above is that in JSIVariableAnimator, "variableName" can also be a fixed number if you like.
 * Due to the changes needed to make JSIPrimaryFlightDisplay conform closer to what the stock navball can do, there are now SPEEDDISPLAYMODE and SELECTEDSPEED variables.
