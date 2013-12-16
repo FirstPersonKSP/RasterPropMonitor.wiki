@@ -1,6 +1,7 @@
 ### RasterPropMonitor v0.11-dev
 
 #### Bugs fixed
+* A massive, ancient bug which resulted in color values never being unread has been uncovered and squashed. Why am I only learning about this now?...
 * Despite all precautions, targeting the Sun would still produce nonsensical results and log spam because it has no orbit. Fixed.
 * Failure to specify any noSignalTextureURL could cause the monitor to fail to load. Fixed. Until the release of 0.11, please make sure the option is present in the config file and empty even if you don't want to use a noSignalTextureURL;
 * Incorrectly giving the name of a button transform will not cause log spam obscuring the real problem. Now it will just output an error message in the log and continue on it's merry way with a non-working button. Time will tell if that's a better way to deal with what actually is a fatal error that should cause the entire program to quit.
