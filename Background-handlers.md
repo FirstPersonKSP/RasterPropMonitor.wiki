@@ -122,7 +122,7 @@ A markup line is defined using a top-level config section "JSISCANSATVECTORMARK"
 	JSISCANSATVECTORMARK
 	{
 		body = Kerbin
-		color = 1,0,0,0.5
+		color = 255,0,0,128
 		vertex = 0,0
 		vertex = 0,5
 		vertex = 5,5
@@ -205,12 +205,12 @@ Due to limitations of KSP's configuration reading system, graph sets need to be 
 		GRAPH
 		{
 			variableName = ALTITUDE
-			color = 1,0,0,1
+			color = 255,0,0,255
 		}
 		GRAPH
 		{
 			variableName = HORZVELOCITY
-			color = 0,1,0,1
+			color = 0,255,0,255
 		}
 	}
 
