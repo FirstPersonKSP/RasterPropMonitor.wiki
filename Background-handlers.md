@@ -134,7 +134,7 @@ A markup line is defined using a top-level config section "JSISCANSATVECTORMARK"
 
 ### JSISteerableCamera
 
-This background handler provides an enhanced camera, allowing buttons in IVA to control not only the camera zoom, but pan as well (aiming the camera side-to-side and up-and-down).  Zoom and pan features are smooth and continuous while the associated buttons are held down.
+This background handler provides an enhanced camera, allowing buttons in IVA to control not only the camera zoom, but pan as well (aiming the camera side-to-side and up-and-down).  Zoom and pan features are smooth and continuous while the associated buttons are held down.  The JSISteerableCamera can also optionally display a target icon on the screen to indicate the direction of the current target.
 
 Caveats:
 
@@ -168,6 +168,10 @@ Configuration options:
 * **yawRight** -- Number of the globalButton that will pan the camera right.
 * **pitchUp** -- Number of the globalButton that will pan the camera up.
 * **pitchDown** -- Number of the globalButton that will pan the camera down.
+* **showTargetIcon** -- A Boolean (true/false) that controls whether an icon is drawn on the screen in the direction of the currently targeted item.  Defaults to false.
+* **iconPixelSize** -- The size of the target icon.
+* **targetIconColor** -- The color of the target icon.  Defaults to (255, 0, 255, 255) magenta.
+* **toggleTargetIcon** -- the number of the globalButton that toggles drawing the target icon.
 
 ### JSIVariableGraph
 
