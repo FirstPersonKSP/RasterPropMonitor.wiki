@@ -2,7 +2,7 @@
 
 #### Known issues
 
-* JSISCANSatRPM does not actually work, for the simple reason that SCANsat itself does not yet function in 0.23 due to changes in science module interfaces. There is little I can do to fix that except fix SCANsat myself, which I'm not going to attempt just yet. Since the next build of SCANsat is unlikely to be compatible without me recompiling everything anyway, JSISCANsatRPM.dll is not included in this release.
+* JSISCANSatRPM does not actually work, for the simple reason that SCANsat itself does not yet function in 0.23 due to changes in science module interfaces. There is little I can do to fix that except fix SCANsat myself, which I'm not going to attempt just yet. There is no guarantee that the next version of SCANsat will not require a rebuild, mind you.
 
 #### Bugs fixed
 * A massive, ancient bug which resulted in color values never being actually read from config files has been uncovered and squashed. Why am I only learning about this now?... Well, since I had to fix that, might as well declare that from now on, colors are to be given in the much easier to read format where individual color values range from 0 to 255 instead of 0 to 1 -- it didn't work properly before anyway.
@@ -29,6 +29,7 @@
 * Switches made with JSIActionGroupSwitch are no longer required to be animated.
 * DLL files of the package will now detect being installed into incorrect locations and complain bitterly.
 * Because more than a few users were confused about which external camera to use when and how to configure that, the MFD in the package now has buttons configured both for the cameras it embeds into the docking ports and ASET ALCOR external cameras.
+* JSIExternalCameraSelector now runs mostly on tweakables.
 * Patches to make the GenericSpace cockpits actually usable, courtesy of therealcrow, are now included.
 * Patches to support more mod docking ports as cameras, courtesy of therealcrow, are now included.
 
