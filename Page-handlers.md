@@ -92,3 +92,30 @@ Configuraiton options:
 * **threshold** -- `<bottom of the threshold range>,<top of the threshold range>` -- Threshold range.
 * **definitionIn**,**definitionOut** -- Page definition just like in a `text` option of a PAGE{} block. The "In" one will be displayed when the threshold condition matches, "Out" one otherwise.
 * **refreshRate** -- How many frames to skip before checking the variable again. Defaults to 10.
+
+### MechJebRPM
+
+This page handler gives you an on-screen menu permitting you to control SmartASS capabilities of your MechJeb unit, if your ship has one, as well as execute a maneuver node using MechJeb.
+
+		PAGEHANDLER
+		{
+			name = MechJebRPM
+			method = ShowMenu
+			pageActiveMethod = PageActive
+			buttonClickMethod = ClickProcessor
+			...configuration options go here
+		}
+
+Configuration options:
+
+* **pageTitle** -- Page title for all pages of the menu.
+* **buttonUp** -- Number of global button that will navigate up in the currently displayed menu.
+* **buttonDown** -- Number of global button that will navigate down in the currently displayed menu.
+* **buttonEnter** -- Number of global button that will select the current menu item.
+* **buttonEsc** -- Number of global button that will go to an upper level menu.
+* **buttonHome** -- Number of global button that will switch the Force Roll angle when the currently selected menu item is Force Roll.
+* **itemColor** -- Color of a regular menu item.
+* **selectedColor** -- Color of a menu item in active state.
+* **unavailableColor** -- Color of a temporarily unavailable menu item.
+* **forceRollStep** -- One press of buttonHome will switch the Force Roll angle by this many degrees. Defaults to 90.
+
