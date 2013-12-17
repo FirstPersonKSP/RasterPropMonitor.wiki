@@ -21,9 +21,9 @@
 
 Please, if you use this plugin to create a screen of your own, distribute a copy of the plugin in this fashion with your mod package:
 
-* GameData\YourGamedataDirectory\Whatever
 * GameData\\**JSI\RasterPropMonitor\Plugins\RasterPropMonitor.dll**
 * GameData\\**SCANsatRPM\SCANsatRPM.dll**
+* GameData\\**MechJeb2RPM\MechJebRPM.dll**
 
 and include, in whichever readme file you distribute, the link to this GitHub repository: **https://github.com/Mihara/RasterPropMonitor/**
 
