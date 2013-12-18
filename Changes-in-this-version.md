@@ -35,5 +35,3 @@
 * Patches to support more mod docking ports as cameras, courtesy of therealcrow, are now included.
 
 For prior changes, see [[Changes in previous versions]].
-
-See also [PLANS](https://github.com/Mihara/RasterPropMonitor/blob/master/PLANS.md).
