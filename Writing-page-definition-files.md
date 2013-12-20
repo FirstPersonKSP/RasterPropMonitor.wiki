@@ -8,6 +8,8 @@ The special sequence of symbols "**$&$**" separates the text to be printed from 
 
 While debugging your page definition, it helps to know that the plugin reloads page definitions from disk, *(the ones stored in files, at least)* every time it is instantiated, which is every time the vessel is loaded -- which happens if you go back to the space center and return, or even simply switch to an out of range vessel and back.
 
+Remember, that tab characters (ASCII 0x9, that is) are illegal *(just what should the tab width be anyway?)* and if your editor replaces your spaces with tabs, you should punish it appropriately.
+
 ### Tags
 
 You can modify output in various ways by using tags, which are sequences of characters in square brackets. Notice that tags are processed after the variables are already out of the equation, so you can do stuff like `[#{0:"ffffff";"ff0000";"00ff00"}]{0}[#ffffff]` to paint a number different colors depending on whether it's positive or negative, for example.
@@ -91,6 +93,24 @@ All other characters are passed unchanged. Using one specifier character will in
                                 two digit year, three digit day, two digit hour, two digit minute,
                                 two digits second, one digit fractional second.
     {0:KDTy:d:h:m:s.f} -- Will show the same without padding values with zeroes.
+
+#### Bar chart pseudo-formatter
+
+This formatter takes a numeric value and produces a string of a given length, proportionally filled with one of two characters depending on it's arguments... That needs more elaboration.
+
+Suppose you have ELECTRIC_PERCENT variable, which goes from 0 to 1 and shows the percent of total electric charge you have left, and you have exactly 50% of it remaining. You feed it into `{0:BAR,10}` format string, and get the string `=====     `. As your electric charge dwindles, the proportion of the string filled with `=` will also dwindle.
+
+The full format definition is like this:
+
+	BAR[<bar character>[<empty character>]],<total length>[,<minimum>[,<maximum>]]
+	Examples:
+	
+	BAR,10,10000,200000 -- string of length 10, scale is from 10000 to 200000.
+	BAR =,10,0,200      -- bar is drawn with spaces, = is used for the empty space.
+	BAR~,10,0,200       -- bar is drawn with tildes.
+	BAR,10              -- Just the simple bar 10 characters long.
+
+If minimum and maximum ends of the scale aren't given, they're assumed to be 0 and 1 respectively. If bar character and empty character are not given, they are `=` and ` ` respectively.	
 
 ### Variables
 
