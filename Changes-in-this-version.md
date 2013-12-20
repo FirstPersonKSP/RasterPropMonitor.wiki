@@ -8,5 +8,6 @@
 #### New features
 
 * A new formatter extension lets you draw values as horizontal bar charts, handy for resource screens.
+* Fonts can now be printed in half width and double width using tags. They are compatible with subscript/superscript, i.e. `[hw][sub]m/s[/hw][/sub]` will work just fine.
 
 For prior changes, see [[Changes in previous versions]].
