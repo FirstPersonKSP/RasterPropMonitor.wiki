@@ -13,5 +13,6 @@
 * A monitor can now have as many fonts as you like, provided their dimensions are the same, and they can be switched using [font...] tags.
 * Most components which can fail to initialise due to configuration errors will now display an unhelpful message saying that they're broken if that happens.
 * New versions of IVA patches for Mk1 pod and Mk1 lander can with much more monitors.
+* By popular demand, the package now comes with an explicit external camera part. I need a better one, but I don't want to take the one from ALCOR because of part name/directory conflicts.
 
 For prior changes, see [[Changes in previous versions]].
