@@ -110,7 +110,7 @@ The full format definition is like this:
 	BAR~,10,0,200       -- bar is drawn with tildes.
 	BAR,10              -- Just the simple bar 10 characters long.
 
-If minimum and maximum ends of the scale aren't given, they're assumed to be 0 and 1 respectively. If bar character and empty character are not given, they are `=` and ` ` respectively.	
+If minimum and maximum ends of the scale aren't given, they're assumed to be 0 and 1 respectively. If bar character and empty character are not given, they are `=` and space respectively.	
 
 ### Variables
 
