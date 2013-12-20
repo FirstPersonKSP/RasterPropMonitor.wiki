@@ -10,6 +10,6 @@
 
 * A new formatter extension lets you draw values as horizontal bar charts, handy for resource screens.
 * Fonts can now be printed in half width and double width using tags. They are compatible with subscript/superscript, i.e. `[hw][sub]m/s[/hw][/sub]` will work just fine.
-* A monitor can now have as many fonts as you like, provided their dimensions are the same, and they can be switched using `[font<number>]' tags.
+* A monitor can now have as many fonts as you like, provided their dimensions are the same, and they can be switched using [font...] tags.
 
 For prior changes, see [[Changes in previous versions]].
