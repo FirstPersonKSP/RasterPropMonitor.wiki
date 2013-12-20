@@ -32,6 +32,10 @@ You can also print text in superscript and subscript, which is accomplished by s
 
 In a similar fashion, you can print half width characters using `[hw]` tag and double width characters using `[dw]` tag. `[/hw]` and `[/dw]` tags reset text to normal.
 
+#### Font tags
+
+A monitor can have more than one font defined. To switch between them, use the `[font`\<number>`]` tags. The font defined in the `fontTransform` option is always `[font0]`, while others are in order of appearance of their `extraFont` configuration options in the file. Font is always reset to the default at the beginning of the line.
+
 #### Escaping tags
 
 Sometimes you may find yourself with the need to print symbol sequences which would otherwise get recognized as tags, i.e. '[@' or '[#'. In this case, you can escape the opening square bracket by taking into a separate pair of square brackets. 
