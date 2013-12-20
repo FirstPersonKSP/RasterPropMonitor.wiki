@@ -12,6 +12,7 @@
 * Fonts can now be printed in half width and double width using tags. They are compatible with subscript/superscript, i.e. `[hw][sub]m/s[/hw][/sub]` will work just fine.
 * A monitor can now have as many fonts as you like, provided their dimensions are the same, and they can be switched using [font...] tags.
 * Most components which can fail to initialise due to configuration errors will now display an unhelpful message saying that they're broken if that happens.
+* Page locking/unlocking options to support touchscreen-style page selectors.
 * New IVA patches for Mk1 pod, Mk1 cockpit, Mk1 lander can, Cupola and Mk1-2 pod with much more monitors -- basically redoing the stock IVA prop placement entirely and preferentially using monitors for instruments, leaving stock instruments in only as backups when appropriate console space is available.
 * By popular demand, the package now comes with an explicit external camera part. I need a better one, but I don't want to take the one from ALCOR because of part name/directory conflicts.
 
