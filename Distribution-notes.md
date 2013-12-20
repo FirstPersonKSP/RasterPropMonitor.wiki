@@ -9,4 +9,4 @@ This is very important, because to work, the plugin requires placing multiple in
 
 You also need to include, in whichever readme file you distribute, the link to this GitHub repository, because that's what the GPL license requires of you if you wish to use this plugin but don't modify the source code: **https://github.com/Mihara/RasterPropMonitor/**
 
-If you do modify the source code, patches and pull requests are quite welcome.
+If you do modify the source code, patches and pull requests are quite welcome. Please do not distribute binaries of the development build with released work -- it's liable to confuse users because these builds are very much not stable in terms of configuration options.
