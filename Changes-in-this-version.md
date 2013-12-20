@@ -12,5 +12,6 @@
 * Fonts can now be printed in half width and double width using tags. They are compatible with subscript/superscript, i.e. `[hw][sub]m/s[/hw][/sub]` will work just fine.
 * A monitor can now have as many fonts as you like, provided their dimensions are the same, and they can be switched using [font...] tags.
 * Most components which can fail to initialise due to configuration errors will now display an unhelpful message saying that they're broken if that happens.
+* New versions of IVA patches for Mk1 pod and Mk1 lander can with much more monitors.
 
 For prior changes, see [[Changes in previous versions]].
