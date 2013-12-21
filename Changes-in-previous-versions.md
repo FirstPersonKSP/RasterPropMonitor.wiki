@@ -1,10 +1,5 @@
 ### RasterPropMonitor v0.11
 
-#### Known issues
-
-* JSISCANSatRPM does not actually work, for the simple reason that SCANsat itself does not yet function in 0.23 due to changes in science module interfaces. There is little I can do to fix that except fix SCANsat myself, which I'm not going to attempt just yet. There is no guarantee that the next version of SCANsat will not require a rebuild, mind you.
-* Many of the new features are not adequately tested just yet. I anticipate having to do a maintenance release when SCANsat is updated, though...
-
 #### Bugs fixed
 * A massive, ancient bug which resulted in color values never being actually read from config files has been uncovered and squashed. Why am I only learning about this now?... Well, since I had to fix that, might as well declare that from now on, colors are to be given in the much easier to read format where individual color values range from 0 to 255 instead of 0 to 1 -- it didn't work properly before anyway.
 * Icons in JSISCANsatRPM will no longer have the washed-out overbright colors.
