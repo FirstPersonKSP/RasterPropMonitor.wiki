@@ -49,6 +49,7 @@ Parameters within the PAGE block are:
 * **default** -- If this parameter is set to anything, this page will be the one on the screen when the module finishes loading. If you include JSIInternalPersistence module in your prop.cfg for the pod, the page selected afterwards will persist upon reload of the vessel. *(see below)*
 * **lockingPage** -- If this parameter is set to anything, the page will lock upon being selected -- only triggering a page which is declared as an "unlocker page" will change the page.
 * **unlockerPage** -- If this parameter is set to anything, this page is an unlocker page and triggering it will allow you to change from a locked page.
+* **textureOverlayURL** -- This is a texture URL. If this parameter is present, this texture will be plastered onto the screen as the last step of screen rendering, overlaying anything and everything you have previously printed on it.
 
 A monitor needs to have at least one page. There is no hard limit to the number of pages. If there is a button option, but neither any text nor a background to in the page block, the screen will be blanked when this button is pressed. A page does not actually require having a button, but if it doesn't, it will be impossible to switch to it again.
 
