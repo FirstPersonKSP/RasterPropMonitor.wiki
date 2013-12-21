@@ -58,6 +58,7 @@ Everything else is done in VARIABLESET blocks, and you can have as many as you l
 * **animationName** -- Name of the animation to run. Takes precedence over 
 * **coloredObject** -- Name of the transform which will be color shifted.
 * **passiveColor**,**activeColor** -- Colors of the 'off' and 'on' state respectively. Mandatory if you wish to use color shift mode.
+* **colorName** -- The name of the color property to drive in color shift mode. Defaults to `_EmissiveColor`.
 * **reverse** -- A boolean. If true, the animation (or color shift) will be reversed.
 * **scale** -- `<variable or float value>,<variable or float value>` -- the first variable or value corresponds to the first frame of the animation, second variable or value corresponds to the last frame. 
 * **variableName** -- Name of the driving variable. This is actually something of a misnomer, in that it can also be a floating point number, i.e. you can drive a scale around a static number if you want to.
