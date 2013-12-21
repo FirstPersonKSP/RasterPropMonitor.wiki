@@ -179,6 +179,7 @@ There are two sets of these, for the body currently being orbited (ORBITBODY) an
 ## Miscellanneous
 
 * **STAGE** -- Number of current stage.
+* **STAGEREADY** -- 1 when the next stage can be separated right now, 0 otherwise.
 * **SCIENCEDATA** -- Amount of science data in Mits stored in the entire vessel.
 * **GEAR**, **BRAKES**, **SAS**, **LIGHTS**, **RCS** -- Status of the said systems returned as 1 if they are turned on and 0 if they are turned off. To format it in a smooth fashion, use a variation on `{0:on;;OFF}` format string.
 * **TIMETOIMPACTSECS** -- A very, very rough estimate of the time of contact with the ground, provided no further thrust is applied. Does not take atmosphere or slamming into the side of a mountain into consideration, nor does it account for the fact planets are round. Should still be useful. Returns -1 if you aren't falling down yet.
