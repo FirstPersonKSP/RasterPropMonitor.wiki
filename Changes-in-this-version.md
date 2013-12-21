@@ -3,6 +3,7 @@
 #### Bugs fixed
 
 * JSIExternalCameraSelector would start all parts with cameras in them in show FOV mode, which would create problems when loading a craft with a large number of them. It will now remember the state of FOV cones, so if you saved the craft with them off, they will remain off upon loading.
+* More kicking to JSIPrimaryFlightDisplay. If that doesn't get you a correct target vector now, I don't know what will.
 * Force roll settings would fail to change if force roll was actually enabled.
 * Illegal characters would actually produce worse log spam than before. Fixed.
 
