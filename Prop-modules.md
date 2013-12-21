@@ -37,13 +37,28 @@ Once the job is done, the module selfdestructs to save memory and reduce compone
 
 ### JSIVariableAnimator
 
-This module will animate a prop according to the results of variable computation,
-interpolating the animation given between a minimum and a maximum value according
-to the output of a variable. The variables are the same as for the RasterPropMonitor *(see [[Defined variables]])*, though keep in mind that you can't use those that are returned as strings.
+This module will animate a prop or change it's texture color according to the results of variable computation, interpolating the animation (or colors) given between a minimum and a maximum value according to the output of a variable. The variables are the same as for the RasterPropMonitor *(see [[Defined variables]])*, though keep in mind that you can't use those that are returned as strings. A single instance of the module can drive as many elements as you like, but configuration is slightly complicated:
 
-* **animationName** -- Name of the animation.
-* **reverse** -- A boolean. If true, the animation will be reversed.
-* **refreshRate** -- Update the state of the prop once this number of frames.
+	MODULE 
+	{
+		name = JSIVariableAnimator
+		refreshRate = 3
+		VARIABLESET
+		{
+			...
+		}
+	}
+
+There is only one global module configuration parameter:
+
+* **refreshRate** -- Number of frames to skip between computing the variables.
+
+Everything else is done in VARIABLESET blocks, and you can have as many as you like:
+
+* **animationName** -- Name of the animation to run. Takes precedence over 
+* **coloredObject** -- Name of the transform which will be color shifted.
+* **passiveColor**,**activeColor** -- Colors of the 'off' and 'on' state respectively. Mandatory if you wish to use color shift mode.
+* **reverse** -- A boolean. If true, the animation (or color shift) will be reversed.
 * **scale** -- `<variable or float value>,<variable or float value>` -- the first variable or value corresponds to the first frame of the animation, second variable or value corresponds to the last frame. 
 * **variableName** -- Name of the driving variable. This is actually something of a misnomer, in that it can also be a floating point number, i.e. you can drive a scale around a static number if you want to.
 
@@ -52,9 +67,10 @@ For example, to drive a fuel gauge, you give it `scale = 0,FUELMAX` and
 
 #### Threshold mode
 
-Threshold mode of the variable animator module is initiated when the *threshold* parameter is present. In threshold mode, animation does not smoothly interpolate between states, but instead flips instantly between the first and the last frame. Extra configuration parameters available only in threshold mode:
+Threshold mode of the variable animator module is initiated when the *threshold* parameter is present. In threshold mode, animation and/or color does not smoothly interpolate between states, but instead flips instantly between the ends of the scale. Extra configuration parameters available only in threshold mode:
 
 * **threshold** -- \<*minimum*>,\<*maximum*> -- If this parameter is present, threshold mode is enabled. The variable is scaled in between the minimum (0) and maximum (1) of the scale. If it falls within the range given as the threshold after that, the animation is immediately flipped to the end and the alarm, if any, is triggered. Otherwise, it's kept at start.
+* **flashingDelay** -- In seconds. If this parameter is present, if the threshold condition is satisfied, the animation (or color) will flip between states continuously, spending only *flashingDelay* seconds in each state.
 * **alarmSound** -- A sound URL. If present, this sound will start playing when the threshold is entered.
 * **alarmSoundVolume** -- Sound volume. Defaults to 0.5.
 * **alarmSoundLooping** -- A boolean. True if the alarm should loop when it's triggered. Defaults to false.
