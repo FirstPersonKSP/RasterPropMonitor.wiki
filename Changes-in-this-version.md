@@ -6,6 +6,7 @@
 * More kicking to JSIPrimaryFlightDisplay. If that doesn't get you a correct target vector now, I don't know what will.
 * Force roll settings would fail to change if force roll was actually enabled.
 * Illegal characters would actually produce worse log spam than before. Fixed.
+* ALTITUDEBOTTOM was actually returning nonsense instead of the altitude of the lowest point of the ship above the terrain. Fixed.
 
 #### New features
 
