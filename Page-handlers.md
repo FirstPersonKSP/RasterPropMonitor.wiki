@@ -1,4 +1,4 @@
-Page handlers are the recommended way to drive a PropMonitor from a foreign plugin, if only because it's what I'm using myself. The problem with integrating multiple plugins in KSP is that while normally, you would just reference a plugin and call it's member classes directly, KSP plugin loader will reject your plugin upon loading if the referenced plugin is not already in memory. You can ensure your plugin loads later than the plugin you're referencing, because KSP loads them in alphabetical order, but then, if the referenced plugin is not present, yours won't load at all anyway, which is in many situations unacceptable. This problem can be solved using reflection and delegate functions, but the solution is quite cumbersome.
+Page handlers are the recommended way to drive an RPM from a foreign plugin, if only because it's what RPM is using internally for many of the more complicated functions. The problem with integrating multiple plugins in KSP is that while normally, you would just reference a plugin and call it's member classes directly, KSP plugin loader will reject your plugin upon loading if the referenced plugin is not already in memory. You can ensure your plugin loads later than the plugin you're referencing, because KSP loads them in alphabetical order, but then, if the referenced plugin is not present, yours won't load at all anyway, which is in many situations unacceptable. This problem can be solved using reflection and delegate functions, but the solution is quite cumbersome.
 
 With this in mind, I've tried to create a plugin system where the plugin writer doesn't have to think about this at all. To make a RasterPropMonitor page handler, you just need to make an InternalModule with an extra public method that takes two int arguments and returns a string. That's it. To use one, configure the prop like this:
 
@@ -20,7 +20,26 @@ There is some optional configuration, these parameters don't have to be present 
 
 * **pageActiveMethod** -- This must be the name of a method that returns void and takes a single bool argument and a single int argument. If this option is present, the method with that name will be called whenever the page is activated (with the value of true) and whenever it is deactivated (with the value of false). The integer argument will contain the page number, starting with zero -- pages are numbered in the order they are declared. Your module is active all the time, but only called occasionally -- so if you want to handle extra special events or suspend processing when your page is not active, this is the way to do it.
 * **buttonClickMethod** -- This must be the name of a method that returns void and takes a single int argument. If the monitor has any *globalButtons* defined, these will be handled by the monitor, and the number of button in the list of globalButtons will be passed to your buttonClickMethod so you can act upon it. It's recommended to keep which button ID is understood as what configurable.
+* **buttonReleaseMethod** -- This works the same as buttonClickMethod, but is getting called when the globalButton is released.
 * **multiHandler** -- If this option is present, the same instance of the handler module will be used for all cases when it is present in a page of that particular monitor. Only one copy will be created, the first one mentioned, and it will be the only one initialised with configuration options from within the handler block -- in all other cases, the previously declared handler module will be found and used. All the options regarding *method/buttonClickMethod/pageActiveMethod* can be different on every page, however, so you can handle multiple types of pages at once in the same module instance, or have a single module instance that is both a page and a background handler.
+
+### PartModule based handlers
+
+There are cases when an InternalModule just won't do as a handler because of how it's getting instantiated and then destroyed all the time, or for some other reason. If you really need to, you can have a PartModule be your page or background handler, but the following restrictions must be observed:
+
+* RPM cannot instantiate such a module, for the simple reason that RPM instances come and go while you switch vessels, but part modules come and go much less often. It needs to be defined within the part.cfg of the pod itself, because that's the only part that is guaranteed to be there when RPM wakes up.
+* It follows that RPM can't pass it any configuration options either, and that there can only be one instance of such a module per pod, which must be capable of serving any number of diverse RPM instances within the pod. I.e. a **multiHandler** option is implied with extra complications.
+
+Provided these conditions can be satisfied, **isPartModule** option inside the handler definition block will tell RPM to look for an instance of it on the pod part instead of inside a prop:
+
+	PAGEHANDLER
+	{
+		name = YourModuleName
+		method = TheMethodToCall
+		isPartModule = yes
+	}
+
+All other options, like pageActiveMethod, buttonClickMethod, buttonReleaseMethod are still valid, multiHandler option will be ignored.
 
 ## Builtin page handlers
 
