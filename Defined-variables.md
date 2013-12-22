@@ -191,4 +191,10 @@ There are two sets of these, for the body currently being orbited (ORBITBODY) an
 * **BIOMEID** -- The same, but reduced to the name of the biome itself, without distinguishing between altitudes and other conditions.
 * **SPEEDISPLAYMODE** -- Current state of the global FlightUI speed display mode (the surface/orbit/target switch in GUI and in IVA). Affects what the prograde/retrograde markers on the navball actually mean. Returns 1 if the mode is Orbit, 0 if the mode is Surface, and -1 if the mode is Target, i.e. to display it, you can use `{0:ORB;TGT;SRF}` or something to that effect.
 
+## Compound conditions
+
+Mostly, these variables exist to express reasonable compounds of variables which are commonly requested, and prevent the need for making an actual logical/arithmetic expression parser.
+
+* **GEARALARM** -- Returns 1 if radar altitude is less than 50m, vertical speed is negative, and gear is not extended.
+
 Whew, that's about all of them.
