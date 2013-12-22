@@ -105,3 +105,9 @@ This module is appropriate to use when you need to display a variable somewhere,
 * **fontSize** -- The size of the font. Defaults to 0.008, and is measured in somewhat bizarre units. Don't blame me, I'm just reaching into the guts of a stock feature here. :)
 * **refreshRate** -- How often the text will be recomputed.
 
+### JSIInternalFlagDecal
+
+This is a complete equivalent of the stock FlagDecal PartModule for use inside IVA. It can be used both inside INTERNAL and inside PROP -- when inside PROP, the prop will be searched for the transform name to place the flag decal on, otherwise, the IVA model itself. Configuration options:
+
+* **transformName** -- The name of the transform to search for.
+* **textureLayer** -- The texture layer to apply the flag texture to, defaults to `_MainTex`.
