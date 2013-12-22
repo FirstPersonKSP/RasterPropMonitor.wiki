@@ -195,8 +195,9 @@ There are two sets of these, for the body currently being orbited (ORBITBODY) an
 
 ## Compound conditions
 
-Mostly, these variables exist to express reasonable compounds of variables which are commonly requested, and prevent the need for making an actual logical/arithmetic expression parser.
+Mostly, these variables exist to express reasonable compounds of variables which are commonly requested, and prevent the need for making an actual logical/arithmetic expression parser. Most of them are devised to be used for alarms using JSIVariableAnimator.
 
 * **GEARALARM** -- Returns 1 if radar altitude is less than 50m, vertical speed is negative, and gear is not extended.
+* **GROUNDPROXIMITYALARM** -- Returns 1 if, in the time remaining until ground impact, at maximum possible current acceleration, it is impossible to produce a ground impact speed lower than 10m/s.
 
 Whew, that's about all of them.
