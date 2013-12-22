@@ -18,6 +18,7 @@
 * Page locking/unlocking options to support touchscreen-style page selectors.
 * There is now an option to plaster a texture over a page as the last step in rendering it, as well as do the same after the background has finished rendering but before text starts printing.
 * New IVA patches for Mk1 pod, Mk1 cockpit, Mk1 lander can, Cupola and Mk1-2 pod with much more monitors -- basically redoing the stock IVA prop placement entirely and preferentially using monitors for instruments, leaving stock instruments in only as backups when appropriate console space is available.
+* In the new patches, the stock indicator panel was gutted and fitted with JSIVariableAnimator-driven lights, all of which actually work.
 * By popular demand, the package now comes with an explicit external camera part. I need a better one, but I don't want to take the one from ALCOR because of part name/directory conflicts.
 
 For prior changes, see [[Changes in previous versions]].
