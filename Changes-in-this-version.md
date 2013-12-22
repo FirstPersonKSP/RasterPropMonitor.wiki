@@ -7,6 +7,7 @@
 * Force roll settings would fail to change if force roll was actually enabled.
 * Illegal characters would actually produce worse log spam than before. Fixed.
 * ALTITUDEBOTTOM was actually returning nonsense instead of the altitude of the lowest point of the ship above the terrain. Fixed.
+* Visual Enhancements clouds and city lights are now shown in cameras as good as they're probably ever going to.
 
 #### New features
 
