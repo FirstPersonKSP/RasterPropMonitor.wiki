@@ -2,6 +2,8 @@ These are variables known to RasterPropMonitorComputer, the hidden PartModule th
 
 I am warning you that my understanding of the mathematics involved is practically nonexistent. If any variable isn't what you expect it should be, please detail in what way and if possible, what should I do to fix it. If you feel a useful variable is missing, I'm ready to add it in, provided I don't need to write more than a page of code to acquire it.
 
+There are currently no provisions to use any kind of mathematical or logical expressions as variables, and certain very good reasons not to do this. If you need a specific expression not covered in this list as it is, it's always possible to add one more variable, and currently this is preferred -- please poke me.
+
 ## Speeds
 
 * **VERTSPEED** -- Vertical speed in m/s.
