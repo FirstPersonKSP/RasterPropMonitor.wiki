@@ -14,6 +14,7 @@
 * Fonts can now be printed in half width and double width using tags. They are compatible with subscript/superscript, i.e. `[hw][sub]m/s[/hw][/sub]` will work just fine.
 * A monitor can now have as many fonts as you like, provided their dimensions are the same, and they can be switched using [font...] tags.
 * JSIVariableAnimator now supports handling multiple indicators using one instance of the module and shifting texture colors instead of animations.
+* JSIActionGroupSwitch can also do color shifting in addition to animations.
 * Most components which can fail to initialise due to configuration errors will now display an unhelpful message saying that they're broken if that happens.
 * Page locking/unlocking options to support touchscreen-style page selectors.
 * There is now an option to plaster a texture over a page as the last step in rendering it, as well as do the same after the background has finished rendering but before text starts printing.
