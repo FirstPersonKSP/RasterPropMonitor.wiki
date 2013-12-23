@@ -8,7 +8,7 @@ It is likewise not a problem to have a transparent screen -- to do it, you just 
 
 ## Creating a bitmap font
 
-The plugin treats fonts as if they were fixed width, so it's best to take a fixed width font to start with. [CBFG](http://www.codehead.co.uk/cbfg/) works, though it isn't ideal, and [Fixedsys Excelsior](http://www.fixedsysexcelsior.com/) is a nice font, but there are other programs to do the same thing and probably fonts more suited to your taste.
+The plugin treats fonts as if they were fixed width, so it's best to take a fixed width font to start with. [CBFG](http://www.codehead.co.uk/cbfg/) works for generation of bitmaps from a regular TrueType font, though it isn't ideal, and [Fixedsys Excelsior](http://www.fixedsysexcelsior.com/) is a nice font, but there are other programs to do the same thing and probably fonts more suited to your taste.
    
 Every letter is assumed to occupy a block of **fontLetterWidth** by **fontLetterHeight** pixels on the bitmap. Font texture size **must** be evenly divisible by fontLetterWidth/fontLetterHeight respectively. For Unity reasons, the font bitmap has to have sizes that are a power of 2, but it doesn't have to be square. Characters are read from the font left to right, top to bottom, with the bottom.
 
