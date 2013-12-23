@@ -15,6 +15,7 @@
 * PartModules can now provide page and background handler functions, with certain restrictions.
 * A new formatter extension lets you draw values as horizontal bar charts, handy for resource screens.
 * Fonts can now be printed in half width and double width using tags. They are compatible with subscript/superscript, i.e. `[hw][sub]m/s[/hw][/sub]` will work just fine.
+* Font definition files now permit you to create fonts that contain any unicode character.
 * A monitor can now have as many fonts as you like, provided their dimensions are the same, and they can be switched using [font...] tags.
 * JSIVariableAnimator now supports handling multiple indicators using one instance of the module and shifting texture colors instead of animations.
 * JSIActionGroupSwitch can also do color shifting in addition to animations.
