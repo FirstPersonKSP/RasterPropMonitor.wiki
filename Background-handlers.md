@@ -91,6 +91,7 @@ Configuration options:
 * **iconColorUnvisitedAnomaly** -- Color of anomalies that have not been detail scanned yet.
 * **iconColorVisitedAnomaly** -- Color of anomalies that have been detail scanned.
 * **iconColorShadow** -- Color of the icon shadows.
+* **iconColorAP**, **iconColorPE** -- Color of apoapsis and periapsis icons on all orbits, respectively.
 * **orbitPoints** -- The module will attempt to draw the orbit of the vessel and the target vessel (if any) for the next orbital period. The orbits will be drawn with the same color as the icons of the vessel and the target respectively. This parameter sets the resolution of the line, i.e. how many individual points will be used to calculate it -- try to set the lowest you think looks good. Setting this to 0 will turn off the drawing of orbits.
 
 #### Positioning the scale bar
