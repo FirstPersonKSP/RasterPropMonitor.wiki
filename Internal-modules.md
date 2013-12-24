@@ -11,6 +11,8 @@ target, and you can't doubleclick again to re-target, since the internal cameras
 internal.cfg. Problem gone. :) It will keep track of your target and restore it
 upon switching the camera in this fashion.
 
+This module also has the important job of maintaining the reference transform part if you peek out of IVA and go back inside.
+
 ### JSIInternalBackgroundNoise
 
 This module will attach and play a background looping noise while the player is in IVA. The noise will stop when they exit the IVA. Don't overdo it. :)
