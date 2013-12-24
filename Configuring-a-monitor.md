@@ -67,7 +67,7 @@ Page text can be defined in one of three ways:
 A page background is defined in one of three ways:
 
 * A **Background Handler**. This works just like a Page Handler but the block is named **BACKGROUNDHANDLER{}**. It takes precedence over other kinds of background. Multiple background handler blocks are allowed per page. If the background handler did not load (either due to not being present in the system or due to linking to a foreign plugin that isn't) the next one will be tried, and if none got loaded, other background options will take effect. See [[Background Handlers]].
-* A **cameraTransform** option, this is the name of a transform marking the location of an external camera. *(See [[Setting up cameras]] and below)* It takes precedence over a texture URL, which is...
+* A **cameraTransform** option, this is the name of a transform marking the location of an external camera. *(See [[Setting up cameras]] and below)* Beyond the normal transform names, there is a special reserved transform name -- `CurrentReferenceDockingPortCamera`. It's a camera that always corresponds to the current reference docking port, which the user can select using the targeting menu if you configure such a page. Cameras take precedence over a texture URL, which is...
 * A **textureURL** option. This is a texture URL in the usual KSP sense that will be used as a background for this page, and this page only. It will be painted onto the screen and stretched across the entirety of it.
 
 #### Extra camera configuration options
