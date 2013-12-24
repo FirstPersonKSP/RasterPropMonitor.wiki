@@ -156,7 +156,7 @@ Caveats:
 
 Configuration options:
 
-* **cameraTransform** -- Name of the camera transform that will be used to draw the background for the page.
+* **cameraTransform** -- Name of the camera transform that will be used to draw the background for the page. The reserved name `CurrentReferenceDockingPortCamera` also applies.
 * **fovLimits** -- the maximum and minimum field-of-view for the camera, in degrees.
 * **zoomRate** -- controls how quickly the zoom transitions, in degrees-per-second.
 * **yawLimits** -- the maximum amount the camera can pan to the left and right.  Negative values are to the left.  The left limit must be zero or less, while the right limit must be zero or more.
