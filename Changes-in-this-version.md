@@ -7,7 +7,7 @@
 * Force roll settings would fail to change if force roll was actually enabled.
 * Illegal characters would actually produce worse log spam than before. Fixed.
 * ALTITUDEBOTTOM was actually returning nonsense instead of the altitude of the lowest point of the ship above the terrain. Fixed.
-* Visual Enhancements clouds and city lights are now shown in cameras as good as they're probably ever going to.
+* Visual Enhancements clouds and city lights are now shown in cameras as good as they're probably ever going to, provided you're using release 6-3 of Visual Enhancements.
 * Multi-mode engines should now be supported correctly for ISP and other calculations. Hopefully.
 * Now the MechJebRPM plugin is compiled for the latest full release of MechJeb, which should maintain the MechJeb control menu compatibility for the subsequent development builds of MechJeb. Hopefully.
 
