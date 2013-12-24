@@ -7,6 +7,7 @@ There are currently no provisions to use any kind of mathematical or logical exp
 ## Speeds
 
 * **VERTSPEED** -- Vertical speed in m/s.
+* **VERTSPEEDROUNDED** -- Vertical speed rounded to 0.1, for use in indicators rather than straight display.
 * **SURFSPEED** -- Surface speed in m/s.
 * **ORBTSPEED** -- Orbital speed in m/s.
 * **TRGTSPEED** -- Speed relative to target in m/s.
