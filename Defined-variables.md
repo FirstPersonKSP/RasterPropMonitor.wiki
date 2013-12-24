@@ -126,7 +126,7 @@ These variables produce numeric output. If you wish to format it into degrees, m
 * **TARGETANGLEX**, **TARGETANGLEY**, **TARGETANGLEZ** -- Angles between axes
   of the capsule and a target docking port.
 * **TARGETAPOAPSIS**, **TARGETPERIAPSIS**, **TARGETINCLINATION**, 
-  **TARGETECCENTRICITY**,  **TARGETORBITALVEL**,  **TARGETIMETOAPSECS**,
+  **TARGETECCENTRICITY**,  **TARGETORBITALVEL**,  **TARGETTIMETOAPSECS**,
   **TARGETORBPERIODSECS**,  **TARGETTIMETOPESECS**,  -- parameters
   of the target's orbit, if one exists. Same considerations as for the
   vessel's own orbital parameters apply.
