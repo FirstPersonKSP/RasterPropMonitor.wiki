@@ -13,7 +13,8 @@
 #### New features
 
 * PartModules can now provide page and background handler functions, with certain restrictions.
-* There is now a special reserved camera transform name, "CurrentReferenceDockingPortCamera", which always looks out from the current reference (i.e. 'control from here') docking port, if that reference transform is in fact a docking port. And you can change the current reference transform from the targeting menu, thus permitting you to look out of any docking port, no matter how many do you have. As a result, external camera selector modules are no longer patched into docking ports, and the whole page of docking port cameras is gone because it is completely unnecessary. It works with JSISteerableCamera too.
+* There is now a special reserved camera transform name, "CurrentReferenceDockingPortCamera", which always looks out from the current reference (i.e. 'control from here') docking port, if that reference transform is in fact a docking port. And you can change the current reference transform from the targeting menu, thus permitting you to look out of any docking port, no matter how many do you have or whether they're mod or stock. It works with JSISteerableCamera too.
+* Consequently, external camera selector modules are no longer patched into docking ports, because that feature makes separate docking cameras completely extraneous, and you have regular external cameras.
 * A new formatter extension lets you draw values as horizontal bar charts, handy for resource screens.
 * Fonts can now be printed in half width and double width using tags. They are compatible with subscript/superscript, i.e. `[hw][sub]m/s[/hw][/sub]` will work just fine.
 * Font definition files now permit you to create fonts that contain any unicode character. I.e. if you wanted to write page definition files in Russian without resorting to transliteration, now you can.
