@@ -11,6 +11,7 @@ There are currently no provisions to use any kind of mathematical or logical exp
 * **SURFSPEED** -- Surface speed in m/s.
 * **ORBTSPEED** -- Orbital speed in m/s.
 * **TRGTSPEED** -- Speed relative to target in m/s.
+* **APPROACHSPEED** -- Speed of approach to target rather than just relative to target. Positive if you're closing in, negative if you're gaining distance.
 * **HORZVELOCITY** -- Horizontal component of surface velocity in m/s.
 * **TGTRELX**, **TGTRELY**, **TGTRELZ**, -- Components of speed relative to target, in m/s.
 * **SELECTEDSPEED** -- Speed value that depends on which speed display mode (orbit, surface, target) is currently globally selected. 
@@ -201,5 +202,8 @@ Mostly, these variables exist to express reasonable compounds of variables which
 
 * **GEARALARM** -- Returns 1 if radar altitude is less than 50m, vertical speed is negative, and gear is not extended.
 * **GROUNDPROXIMITYALARM** -- Returns 1 if, in the time remaining until ground impact, at maximum possible current acceleration, it is impossible to produce a ground impact speed lower than 10m/s.
+* **TUMBLEALARM** -- Returns 1 if vertical speed is negative, radar altitude is less than 100m and horizontal velocity is higher than 5m/s -- so you're in danger of tumbling when you actually do land.
+* **SLOPEALARM** -- Returns 1 if vertical speed is negative, radar altitude is less than 100m, and ground slope is higher than 10 degrees.
+* **DOCKINGANGLEALARM** -- Returns 1 if the target is a docking node, it's 10m away or closer, you're approaching the target, and it's X and Y deviation angles are higher than 1.5 degrees.
+* **DOCKINGSPEEDALARM** -- Returns 1 if the target is a docking node, it's 10m away or closer and you're approaching the target faster than at 3m/s.
 
-Whew, that's about all of them.
