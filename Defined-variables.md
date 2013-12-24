@@ -202,6 +202,7 @@ Mostly, these variables exist to express reasonable compounds of variables which
 
 * **GEARALARM** -- Returns 1 if radar altitude is less than 50m, vertical speed is negative, and gear is not extended.
 * **GROUNDPROXIMITYALARM** -- Returns 1 if, in the time remaining until ground impact, at maximum possible current acceleration, it is impossible to produce a ground impact speed lower than 10m/s.
+* **ALTITUDEALARM** -- Returns 1 if vertical speed is negative and radar altitude is less than 100m.
 * **TUMBLEALARM** -- Returns 1 if vertical speed is negative, radar altitude is less than 100m and horizontal velocity is higher than 5m/s -- so you're in danger of tumbling when you actually do land.
 * **SLOPEALARM** -- Returns 1 if vertical speed is negative, radar altitude is less than 100m, and ground slope is higher than 10 degrees.
 * **DOCKINGANGLEALARM** -- Returns 1 if the target is a docking node, it's 10m away or closer, you're approaching the target, and it's X and Y deviation angles are higher than 1.5 degrees.
