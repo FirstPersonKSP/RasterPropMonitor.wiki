@@ -14,7 +14,8 @@
 
 * PartModules can now provide page and background handler functions, with certain restrictions.
 * There is now a special reserved camera transform name, "CurrentReferenceDockingPortCamera", which always looks out from the current reference (i.e. 'control from here') docking port, if that reference transform is in fact a docking port. And you can change the current reference transform from the targeting menu, thus permitting you to look out of any docking port, no matter how many do you have or whether they're mod or stock. It works with JSISteerableCamera too.
-* Consequently, the patch to include external camera selector modules into docking ports has been removed and the docking port cameras button has been freed up for other pursuits, because that feature makes separate docking cameras completely extraneous. There is now a camera part included for other uses.
+* Consequently, the patch to include external camera selector modules into docking ports has been removed and the docking port cameras button has been freed up for other pursuits, because that feature makes separate docking cameras completely extraneous.
+* By popular demand, the package now comes with an explicit external camera part, for those people who don't wish to use the ALCOR one.
 * A new formatter extension lets you draw values as horizontal bar charts, handy for resource screens.
 * Fonts can now be printed in half width and double width using tags. They are compatible with subscript/superscript, i.e. `[hw][sub]m/s[/hw][/sub]` will work just fine.
 * Font definition files now permit you to create fonts that contain any unicode character. I.e. if you wanted to write page definition files in Russian without resorting to transliteration, now you can.
@@ -29,6 +30,6 @@
 * A separate included patch completely guts the stock indicator panel and fits it with JSIVariableAnimator-driven lights, all of which actually work.
 * JSISCANsatRPM now also displays AP/PE markers on orbits.
 * New variables: STAGEREADY, APPROACHSPEED, VERTSPEEDROUNDED, GEARALARM, GROUNDPROXIMITYALARM, ISDOCKINGPORTREFERENCE, ALTITUDEALARM, TUMBLEALARM, SLOPEALARM, DOCKINGANGLEALARM, DOCKINGSPEEDALARM.
-* By popular demand, the package now comes with an explicit external camera part. I need a better one, but I don't want to take the one from ALCOR because of part name/directory conflicts.
+
 
 For prior changes, see [[Changes in previous versions]].
