@@ -28,6 +28,7 @@ There are currently no provisions to use any kind of mathematical or logical exp
 * **ALTITUDE** -- Altitude above sea level in meters.
 * **RADARALT** -- Altitude above the ground in meters.
 * **ALTITUDEBOTTOM** -- Altitude above the ground from the currently lowest point of the ship, i.e. landing legs. Considered equal to RADARALT for all altitudes above 500 meters to save on processing, so direct display of this value is not recommended -- a VariableAnimator toggle light is a better idea.
+* **TERRAINHEIGHT** -- Height of the terrain itself, that is, altitude above the sea level minus radar altitude.
 
 ## Masses
 
