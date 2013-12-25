@@ -157,11 +157,11 @@ Caveats:
 Configuration options:
 
 * **cameraTransform** -- Name of the camera transform that will be used to draw the background for the page. The reserved name `CurrentReferenceDockingPortCamera` also applies.
-* **fovLimits** -- the maximum and minimum field-of-view for the camera, in degrees.
+* **fovLimits** -- `<maximum>,<minimum>` the maximum and minimum field-of-view for the camera, in degrees.
 * **zoomRate** -- controls how quickly the zoom transitions, in degrees-per-second.
-* **yawLimits** -- the maximum amount the camera can pan to the left and right.  Negative values are to the left.  The left limit must be zero or less, while the right limit must be zero or more.
+* **yawLimits** -- `<left>,<right>` the maximum amount the camera can pan to the left and right.  Negative values are to the left.  The left limit must be zero or less, while the right limit must be zero or more.
 * **yawRate** -- controls how quickly the camera pans from side-to-side, in degrees-per-second.
-* **pitchLimits** -- the maximum amount the camera can pan up and down.  Negative values are down.  The down limit must be zero or less, while the up limit must be zero or more.
+* **pitchLimits** -- `<up>,<down>` the maximum amount the camera can pan up and down.  Negative values are down.  The down limit must be zero or less, while the up limit must be zero or more.
 * **pitchRate** -- controls how quickly the camera pans up and down, in degrees-per-second.
 * **zoomIn** -- Number of the globalButton that will zoom the camera in.
 * **zoomOut** -- Number of the globalButton that will zoom the camera out.
