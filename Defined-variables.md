@@ -86,11 +86,7 @@ None of these parameters know anything about vectors and orientations, mind.
 ## Names
 
 * **NAME** -- Name of the current vessel.
-* **CREW_**<*id*>**_**<**FULL**|**FIRST**|**LAST**|**PRESENT**> -- Names
-  of crewmembers. IDs start with 0. I.e. for Jebediah Kerman being the
-  only occupant of a capsule, CREW_0_FIRST will produce "Jebediah". An
-  empty string if the seat is unoccupied. "PRESENT" qualifier is a number,
-  -1 if the seat is empty and 1 if it is occupied.
+* **CREW_**<*id*>**_**<**FULL**|**FIRST**|**LAST**|**PRESENT**|**STUPIDITY**|**COURAGE**|**BADASS**|**WHEE**|**PANIC**> -- Names of crewmembers. IDs start with 0, the list is vessel-global. I.e. for Jebediah Kerman being the only occupant of the only capsule on the ship, `CREW_0_FIRST` will produce "Jebediah". An empty string if the seat is unoccupied. "PRESENT" qualifier is a number, -1 if the seat is empty and 1 if it is occupied. Stupidity, courage and badass should be obvious. WHEE and PANIC change over time, and are the two basic numbers that go into Kerbal expressions, which range from 0 to 1 and can be used to construct biomonitors.
 * **TARGETNAME** -- Name of the target.
 
 ## Coordinates
