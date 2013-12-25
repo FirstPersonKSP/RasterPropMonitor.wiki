@@ -3,5 +3,6 @@
 #### New features
 
 * Kerbal Space Center has been forced to cough up access to SURGEON console. Crew list now permits you to access the data on STUPIDITY, COURAGE, BADASS -- which was kind of obvious, just nobody wanted it, but most importantly, current WHEE and PANIC levels.
+* There is now also a separate pod-local crew list as opposed to the vessel-global list it was previously. 
 
 For prior changes, see [[Changes in previous versions]].
