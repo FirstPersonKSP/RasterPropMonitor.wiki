@@ -93,7 +93,7 @@ None of these parameters know anything about vectors and orientations, mind.
 ## Crew
 
 * **CREW_**<*id*>**_**<**FULL**|**FIRST**|**LAST**|**PRESENT**|**EXISTS**|**STUPIDITY**|**COURAGE**|**BADASS**|**WHEE**|**PANIC**> -- Names of crewmembers. IDs start with 0, the list is vessel-global. I.e. for Jebediah Kerman being the only occupant of the only capsule on the ship: 
-  * `FIRST` will produce "Jebediah". An empty string if the seat is unoccupied.
+  * `FIRST` will produce "Jebediah", `LAST` will produce "Kerman" and `FULL` will produce "Jebediah Kerman". An empty string if the seat is unoccupied.
   * `PRESENT` qualifier is a number, -1 if the seat is empty and 1 if it is occupied.
   * `EXISTS` does the same depending on whether a seat with that number exists, regardless of whether it's occupied or not.
   * `STUPIDITY`, `COURAGE` are values between 0 and 1.
