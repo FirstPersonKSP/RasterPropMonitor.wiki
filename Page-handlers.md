@@ -47,7 +47,7 @@ The package comes with built-in page handlers to do things you can't do with pag
 
 ### RasterPropMonitorComputer
 
-The RasterPropMonitorComputer that every pod that houses RPM props needs to have has two page handler functions as a side job:
+The RasterPropMonitorComputer module -- the one that every pod that houses RPM props needs to have -- has two page handler functions as it's side job:
 
 		PAGEHANDLER
 		{
