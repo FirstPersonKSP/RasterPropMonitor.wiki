@@ -87,6 +87,8 @@ None of these parameters know anything about vectors and orientations, mind.
 
 * **NAME** -- Name of the current vessel.
 * **TARGETNAME** -- Name of the target.
+* **VESSELTYPE** -- Vessel type of the current vessel.
+* **TARGETTYPE** -- Type of the current target, if it's a vessel.
 
 ## Crew
 
