@@ -45,6 +45,28 @@ All other options, like pageActiveMethod, buttonClickMethod, buttonReleaseMethod
 
 The package comes with built-in page handlers to do things you can't do with page definition files:
 
+### RasterPropMonitorComputer
+
+The RasterPropMonitorComputer that every pod that houses RPM props needs to have has two page handler functions as a side job:
+
+		PAGEHANDLER
+		{
+			name = RasterPropMonitorComputer
+			method = VesselDescriptionWordwrapped
+			isPartModule = yes
+		}
+or alternatively
+		PAGEHANDLER
+		{
+			name = RasterPropMonitorComputer
+			method = VesselDescriptionRaw
+			isPartModule = yes
+		}
+
+Both of these page handler blocks will return the vessel description as the player entered it in the VAB/SPH when building the vessel. The Raw variant will return a description exactly as is. The Wordwrapped description will return it wrapped to match the screen width.
+
+In both cases, the 'AG0='...'AG9=' action group markings will be deleted from the text.
+
 ### JSIFlightLog
 
 This page handler will print the flight log -- the one you see when you press F3 in flight -- to a screen in real time. There are no options to scroll up, and it's pretty basic, but it might spice up your IVA. Configuration options:
