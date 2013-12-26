@@ -201,11 +201,11 @@ There are two sets of these, for the body currently being orbited (ORBITBODY) an
 
 Mostly, these variables exist to express reasonable compounds of variables which are commonly requested, and prevent the need for making an actual logical/arithmetic expression parser. Most of them are devised to be used for alarms using JSIVariableAnimator.
 
-* **GEARALARM** -- Returns 1 if radar altitude is less than 50m, vertical speed is negative, and gear is not extended.
+* **GEARALARM** -- Returns 1 if radar altitude is less than 100m, vertical speed is negative, and gear is not extended.
 * **GROUNDPROXIMITYALARM** -- Returns 1 if, in the time remaining until ground impact, at maximum possible current acceleration, it is impossible to produce a ground impact speed lower than 10m/s.
-* **ALTITUDEALARM** -- Returns 1 if vertical speed is negative and radar altitude is less than 100m.
+* **ALTITUDEALARM** -- Returns 1 if vertical speed is negative and radar altitude is less than 150m.
 * **TUMBLEALARM** -- Returns 1 if vertical speed is negative, radar altitude is less than 100m and horizontal velocity is higher than 5m/s -- so you're in danger of tumbling when you actually do land.
-* **SLOPEALARM** -- Returns 1 if vertical speed is negative, radar altitude is less than 100m, and ground slope is higher than 10 degrees.
+* **SLOPEALARM** -- Returns 1 if vertical speed is negative, radar altitude is less than 100m, and ground slope is higher than 15 degrees.
 * **DOCKINGANGLEALARM** -- Returns 1 if the target is a docking node, it's 10m away or closer, you're approaching the target, and it's X and Y deviation angles are higher than 1.5 degrees.
-* **DOCKINGSPEEDALARM** -- Returns 1 if the target is a docking node, it's 10m away or closer and you're approaching the target faster than at 3m/s.
+* **DOCKINGSPEEDALARM** -- Returns 1 if the target is a docking node, it's 15m away or closer and you're approaching the target faster than at 2.5m/s.
 
