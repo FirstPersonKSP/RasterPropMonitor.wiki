@@ -1,6 +1,6 @@
 Monitors are created by adding a **RasterPropMonitor** into the prop.cfg for the prop you have made. 
 
-There's one more module you will need, **JSIInternalPersistence**. Notice that it's a *PartModule*, not an *InternalModule*, and requires no configuration. You just need to add it to the *pod* that will be hosting your IVA so that it can remember the currently active page between vessel switches. Many other modules in this package also use it to store persistence data, so you want it to be there.
+There's one more module you will need, **RasterPropMonitorComputer**. Notice that it's a *PartModule*, not an *InternalModule*, and requires no configuration. You just need to add it to the *pod* that will be hosting your IVA. Many other modules in this package also use it to store persistence data and compute all the variables, so you really want it to be there.
 
 **WARNING:** The configuration relies heavily on direct texture URLs. Remember that in all cases, path names must use "**/**" slashes, and not the other kind. Forgetting that can produce hard to debug configuration errors.
 
@@ -80,13 +80,12 @@ Cameras, beyond the primary `cameraTransform` option which defines where the cam
 
 Beware that page handlers will also receive those button presses, which makes zooming cameras incompatible with those of them that require button presses.
 
-### JSIInternalPersistence configuration.
+### RasterPropMonitorComputer configuration.
 
-InternalModules can't store persistent variables normally, which, with a highly detailed IVA like ALCOR, for which this was written, is a problem -- monitors want to store their currently active page, switches that turn IVA lights on and off want to store their state. This is a **PartModule** that stores this information for them. You want to add this module to the capsule that will be hosting the monitors and switches using JSIActionGroupSwitch. They will still work if you don't, but currently active page numbers won't get remembered and neither will switch states. There are no parameters to configure:
+RasterPropMonitorComputer has the important job to compute things for all the modules of this package, as well as to store persistence data for InternalModules, which normally can't do it on their own. This is a **PartModule**. You want to add this module to the capsule that will be hosting the various InternalModules supplied by this package. They will still work if you don't, but certain things will not persist when they would otherwise, and things like AGMEMO variables will not work. There are no parameters to configure:
 
     MODULE
     {
-        name = JSIInternalPersistence
+        name = RasterPropMonitorComputer
     }
 
-This is a highly crude solution to this problem, but it's the only one that I was able to get to work. 
