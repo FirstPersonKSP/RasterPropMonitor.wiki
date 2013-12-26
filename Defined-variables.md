@@ -1,4 +1,4 @@
-These are variables known to RasterPropMonitorComputer, the hidden PartModule that powers much of the internals of this kit, which the components load and attach to the part that houses their IVA as needed -- there is always only one per pod. Whenever this manual refers to variables, these are the ones it means. Over time, the list got very long and now contains something over 150 different values you can display or use to drive a prop.
+These are variables known to RasterPropMonitorComputer that powers much of the internals of this kit, which the components need to have on the pod that houses their IVA -- there is always exactly one per pod. Whenever this manual refers to variables, these are the ones it means. Over time, the list got very long and now contains something over 150 different values you can display or use to drive a prop.
 
 I am warning you that my understanding of the mathematics involved is practically nonexistent. If any variable isn't what you expect it should be, please detail in what way and if possible, what should I do to fix it. If you feel a useful variable is missing, I'm ready to add it in, provided I don't need to write more than a page of code to acquire it.
 
@@ -204,6 +204,7 @@ There are two sets of these, for the body currently being orbited (ORBITBODY) an
 * **BIOMEID** -- The same, but reduced to the name of the biome itself, without distinguishing between altitudes and other conditions.
 * **SPEEDISPLAYMODE** -- Current state of the global FlightUI speed display mode (the surface/orbit/target switch in GUI and in IVA). Affects what the prograde/retrograde markers on the navball actually mean. Returns 1 if the mode is Orbit, 0 if the mode is Surface, and -1 if the mode is Target, i.e. to display it, you can use `{0:ORB;TGT;SRF}` or something to that effect.
 * **ISDOCKINGPORTREFERENCE** -- Returns 1 if the current reference transform ('control from here') part is a docking port, 0 otherwise. It cannot normally be 1 unless the user changes it with JSITargetMenu page handler.
+* **AGMEMO0**..**AGMEMO9** -- The ten Action Group label variables are parsed out of the vessel description that you can edit while in VAB/SPH. Any line that starts with `AG0=`,`AG1=`...`AG9=` will be parsed and returned as a string to enable you to let the user mark action group switches.
 
 ## Compound conditions
 
