@@ -92,7 +92,13 @@ None of these parameters know anything about vectors and orientations, mind.
 
 ## Crew
 
-* **CREW_**<*id*>**_**<**FULL**|**FIRST**|**LAST**|**PRESENT**|**EXISTS**|**STUPIDITY**|**COURAGE**|**BADASS**|**WHEE**|**PANIC**> -- Names of crewmembers. IDs start with 0, the list is vessel-global. I.e. for Jebediah Kerman being the only occupant of the only capsule on the ship, `CREW_0_FIRST` will produce "Jebediah". An empty string if the seat is unoccupied. "PRESENT" qualifier is a number, -1 if the seat is empty and 1 if it is occupied. "EXISTS" does the same depending on whether a seat with that number exists, whether it's occupied or not. Stupidity, courage and badass should be obvious. WHEE and PANIC change over time, and are the two basic numbers that go into Kerbal expressions, which range from 0 to 1 and can be used to construct biomonitors.
+* **CREW_**<*id*>**_**<**FULL**|**FIRST**|**LAST**|**PRESENT**|**EXISTS**|**STUPIDITY**|**COURAGE**|**BADASS**|**WHEE**|**PANIC**> -- Names of crewmembers. IDs start with 0, the list is vessel-global. I.e. for Jebediah Kerman being the only occupant of the only capsule on the ship: 
+  * `FIRST` will produce "Jebediah". An empty string if the seat is unoccupied.
+  * `PRESENT` qualifier is a number, -1 if the seat is empty and 1 if it is occupied.
+  * `EXISTS` does the same depending on whether a seat with that number exists, regardless of whether it's occupied or not.
+  * `STUPIDITY`, `COURAGE` are values between 0 and 1.
+  * `BADASS` is either 0 or 1.
+  * `WHEE` and `PANIC` change over time, and are the two basic numbers that go into Kerbal expressions, which range from 0 to 1 and can be used to construct biomonitors.
 * **CREWLOCAL_**<*id*>**_**<...> -- Same, but for the seats in the local pod only, rather than global for the entire vessel.
 
 ## Coordinates
