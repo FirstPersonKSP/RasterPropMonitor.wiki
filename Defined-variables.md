@@ -88,7 +88,7 @@ None of these parameters know anything about vectors and orientations, mind.
 * **NAME** -- Name of the current vessel.
 * **TARGETNAME** -- Name of the target.
 * **VESSELTYPE** -- Vessel type of the current vessel, a string.
-* **TARGETTYPE** -- Type of the current target, if it's a vessel, "Celestial" if it's a celestial body, "Position" if it's something else, like a MechJeb position target.
+* **TARGETTYPE** -- Type of the current target, if it's a vessel, "Port" if it's a docking node, "Celestial" if it's a celestial body, "Position" if it's something else, like a MechJeb position target.
 
 ## Crew
 
