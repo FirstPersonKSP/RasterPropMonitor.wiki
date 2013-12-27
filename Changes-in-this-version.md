@@ -4,6 +4,7 @@
 
 * Adjustments to conditions for DOCKINGSPEEDALARM, GEARALARM, ALTITUDEALARM, SLOPEALARM to be slightly less conservative.
 * DOCKINGANGLEALARM would not detect negative angles. Fixed.
+* GROUNDPROXIMITYALARM considerably more sensible now.
 * First press on a multiple-page button when the page is already selected would always result in no reaction. Fixed.
 
 #### New features
