@@ -137,6 +137,8 @@ A markup line is defined using a top-level config section "JSISCANSATVECTORMARK"
 
 This background handler provides an enhanced camera, allowing buttons in IVA to control not only the camera zoom, but pan as well (aiming the camera side-to-side and up-and-down).  Zoom and pan features are smooth and continuous while the associated buttons are held down.  The JSISteerableCamera can also optionally display a target icon on the screen to indicate the direction of the current target.
 
+When the homeCrosshairColor parameter is set with a non-zero alpha value, a crosshair is drawn on the screen to indicate where the "home" position of the camera is.  The home position represents the location where yaw and pitch are both zero.  This crosshair also changes in size to represent the zoom level of the camera.  The size of the crosshair is controlled by iconPixelSize.
+
 Caveats:
 
 * Cameras mounted on a ship can clip through the surface of the ship, which looks pretty bad.  This is especially easy to see when using negative pitch values, so remember to check how things look at all of the pan extents.
@@ -172,7 +174,8 @@ Configuration options:
 * **showTargetIcon** -- A Boolean (true/false) that controls whether an icon is drawn on the screen in the direction of the currently targeted item.  Defaults to false.
 * **iconPixelSize** -- The size of the target icon.
 * **targetIconColor** -- The color of the target icon.  Defaults to (255, 0, 255, 255) magenta.
-* **toggleTargetIcon** -- the number of the globalButton that toggles drawing the target icon.
+* **toggleTargetIcon** -- The number of the globalButton that toggles drawing the target icon.
+* **homeCrosshairColor** -- The color of a crosshair that is drawn to mark the "home" position of the camera (where yaw and pitch are both zero).
 
 ### JSIVariableGraph
 
