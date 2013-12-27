@@ -14,7 +14,8 @@
 * There is now also a separate pod-local crew list as opposed to the vessel-global list it was previously. 
 * JSIVariableAnimator can now also rotate and translate transforms.
 * Which enabled the packaged Mk1 cockpit IVA to have knobs showing current trim settings without adding any extra models or textures. :)
-* New variables: VESSELTYPE, TARGETTYPE, ENGINEOVERHEATALARM, EFFECTIVEACCEL, AGMEMO0..AGMEMO9, TARGETBODYPHASEANGLE, TARGETBODYPHASEANGLESECS, TARGETBODYEJECTIONANGLE, TARGETBODYEJECTIONANGLESECS, ORBITBODYSYNCORBITALTITUDE, ORBITBODYSYNCORBITVELOCITY, ORBITBODYSYNCORBITPERIOD, TARGETBODYSYNCORBITALTITUDE, TARGETBODYSYNCORBITVELOCITY, TARGETBODYSYNCORBITPERIOD.
+* Courtesy of MOARdV, we now have a full implementation of the data you would typically get from the Protractor plugin, i.e. phase angles, ejection angles and other things helpful in computing interplanetary transfers.
+* New variables: VESSELTYPE, TARGETTYPE, ENGINEOVERHEATALARM, EFFECTIVEACCEL, AGMEMO0..AGMEMO9, TARGETBODYPHASEANGLE, TARGETBODYPHASEANGLESECS, TARGETBODYEJECTIONANGLE, TARGETBODYEJECTIONANGLESECS, TARGETBODYMOONEJECTIONANGLE, TARGETBODYEJECTIONALTITUDE, TARGETBODYDELTAV, ORBITBODYSYNCORBITALTITUDE, ORBITBODYSYNCORBITVELOCITY, ORBITBODYSYNCORBITPERIOD, TARGETBODYSYNCORBITALTITUDE, TARGETBODYSYNCORBITVELOCITY, TARGETBODYSYNCORBITPERIOD.
 * Bundled ModuleManager version updated to 1.5.6.
 
 For prior changes, see [[Changes in previous versions]].
