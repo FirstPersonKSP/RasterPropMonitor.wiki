@@ -50,6 +50,7 @@ None of these parameters know anything about vectors and orientations, mind.
 * **MAXACCEL** -- Maximum acceleration in m/s^2
 * **GFORCE** -- G forces being experienced by the vessel in g.
 * **REALISP** -- Actual combined ISP of all currently enabled engines.
+* **EFFECTIVEACCEL** -- Acceleration actually experienced, including gravitational, in m/s^2. 
 
 ## State of control inputs
 
@@ -196,7 +197,8 @@ There are two sets of these, for the body currently being orbited (ORBITBODY) an
 * **ORBITBODYATMOSPHERETOP** -- Altitude of the top edge of atmosphere. Actual atmosphere often peters out slightly below that.
 * **ORBITBODYESCAPEVEL** -- Escape velocity.
 * **ORBITBODYAREA** -- Surface area.
-* **TARGETBODYATMOSPHERE**, **TARGETBODYOXYGEN**, **TARGETBODYSCALEHEIGHT**, **TARGETBODYRADIUS**, **TARGETBODYMASS**, **TARGETBODYROTATIONPERIOD**, **TARGETBODYSOI**, **TARGETBODYGEEASL**, **TARGETBODYGM**, **TARGETBODYATMOSPHERETOP**, **TARGETBODYESCAPEVEL**, **TARGETBODYAREA** -- Equivalents of the above for the targeted celestial body, always return -1 if the target is not a celestial body of if there's no target
+* **ORBITBODYSYNCORBITALTITUDE**, **ORBITBODYSYNCORBITVELOCITY**, **ORBITBODYSYNCORBITPERIOD** -- Parameters of the synchronous orbit around your current body, assuming one fits within it's sphere of influence. If it doesn't, the ALTITUDE will be equal to double.NaN, i.e. print as "NaN".
+* **TARGETBODYATMOSPHERE**, **TARGETBODYOXYGEN**, **TARGETBODYSCALEHEIGHT**, **TARGETBODYRADIUS**, **TARGETBODYMASS**, **TARGETBODYROTATIONPERIOD**, **TARGETBODYSOI**, **TARGETBODYGEEASL**, **TARGETBODYGM**, **TARGETBODYATMOSPHERETOP**, **TARGETBODYESCAPEVEL**, **TARGETBODYAREA** TARGETBODYSYNCORBITALTITUDE TARGETBODYSYNCORBITVELOCITY TARGETBODYSYNCORBITPERIOD -- Equivalents of the above for the targeted celestial body, always return -1 if the target is not a celestial body of if there's no target
 
 ## Miscellanneous
 
