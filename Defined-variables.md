@@ -172,15 +172,6 @@ VAL is the current value and MAX is the total storable quantity, while PERCENT i
 LISTR_0_NAME is the name of the first resource in an alphabetically
 sorted list.
 
-## Protractor
-
-These variables compute planetary transfer values for a celestial target. In case the target is not a celestial body, or when there is no valid orbit, all of those angles and times will be negative.
-
-* **TARGETBODYPHASEANGLE** -- Phase angle to target.
-* **TARGETBODYPHASEANGLESECS** -- Time until the phase angle will be reached, in seconds.
-* **TARGETBODYEJECTIONANGLE** -- Ejection angle.
-* **TARGETBODYEJECTIONANGLESECS** -- Time until the ejection angle is reached, in seconds.
-
 ## Planetary reference information
 
 There are two sets of these, for the body currently being orbited (ORBITBODY) and for the body currently being targeted, if any (TARGETBODY). The latter set always returns -1 if the target is not a planetary body or if there is no target.
@@ -198,7 +189,16 @@ There are two sets of these, for the body currently being orbited (ORBITBODY) an
 * **ORBITBODYESCAPEVEL** -- Escape velocity.
 * **ORBITBODYAREA** -- Surface area.
 * **ORBITBODYSYNCORBITALTITUDE**, **ORBITBODYSYNCORBITVELOCITY**, **ORBITBODYSYNCORBITPERIOD** -- Parameters of the synchronous orbit around your current body, assuming one fits within it's sphere of influence. If it doesn't, the ALTITUDE will be equal to double.NaN, i.e. print as "NaN".
-* **TARGETBODYATMOSPHERE**, **TARGETBODYOXYGEN**, **TARGETBODYSCALEHEIGHT**, **TARGETBODYRADIUS**, **TARGETBODYMASS**, **TARGETBODYROTATIONPERIOD**, **TARGETBODYSOI**, **TARGETBODYGEEASL**, **TARGETBODYGM**, **TARGETBODYATMOSPHERETOP**, **TARGETBODYESCAPEVEL**, **TARGETBODYAREA** TARGETBODYSYNCORBITALTITUDE TARGETBODYSYNCORBITVELOCITY TARGETBODYSYNCORBITPERIOD -- Equivalents of the above for the targeted celestial body, always return -1 if the target is not a celestial body of if there's no target
+* **TARGETBODYATMOSPHERE**, **TARGETBODYOXYGEN**, **TARGETBODYSCALEHEIGHT**, **TARGETBODYRADIUS**, **TARGETBODYMASS**, **TARGETBODYROTATIONPERIOD**, **TARGETBODYSOI**, **TARGETBODYGEEASL**, **TARGETBODYGM**, **TARGETBODYATMOSPHERETOP**, **TARGETBODYESCAPEVEL**, **TARGETBODYAREA**, **TARGETBODYSYNCORBITALTITUDE**, **TARGETBODYSYNCORBITVELOCITY**, **TARGETBODYSYNCORBITPERIOD** -- Equivalents of the above for the targeted celestial body, always return -1 if the target is not a celestial body of if there's no target
+
+## Protractor
+
+These variables compute planetary transfer values for a celestial target. In case the target is not a celestial body, or when there is no valid orbit, all of those angles and times will be negative.
+
+* **TARGETBODYPHASEANGLE** -- Phase angle to target.
+* **TARGETBODYPHASEANGLESECS** -- Time until the phase angle will be reached, in seconds.
+* **TARGETBODYEJECTIONANGLE** -- Ejection angle.
+* **TARGETBODYEJECTIONANGLESECS** -- Time until the ejection angle is reached, in seconds.
 
 ## Miscellanneous
 
