@@ -59,20 +59,42 @@ There is only one global module configuration parameter:
 
 Everything else is done in VARIABLESET blocks, and you can have as many as you like:
 
-* **animationName** -- Name of the animation to run. Takes precedence over 
-* **coloredObject** -- Name of the transform which will be color shifted.
-* **passiveColor**,**activeColor** -- Colors of the 'off' and 'on' state respectively. Mandatory if you wish to use color shift mode.
-* **colorName** -- The name of the color property to drive in color shift mode. Defaults to `_EmissiveColor`.
-* **scale** -- `<variable or float value>,<variable or float value>` -- the first variable or value corresponds to the first frame of the animation (or passiveColor), second variable or value corresponds to the last frame (or activeColor). 
-* **reverse** -- A boolean. If true, the animation (or color shift) will be reversed.
+* **scale** -- `<variable or float value>,<variable or float value>` -- the first variable or value corresponds to the beginning of the scale, second variable or value corresponds to the end of the scale. 
+* **reverse** -- A boolean. If true, the actuation of the scale will be reversed.
 * **variableName** -- Name of the driving variable. This is actually something of a misnomer, in that it can also be a floating point number, i.e. you can drive a scale around a static number if you want to.
 
 For example, to drive a fuel gauge, you give it `scale = 0,FUELMAX` and
 `variableName = FUEL`.
 
+Once the scale is defined, you have a choice of four actuation modes. Only one of the four can be used in a single VARIABLESET block. There is nothing stopping you from applying multiple actuation modes to the same object in different VARIABLESET blocks, as long as they are all different actuation modes -- using multiple variable blocks to apply the same actuation to the same object is probably not going to give you satisfactory results.
+
+#### Animation mode
+* **animationName** -- Name of the animation to run.
+
+Animation mode is actually the easiest to use, since you define everything else in the Unity editor when defining the animation -- the beginning and end of the scale will correspond to the first and last frame respectively.
+
+#### Color shift mode
+
+* **coloredObject** -- Name of the transform which will be color shifted.
+* **passiveColor**,**activeColor** -- Colors of the 'off' and 'on' state respectively. Mandatory if you wish to use color shift mode.
+* **colorName** -- The name of the color property to drive in color shift mode. Defaults to `_EmissiveColor`.
+
+The color shift mode will interpolate or switch between two color properties of a texture. Usually you want the _EmissiveColor, but not necessarily.
+
+#### Rotation mode
+
+* **controlledTransform** -- Name of the transform that will be rotated.
+* **localRotationStart**,**localRotationEnd** -- `<x>,<y>,<z>` Rotations, in degrees, that will correspond to the beginning and end of the scale respectively. Notice that the initial rotation of the transform is remembered, these values are relative to whatever the initial rotation was.
+* **longPath** -- If the angle between your rotations is less than 180 degrees, rotation will go along the shortest path. Sometimes, this isn't what you want. In that case, you can `longPath = yes`, which will use a somewhat worse algorithm which will nevertheless correctly interpolate along the longer path.
+
+#### Translation mode
+
+* **controlledTransform** -- Name of the transform that will be moved.
+* **localTranslationStart**,**localTranslationEnd** -- `<x>,<y>,<z>` Positions, that will correspond to the beginning and end of the scale respectively. Notice that the initial position of the transform is remembered, these values are relative to whatever the initial position was, and in scale based on the parent transform.
+
 #### Threshold mode
 
-Threshold mode of the variable animator module is initiated when the *threshold* parameter is present. In threshold mode, animation and/or color does not smoothly interpolate between states, but instead flips instantly between the ends of the scale. Extra configuration parameters available only in threshold mode:
+Threshold mode works regardless of which actuation method you choose, and is initiated when the *threshold* parameter is present. In threshold mode, actuation does not smoothly interpolate between states, but instead flips instantly between the ends of the scale. Extra configuration parameters available only in threshold mode:
 
 * **threshold** -- \<*minimum*>,\<*maximum*> -- If this parameter is present, threshold mode is enabled. The variable is scaled in between the minimum (0) and maximum (1) of the scale. If it falls within the range given as the threshold after that, the animation is immediately flipped to the end and the alarm, if any, is triggered. Otherwise, it's kept at start.
 * **flashingDelay** -- In seconds. If this parameter is present, if the threshold condition is satisfied, the animation (or color) will flip between states continuously, spending only *flashingDelay* seconds in each state.
@@ -81,7 +103,7 @@ Threshold mode of the variable animator module is initiated when the *threshold*
 * **alarmSoundLooping** -- A boolean. True if the alarm should loop when it's triggered. Defaults to false.
 * **alarmShutdownButton** -- The name of a collider clicking which with a mouse will stop the sound alarm. Stopping the sound will have no effect on the state of the animation. If the variable isn't present, there will be no way to stop the alarm.
 
-For example, this will create a "low fuel" alarm light that will engage when you drop to 10% of total fuel capacity and play a looping alarm sound, which will be stopped when the user clicks it:
+For example, this will create an animated "low fuel" alarm light that will engage when you drop to 10% of total fuel capacity and play a looping alarm sound, which will be stopped when the user clicks it:
 
 	MODULE 
 	{
