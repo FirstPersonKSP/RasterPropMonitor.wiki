@@ -190,6 +190,11 @@ There are two sets of these, for the body currently being orbited (ORBITBODY) an
 * **ORBITBODYAREA** -- Surface area.
 * **ORBITBODYSYNCORBITALTITUDE**, **ORBITBODYSYNCORBITVELOCITY**, **ORBITBODYSYNCORBITPERIOD** -- Parameters of the synchronous orbit around your current body, assuming one fits within it's sphere of influence. If it doesn't, the ALTITUDE will be equal to double.NaN, i.e. print as "NaN".
 * **TARGETBODYATMOSPHERE**, **TARGETBODYOXYGEN**, **TARGETBODYSCALEHEIGHT**, **TARGETBODYRADIUS**, **TARGETBODYMASS**, **TARGETBODYROTATIONPERIOD**, **TARGETBODYSOI**, **TARGETBODYGEEASL**, **TARGETBODYGM**, **TARGETBODYATMOSPHERETOP**, **TARGETBODYESCAPEVEL**, **TARGETBODYAREA**, **TARGETBODYSYNCORBITALTITUDE**, **TARGETBODYSYNCORBITVELOCITY**, **TARGETBODYSYNCORBITPERIOD** -- Equivalents of the above for the targeted celestial body, always return -1 if the target is not a celestial body of if there's no target.
+
+## Protractor
+
+These variables compute planetary transfer values for a celestial target. In case the target is not a celestial body, or when there is no valid orbit, all of those angles and times will be negative.
+
 * **TARGETBODYPHASEANGLE** -- Returns the computed phase angle for a body, in degrees.  When the phase angle is zero, the planets are aligned for a Hohmann transfer orbit.  Returns -1 if the current target is not a planet or moon.
 * **TARGETBODYPHASEANGLESECS** -- Returns the number of seconds until the phase angle is zero.  Returns -1 if the current target is not a planet or moon.
 * **TARGETBODYEJECTIONANGLE** -- Returns the ejection angle for the vessel, in degrees.  When the ejection angle approaches zero, start your transfer burn.  Returns -1 when it is not applicable.
@@ -197,15 +202,6 @@ There are two sets of these, for the body currently being orbited (ORBITBODY) an
 * **TARGETBODYMOONEJECTIONANGLE** -- Returns the ejection angle for launching from a moon and using the moon's planet for a gravity assist for transferring to another planet.  Returns -1 when not orbiting a moon and not targeting another planet.
 * **TARGETBODYEJECTIONALTITUDE** -- Returns the altitude above a planet at which the transfer burns needs to start when transferring from a moon.
 * **TARGETBODYDELTAV** -- An estimate of the delta-V required to intercept the targeted body.
-
-## Protractor
-
-These variables compute planetary transfer values for a celestial target. In case the target is not a celestial body, or when there is no valid orbit, all of those angles and times will be negative.
-
-* **TARGETBODYPHASEANGLE** -- Phase angle to target.
-* **TARGETBODYPHASEANGLESECS** -- Time until the phase angle will be reached, in seconds.
-* **TARGETBODYEJECTIONANGLE** -- Ejection angle.
-* **TARGETBODYEJECTIONANGLESECS** -- Time until the ejection angle is reached, in seconds.
 
 ## Miscellanneous
 
