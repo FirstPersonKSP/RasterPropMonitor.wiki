@@ -13,7 +13,8 @@
 * This enables you to use vessel descriptions *(you did know KSP had them for a while, didn't you?)* to record your action group assignments *(On a new line, 'AG0=Air brakes', etc)* and the capsules to have buttons with actual labels with what you wrote, providing an equivalent of the Firespitter's FSInfoPopup that works in line with RPM components. The rest of the text can be available on a monitor page.
 * JSISteerableCamera now has an optional targeting crosshair that points at the original pre-steering direction of the camera and changes size with zoom.
 * Kerbal Space Center has been forced to cough up access to SURGEON console. Crew list now permits you to access the data on STUPIDITY, COURAGE, BADASS -- which was kind of obvious, just nobody wanted it, but most importantly, current WHEE and PANIC levels. Which are the base values that go into facial expressions of your Kerbals and can be used to construct a biomonitor.
-* There is now also a separate pod-local crew list as opposed to the vessel-global list it was previously. 
+* There is now also a separate pod-local crew list as opposed to the vessel-global list it was previously.
+* JSIInternalEVAHatch allows the kerbal you currently control in IVA to go EVA.
 * JSIVariableAnimator can now also rotate and translate transforms.
 * Which enabled the packaged Mk1 cockpit IVA to have knobs showing current trim settings without adding any extra models or textures. :)
 * Courtesy of MOARdV, we now have a full implementation of the data you would typically get from the Protractor plugin, i.e. phase angles, ejection angles and other things helpful in computing interplanetary transfers.
