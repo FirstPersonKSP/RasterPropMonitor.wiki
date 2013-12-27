@@ -15,5 +15,6 @@
 * JSIVariableAnimator can now also rotate and translate transforms.
 * Which enabled the packaged Mk1 cockpit IVA to have knobs showing current trim settings without adding any extra models or textures. :)
 * New variables: VESSELTYPE, TARGETTYPE, AGMEMO0..AGMEMO9
+* Bundled ModuleManager version updated to 1.5.6.
 
 For prior changes, see [[Changes in previous versions]].
