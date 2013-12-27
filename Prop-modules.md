@@ -136,7 +136,7 @@ This is a complete equivalent of the stock FlagDecal PartModule for use inside I
 
 ### JSIInternalEVAHatch
 
-This module is exactly what it says -- clicking on the transform will make the kerbal you currently control in IVA go EVA. It can be used both inside INTERNAL and inside PROP just like JSIInternalFlagDecal. It is recommended to keep the collider small, as any single click will register, which may be unexpected to the user.
+This module is exactly what it says -- *double clicking (rather than single clicking, to reduce the number of lost kerbals)* on the transform will make the kerbal you currently control in IVA go EVA. It can be used both inside INTERNAL and inside PROP just like JSIInternalFlagDecal. It is recommended to keep the collider small, as any single click will register, which may be unexpected to the user.
 
 * **hatchTransform** -- Name of the transform to work with.
 
