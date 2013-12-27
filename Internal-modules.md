@@ -23,7 +23,7 @@ This module will attach and play a background looping noise while the player is 
 
 ### JSISetInternalCameraFOV
 
-There is no way to change the default field of view in IVA anywhere that I could find, while sometimes, the fisheye distortion introduced by the IVA camera is inappropriate. This module will take care of this problem, as well as other problems related to IVA cameras not being able to look where you need it to from where the kerbal is sitting.
+There is no way to change the default field of view in IVA anywhere that I could find, while sometimes, the fisheye distortion introduced by the IVA camera is inappropriate. This module will take care of this problem, as well as other problems related to IVA cameras not being able to look where you need it to from where the kerbal is sitting, by letting you change the camera parameters that are otherwise inaccessible.
 
 * **fov** -- the base field of view. Defaults to 60 degrees. Notice that zooming in and out inside the IVA will still change this field of view.
 * **maxRot** -- The maximum rotation, defaults to 60 degrees. Rotation goes maxRot degrees in either direction.
