@@ -14,7 +14,9 @@ There are currently no provisions to use any kind of mathematical or logical exp
 * **APPROACHSPEED** -- Speed of approach to target rather than just relative to target. Positive if you're closing in, negative if you're gaining distance.
 * **HORZVELOCITY** -- Horizontal component of surface velocity in m/s.
 * **TGTRELX**, **TGTRELY**, **TGTRELZ**, -- Components of speed relative to target, in m/s.
-* **SELECTEDSPEED** -- Speed value that depends on which speed display mode (orbit, surface, target) is currently globally selected. 
+* **SELECTEDSPEED** -- Speed value that depends on which speed display mode (orbit, surface, target) is currently globally selected.
+* **BESTSPEEDATIMPACT** -- The highest speed you can be expected to have assuming that your current trajectory will result in a ground impact, and you maintain the highest possible thrust. 0 if you can't impact the ground anytime soon. A rough estimate.
+* **SPEEDATIMPACT** -- The speed you can be expected to have at impact, assuming your current trajectory will result in a ground impact and you maintain the thrust that you have currently. 0 if you can't impact the ground anytime soon. A rough estimate.
 
 ## Atmosphere-specific
 * **EASPEED** -- Equivalent airspeed as per the standard equivalent airspeed equation. I'm told knowing that is very important if you use anything approaching realistic aerodynamics.
