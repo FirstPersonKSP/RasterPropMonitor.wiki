@@ -17,7 +17,7 @@
 * There is now also a separate pod-local crew list as opposed to the vessel-global list it was previously.
 * JSIInternalEVAHatch allows the kerbal you currently control in IVA to go EVA by doubleclicking on the hatch from the inside.
 * Stock IVAs that have visible hatches or hatch handles on the inside -- namely, Mk1 pod, Mk1 lander can, Mk2 lander can, cupola and the crew cabin have been equipped with this feature. The location you want to click is the hatch handle in Mk1 pod and the middle of the cross on the door everywhere else.
-* JSISetInternalCameraFOV can now also set the internal camera's maximum rotation and pitch to enable you to see those hatch handles that you can't normally get at.
+* Breaking change: JSISetInternalCameraFOV can now also set the internal camera's maximum rotation and pitch to enable you to see those hatch handles that you can't normally get at, but the syntax has changed to enable doing this per-seat. Well, it's not like anyone used this module before anyway.
 * JSIVariableAnimator can now also rotate and translate transforms.
 * Which enabled the packaged Mk1 cockpit IVA to have knobs showing current trim settings without adding any extra models or textures. :)
 * Courtesy of MOARdV, we now have a full implementation of the data you would typically get from the Protractor plugin, i.e. phase angles, ejection angles and other things helpful in computing interplanetary transfers.
