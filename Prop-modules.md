@@ -136,7 +136,12 @@ This is a complete equivalent of the stock FlagDecal PartModule for use inside I
 
 ### JSIInternalEVAHatch
 
-This module is exactly what it says -- *double clicking (rather than single clicking, to reduce the number of lost kerbals)* on the transform will make the kerbal you currently control in IVA go EVA. It can be used both inside INTERNAL and inside PROP just like JSIInternalFlagDecal. It is recommended to keep the collider small, as any single click will register, which may be unexpected to the user.
+This module is exactly what it says -- *double clicking (rather than single clicking, to reduce the number of lost kerbals)* on the transform will make the kerbal you currently control in IVA go EVA. It can be used both inside INTERNAL and inside PROP just like JSIInternalFlagDecal. It is recommended to keep the collider small, as any doubleclick will register, which may be unexpected to the user.
 
 * **hatchTransform** -- Name of the transform to work with.
 
+### JSIPropIDFinder
+
+This is a module that may help you configure a complex interrelated prop system where props share each other's buttons. To use it, just add it to the prop.cfg of the prop you wish to know the prop ID of and check the debug log -- at start, it will output the name of the prop it's in and it's prop ID. There are no options to configure.
+
+Don't forget to remove it afterwards.
