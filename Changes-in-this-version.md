@@ -9,7 +9,7 @@
 
 #### New features
 
-* Module functions have been consolidated to simplify some things and enable certain new features. Everywhere you would previously write "JSIInternalPersistence", you need to replace it with "RasterPropMonitorComputer" instead. There's a ModuleManager patch included to do it for you, but it's best that you update this bit. 
+* A small breaking change: Module functions have been consolidated to simplify some things and enable certain new features. Everywhere you would previously write "JSIInternalPersistence", you need to replace it with "RasterPropMonitorComputer" instead. There's a ModuleManager patch included to that will do it automatically, but it's best that you update for this. 
 * This enables you to use vessel descriptions *(you did know KSP had them for a while, didn't you?)* to record your action group assignments *(On a new line, 'AG0=Air brakes', etc)* and the capsules to have buttons with actual labels with what you wrote, providing an equivalent of the Firespitter's FSInfoPopup that works in line with RPM components. The rest of the text can be available on a monitor page.
 * If you're currently in IVA and controlling a kerbal, *(rather than just watching with a camera from an InternalCameraSwitch)* pressing F1 to take a screenshot will also make every monitor in the IVA take a screenshot and save it directly to your screenshots directory -- which is very handy both for debugging monitor output and for mementos.
 * JSISteerableCamera now has an optional targeting crosshair that points at the original pre-steering direction of the camera and changes size with zoom.
