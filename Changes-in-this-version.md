@@ -21,6 +21,7 @@
 * JSIVariableAnimator can now also rotate and translate transforms.
 * Which enabled the packaged Mk1 cockpit IVA to have knobs showing current trim settings without adding any extra models or textures. :)
 * Courtesy of MOARdV, we now have a full implementation of the data you would typically get from the Protractor plugin, i.e. phase angles, ejection angles and other things helpful in computing interplanetary transfers.
+* Resource variables now have per-stage versions, as well as masses and densities.
 * New variables: VESSELTYPE, TARGETTYPE, ENGINEOVERHEATALARM, EFFECTIVEACCEL, AGMEMO0..AGMEMO9, SPEEDATIMPACT, BESTSPEEDATIMPACT, TARGETBODYPHASEANGLE, TARGETBODYPHASEANGLESECS, TARGETBODYEJECTIONANGLE, TARGETBODYEJECTIONANGLESECS, TARGETBODYMOONEJECTIONANGLE, TARGETBODYEJECTIONALTITUDE, TARGETBODYDELTAV, ORBITBODYSYNCORBITALTITUDE, ORBITBODYSYNCORBITVELOCITY, ORBITBODYSYNCORBITPERIOD, TARGETBODYSYNCORBITALTITUDE, TARGETBODYSYNCORBITVELOCITY, TARGETBODYSYNCORBITPERIOD.
 * Bundled ModuleManager version updated to 1.5.6.
 
