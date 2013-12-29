@@ -100,11 +100,19 @@ This permits you to arbitrarily reuse page buttons as globalButtons while a cert
 		{
 			redirect = pageA,pageB
 			redirect = pageC,pageD
+			...
+			renumber = 3,4
+			renumber = 5,-1
+
 		}
 	}
 
+While this page is active, a button press that would normally result in switching to page named "pageA" will instead switch to "pageB". There are two basic options, and you can make any number of redirect statements:
 
-While this page is active, a button press that would normally result in switching to page named "pageA" will instead switch to "pageB". There are certain things you need to remember:
+* **redirect** -- `<first page name>,<second page name>` Will make an event that would activate the first page name activate the second page name instead.
+* **renumber** -- `<first globalButton number>,<second globalButton number>` -- The same, but for globalButton numbers, i.e. numbers of a button in the globalButton list -- the first one will be replaced with the second. If the second number is -1, pressing (or releasing) the globalButton will not have any effect while this page is active.
+
+There are certain things you need to remember:
 
 * Page redirects are processed before page locks. I.e. if you lock out a page in `disableSwitchingTo` and then redirect a button to it, it just won't switch.
 * Page redirects are actually a mechanism independent of page locks, and will work even if no page locks are defined.
