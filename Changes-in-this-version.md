@@ -5,7 +5,6 @@
 * Adjustments to conditions for DOCKINGSPEEDALARM, GEARALARM, ALTITUDEALARM, SLOPEALARM to be slightly less conservative.
 * DOCKINGANGLEALARM would not detect negative angles. Fixed.
 * GROUNDPROXIMITYALARM considerably more sensible now.
-* First press on a multiple-page button when the page is already selected would always result in no reaction. Fixed.
 
 #### New features
 
@@ -21,6 +20,7 @@
 * JSIVariableAnimator can now also rotate and translate transforms.
 * Which enabled the packaged Mk1 cockpit IVA to have knobs showing current trim settings without adding any extra models or textures. :)
 * Courtesy of MOARdV, we now have a full implementation of the data you would typically get from the Protractor plugin, i.e. phase angles, ejection angles and other things helpful in computing interplanetary transfers.
+* It is now possible to have context-aware page buttons, though the syntax is kind of convoluted.
 * Resource variables now have per-stage versions, as well as masses and densities.
 * New variables: VESSELTYPE, TARGETTYPE, ENGINEOVERHEATALARM, EFFECTIVEACCEL, AGMEMO0..AGMEMO9, SPEEDATIMPACT, BESTSPEEDATIMPACT, TARGETBODYPHASEANGLE, TARGETBODYPHASEANGLESECS, TARGETBODYEJECTIONANGLE, TARGETBODYEJECTIONANGLESECS, TARGETBODYMOONEJECTIONANGLE, TARGETBODYEJECTIONALTITUDE, TARGETBODYDELTAV, ORBITBODYSYNCORBITALTITUDE, ORBITBODYSYNCORBITVELOCITY, ORBITBODYSYNCORBITPERIOD, TARGETBODYSYNCORBITALTITUDE, TARGETBODYSYNCORBITVELOCITY, TARGETBODYSYNCORBITPERIOD.
 * Bundled ModuleManager version updated to 1.5.6.
