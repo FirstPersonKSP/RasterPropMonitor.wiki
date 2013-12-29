@@ -198,8 +198,8 @@ There are two sets of these, for the body currently being orbited (ORBITBODY) an
 * **ORBITBODYATMOSPHERETOP** -- Altitude of the top edge of atmosphere. Actual atmosphere often peters out slightly below that.
 * **ORBITBODYESCAPEVEL** -- Escape velocity.
 * **ORBITBODYAREA** -- Surface area.
-* **ORBITBODYSYNCORBITALTITUDE**, **ORBITBODYSYNCORBITVELOCITY**, **ORBITBODYSYNCORBITPERIOD** -- Parameters of the synchronous orbit around your current body, assuming one fits within it's sphere of influence. If it doesn't, the ALTITUDE will be equal to double.NaN, i.e. print as "NaN".
-* **TARGETBODYATMOSPHERE**, **TARGETBODYOXYGEN**, **TARGETBODYSCALEHEIGHT**, **TARGETBODYRADIUS**, **TARGETBODYMASS**, **TARGETBODYROTATIONPERIOD**, **TARGETBODYSOI**, **TARGETBODYGEEASL**, **TARGETBODYGM**, **TARGETBODYATMOSPHERETOP**, **TARGETBODYESCAPEVEL**, **TARGETBODYAREA**, **TARGETBODYSYNCORBITALTITUDE**, **TARGETBODYSYNCORBITVELOCITY**, **TARGETBODYSYNCORBITPERIOD** -- Equivalents of the above for the targeted celestial body, always return -1 if the target is not a celestial body of if there's no target.
+* **ORBITBODYSYNCORBITALTITUDE**, **ORBITBODYSYNCORBITVELOCITY**, **ORBITBODYSYNCORBITCIRCUMFERENCE** -- Parameters of the synchronous orbit around your current body, assuming one fits within it's sphere of influence. If it doesn't, the ALTITUDE will be equal to double.NaN, i.e. print as "NaN".
+* **TARGETBODYATMOSPHERE**, **TARGETBODYOXYGEN**, **TARGETBODYSCALEHEIGHT**, **TARGETBODYRADIUS**, **TARGETBODYMASS**, **TARGETBODYROTATIONPERIOD**, **TARGETBODYSOI**, **TARGETBODYGEEASL**, **TARGETBODYGM**, **TARGETBODYATMOSPHERETOP**, **TARGETBODYESCAPEVEL**, **TARGETBODYAREA**, **TARGETBODYSYNCORBITALTITUDE**, **TARGETBODYSYNCORBITVELOCITY**, **TARGETBODYSYNCORBITCIRCUMFERENCE** -- Equivalents of the above for the targeted celestial body, always return -1 if the target is not a celestial body of if there's no target.
 
 ## Protractor
 
