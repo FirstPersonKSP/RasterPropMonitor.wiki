@@ -89,8 +89,9 @@ If you've been reading the above carefully, you probably noticed the following t
 
 1. A page button can coexist with a globalButton on the same transform.
 2. A page can lock itself from switching to other pages while it's active, and in this case, globalButtons which coexist with the page buttons that otherwise would switch a page will be passed to the page itself.
+3. A page doesn't actually have to have a button, there just isn't any other way to switch to it.
 
-This permits you to arbitrarily reuse page buttons as globalButtons while a certain page is active, but you can complement this with rearranging the page buttons to call other pages as well. For this, the PAGE block must contain a CONTEXTREDIRECT block:
+This permits you to arbitrarily reuse page buttons as globalButtons while a certain page is active, but you can complement this with rearranging the page buttons to call other pages as well, which can even let you switch to pages which don't actually have buttons. For this, the PAGE block must contain a CONTEXTREDIRECT block:
 
 	PAGE
 	{
@@ -105,6 +106,8 @@ This permits you to arbitrarily reuse page buttons as globalButtons while a cert
 
 While this page is active, a button press that would normally result in switching to page named "pageA" will instead switch to "pageB". There are certain things you need to remember:
 
+* Page redirects are processed before page locks. I.e. if you lock out a page in `disableSwitchingTo` and then redirect a button to it, it just won't switch.
+* Page redirects are actually a mechanism independent of page locks, and will work even if no page locks are defined.
 * Both pages involved in a redirect must have a name for this to work.
 * 'pageA' in the above example is not the name of a *button* -- it is the name of a *page*. I.e. if you want to recycle a button that is otherwise assigned to two different pages, you will need to add a redirect entry for both of them.
 * There's no chaining of redirects. I.e. if 'pageA' redirects to 'pageB', and 'pageB' redirects to 'pageC', pressing the button for 'pageA' will not activate 'pageC'.
