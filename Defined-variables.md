@@ -13,7 +13,7 @@ There are currently no provisions to use any kind of mathematical or logical exp
 * **TRGTSPEED** -- Speed relative to target in m/s.
 * **APPROACHSPEED** -- Speed of approach to target rather than just relative to target. Positive if you're closing in, negative if you're gaining distance.
 * **HORZVELOCITY** -- Horizontal component of surface velocity in m/s.
-* **HORZVELOCITYFORWARD** -- Horizontal component of the surface velocity along the fore-aft axis of the vessel.
+* **HORZVELOCITYFORWARD** -- Horizontal component of the surface velocity along the forward-back axis of the vessel. *(In KSP, 'up' is where the capsule is pointing on the navball, so typically the direction you're thrusting into is 'down' rather than 'back')*
 * **HORZVELOCITYRIGHT** -- Horizontal component of the surface velocity along the left-right axis of the vessel.
 * **TGTRELX**, **TGTRELY**, **TGTRELZ**, -- Components of speed relative to target, in m/s.
 * **SELECTEDSPEED** -- Speed value that depends on which speed display mode (orbit, surface, target) is currently globally selected.
