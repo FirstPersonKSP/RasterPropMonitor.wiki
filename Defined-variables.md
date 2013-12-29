@@ -13,6 +13,8 @@ There are currently no provisions to use any kind of mathematical or logical exp
 * **TRGTSPEED** -- Speed relative to target in m/s.
 * **APPROACHSPEED** -- Speed of approach to target rather than just relative to target. Positive if you're closing in, negative if you're gaining distance.
 * **HORZVELOCITY** -- Horizontal component of surface velocity in m/s.
+* **HORZVELOCITYFORWARD** -- Horizontal component of the surface velocity along the fore-aft axis of the vessel.
+* **HORZVELOCITYRIGHT** -- Horizontal component of the surface velocity along the left-right axis of the vessel.
 * **TGTRELX**, **TGTRELY**, **TGTRELZ**, -- Components of speed relative to target, in m/s.
 * **SELECTEDSPEED** -- Speed value that depends on which speed display mode (orbit, surface, target) is currently globally selected.
 * **BESTSPEEDATIMPACT** -- The highest speed you can be expected to have assuming that your current trajectory will result in a ground impact, and you maintain the highest possible thrust. 0 if you can't impact the ground anytime soon. A rough estimate.
