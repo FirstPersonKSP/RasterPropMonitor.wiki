@@ -16,7 +16,7 @@ There's one more module you will need, **RasterPropMonitorComputer**. Notice tha
 * **screenPixelWidth**/**screenPixelHeight** -- Width and height of the texture to be generated for the screen. You probably want these to be powers of 2, but they don't have to be equal.
 * **fontLetterWidth**/**fontLetterHeight** -- Width and height of a font cell in pixels. Letters are printed on the screen in pixel-perfect mapping, so one pixel of a font texture will always correspond to one pixel of the generated screen texture -- as a result, you can have less characters in a line than would fit into screenPixelWidth, but can't have more.
 * **cameraAspect** -- Aspect ratio of the camera images when this screen will be used to show them. *(See [[Setting up cameras]])*
-* **globalButtons** -- A comma-separated list of button transforms. Empty by default, this option is only relevant when you use [[Page handlers]] or [[Background handlers]].
+* **globalButtons** -- A comma-separated list of button transforms. Empty by default, this option is only relevant when you use [[Page handlers]] or [[Background handlers]]. It can contain empty entries.
 * **buttonClickSound** -- An URL (in the KSP sense) of a sound file that will be played whenever the user clicks a button. Empty by default, optional.
 * **buttonClickVolume** -- Volume of the button click, defaults to 0.5. 
 * **refreshDrawRate**,**refreshTextRate**,**refreshDataRate** -- The three different refresh rates for the monitor, expressed in number of frames that will be skipped before the specified refresh occurs. *Draw* is how often the screen will be repainted -- any background, including a camera, will be repainted that often. *Text* is how often a page definition will be reassembled into actual characters. *Data* is how often certain more resource-intensive data collection operations will run.
@@ -40,15 +40,18 @@ Page definitions are blocks of PAGE within the module configuration:
 
 			PAGE
 			{
+				name = firstpage
 				text = JSI/RasterPropMonitor/Example/ExampleProp/page1.txt
 				button = buttonR1
 			}
 
 Parameters within the PAGE block are:
 
+* **name** -- The unique name of the page. Optional, but it's a very good idea to have it, because it permits the users to alter page definitions using ModuleManager patches, and it is required to use context-aware page button features.
 * **button** -- Button transform that will trigger that particular page. Multiple pages can share the same button -- if they do, clicking on this button will cycle between them. Cycling is in order of page definition, and loops. Selected page will persist, but position in the cycle loop will not. If multiple monitors have their pages assigned to the same button, both monitors will cycle the pages simultaneously, i.e. if monitor A has pages 1 and 2 on the same button as monitor B's pages 3 and 4, pressing the button will cause both monitors to change at once -- A will show page 1, and B will show page 3. Pressing it again will cause pages 2 and 4 to show respectively. Obviously, if the number of pages hanging on each button is not the same, the loop will go out of sync fairly soon. 
 * **default** -- If this parameter is set to anything, this page will be the one on the screen when the module finishes loading. If you include JSIInternalPersistence module in your prop.cfg for the pod, the page selected afterwards will persist upon reload of the vessel. *(see below)*
-* **lockingPage** -- If this parameter is set to anything, the page will lock upon being selected -- only triggering a page which is declared as an "unlocker page" will change the page.
+* **lockingPage** -- If this parameter is set to anything, the page will lock upon being selected -- only triggering a page which is declared as an "unlocker page" will change the page. This is the simple locking mode.
+* **disableSwitchingTo** -- A more complicated version of page locking, this is an optional comma-separated list of page names. Pages with names which are present in this list will not be switched to while this page is active.
 * **unlockerPage** -- If this parameter is set to anything, this page is an unlocker page and triggering it will allow you to change from a locked page.
 * **textureOverlayURL** -- This is a texture URL. If this parameter is present, this texture will be plastered onto the screen as the last step of screen rendering, overlaying anything and everything you have previously printed on it. Be aware that the same shader as the one used to print letters is used to display this texture, while the color it is printed with is full brightness white -- so everything said about colors and font bitmaps applies to texture overlays as well.
 * **textureInterlayURL** -- Works the same as an overlay URL -- but this texture will be plastered onto the screen once the background, whatever it might be, has finished rendering, but before starting to print the text.
@@ -79,6 +82,32 @@ Cameras, beyond the primary `cameraTransform` option which defines where the cam
 * **zoomButtons** -- `<zoomOut>,<zoomIn>` are numbers of globalButtons that will be taken to mean 'zoom out' and 'zoom in' respectively and pressing these buttons will step through the FOV range.
 
 Beware that page handlers will also receive those button presses, which makes zooming cameras incompatible with those of them that require button presses.
+
+#### Context-aware page buttons
+
+If you've been reading the above carefully, you probably noticed the following tricks:
+
+1. A page button can coexist with a globalButton on the same transform.
+2. A page can lock itself from switching to other pages while it's active, and in this case, globalButtons which coexist with the page buttons that otherwise would switch a page will be passed to the page itself.
+
+This permits you to arbitrarily reuse page buttons as globalButtons while a certain page is active, but you can complement this with rearranging the page buttons to call other pages as well. For this, the PAGE block must contain a CONTEXTREDIRECT block:
+
+	PAGE
+	{
+		...
+		CONTEXTREDIRECT
+		{
+			redirect = pageA,pageB
+			redirect = pageC,pageD
+		}
+	}
+
+
+While this page is active, a button press that would normally result in switching to page named "pageA" will instead switch to "pageB". There are certain things you need to remember:
+
+* Both pages involved in a redirect must have a name for this to work.
+* 'pageA' in the above example is not the name of a *button* -- it is the name of a *page*. I.e. if you want to recycle a button that is otherwise assigned to two different pages, you will need to add a redirect entry for both of them.
+* There's no chaining of redirects. I.e. if 'pageA' redirects to 'pageB', and 'pageB' redirects to 'pageC', pressing the button for 'pageA' will not activate 'pageC'.
 
 ### RasterPropMonitorComputer configuration.
 
