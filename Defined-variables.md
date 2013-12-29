@@ -147,10 +147,19 @@ These variables produce numeric output. If you wish to format it into degrees, m
 
 ## Resources
 
-Notice that resource quantities are rounded down to 0.01, because otherwise
-they never become properly zero, which hinders the neat formatting features.
-If your resource requires a more fine grained measurement, poke me and we'll
-talk about it. Every resource can be addressed as given (I.e. 'ELECTRIC') to get it's current quantity, suffixed with 'MAX' to get it's maximum possible quantity, and suffixed with 'PERCENT' to get the ratio of the two, a number from 0 to 1.
+Notice that resource quantities are rounded down to 0.01, because otherwise they never become properly zero, which hinders the neat formatting features. If your resource requires a more fine grained measurement, poke me and we'll talk about it. Every resource can be addressed as named (I.e. 'ELECTRIC') to get it's current quantity, and suffixed with a qualifier:
+
+* **MAX** -- Maximum possible amount per ship.
+* **STAGEMAX** -- Maximum possible amount in current stage.
+* **PERCENT** -- A ratio, a number between 0 and 1 -- 1 means the current amount is equal to maximum. You can use formatters to print it as actual percentile.
+* **STAGEPERCENT** -- The same, but for current stage only.
+* **DENSITY** -- Density of the resource, i.e. mass per unit.
+* **MASS** -- Mass of the resource.
+* **MAXMASS** -- What the mass of the resource would be if the tanks were full.
+* **STAGEMASS** -- Same as mass, but for current stage only.
+* **STAGEMAXMASS** -- Same as max mass, but for current stage only.
+
+For example, `FUEL` is the total current amount of LiquidFuel, `FUELMAX` is the maximum possible amount, `FUELSTAGE` is the amount of fuel in current stage, `FUELSTAGEMAX` is the maximum possible amount of fuel in the current stage, `FUELMASS` is the mass of the fuel, etc.
 
 * **ELECTRIC**, **FUEL**, **OXIDIZER**, **MONOPROP**, **RSINTAKEAIR**, **XENON** -- Names for addressing stock resources.
 
@@ -169,10 +178,9 @@ So why does everyone need their own kind of uranium...
 
 An alphabetically sorted list of all resources present in the craft is available as well:
 
-* **LISTR_**<*id*>**_**<**NAME**|**VAL**|**MAX**|**PERCENT**> -- where id's start with 0,
-VAL is the current value and MAX is the total storable quantity, while PERCENT is the ratio, so
-LISTR_0_NAME is the name of the first resource in an alphabetically
-sorted list.
+* **LISTR_**<*id*>**_**<**qualifier**> -- where id's start with 0. There are two separate qualifiers for this form of addressing the resource records:
+  * **NAME** -- A string, the name of the resource that got that number in the alphabetic list.
+  * **VAL** -- current amount of the resource. I.e. to get the current amount of resource number 0 in list, you use `LISTR_0_VAL`, and `LISTR_0_STAGEVAL` will give it for the resources in current stage only.
 
 ## Planetary reference information
 
