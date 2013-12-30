@@ -126,6 +126,7 @@ This module is appropriate to use when you need to display a variable somewhere,
 * **transformName** -- The name of the transform the text will be attached to. The transform needs to be a Unity collider oriented Z- away from the surface the text is to be visible on and X+ to the right.
 * **fontSize** -- The size of the font. Defaults to 0.008 -- 1 means that the font character height occupies one space unit vertically, so by default you get fonts as large as a meter. Don't blame me, I'm just reaching into the guts of a stock feature here. :)
 * **refreshRate** -- How often the text will be recomputed.
+* **oneshot** -- A boolean, defaults to false. When it is true, label text will only be processed once on IVA creation and will no longer refresh -- useful for action button labels.
 
 ### JSIInternalFlagDecal
 
