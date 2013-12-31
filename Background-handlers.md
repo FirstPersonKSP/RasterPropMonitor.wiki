@@ -21,6 +21,43 @@ There is one extra optional parameter that only makes sense for background handl
 
 ## Included background handlers
 
+### JSIHeadsUpDisplay
+
+This background handler is intended to represent a 2D type flight display, such as what one might use for a heads-up display.  It includes a number of configurable features that can make it useful for far more than just a HUD / PFD.
+
+For instance, the JSI HUD supports to configurable vertical bars.  In a HUD, they could be used to display altitude and vertical speed.  However, they can be used without the horizon texture and heading texture, so that one could have scrolling graphs or gauges as the background of any page.
+
+_MOARdV NOTE: I think an illustration is needed to describe how to set up the vertical bar graphs._
+
+				BACKGROUNDHANDLER
+				{
+					name = JSIPrimaryFlightDisplay
+					method = RenderPFD
+					...configuration options go here.
+				}
+
+Configuration Options:
+
+* **backgroundColor** -- The color of the background of this page, if no camera is specified.
+* **cameraTransform** -- The name of an optional camera to use to draw the background of this page.  Using a camera with transparent horizon textures allows for a HUD to be rendered on any RPM monitor.
+* **hudFov** -- The field of view of the camera, in degrees.
+* **horizonTexture** -- The name of the texture to use for rendering the HUD's artificial horizon.  If no name is specified, the horizon is not drawn.
+* **horizonSize** -- The size of the area where the horizon texture should be drawn, in pixels.  The horizon is drawn centered in the display.
+* **use360horizon** -- Indicates whether the horizonTexture is a 360 degree pitch texture (when true) or a 180 degree pitch texture (when false).
+
+* **headingBar** -- The name of the texture to use for rendering the HUD's horizontal heading strip.  If omitted, no heading strip is drawn.
+* **headingBarPosition** -- the X and Y coordinates (measured where from the top-left corner of the display) and the width and height of the heading bar, all measured in pixels.
+
+Vertical Bar Gauges: There are two vertical bar gauges.  The variables listed below control the first gauge.  Gauge 2's configuration values have a '2' instead of '1' (ie "vertBar2Texture").
+* **vertBar1Texture** -- The name of the texture to use for rendering a vertical bar gauge on the HUD.
+* **vertBar1Position** -- The position and size of the vertical bar gauge, in pixels.
+* **vertBar1Limit** -- The minimum and maximum values of the variable used for vertical bar 1.  Results outside of this range are clamped to the limits.
+* **vertBar1TextureLimit** -- The normalized texture coordinates (in the range 0 to 1) that represent the minimum and maximum values of the vertical gauge.  0 represents the bottom of the texture, 1 represents the top.
+* **vertBar1TextureBoundary** -- The amount of the texture which will be drawn above and below the middle of the bar gauge, in texture coordinates.  Unless you want the gauge to "wrap around", this boundary should be such that (vertBar1TextureLimit.x - vertBar1TextureBoundary) is 0, and (vertBar1TextureLimit.y + vertBar1TextureBoundary) is 1.
+* **vertBar1Variable** -- The variable used to control this graph.  See Defined Variables.
+
+* **staticOverlay** -- An optional overlay texture that is drawn after everything else has been drawn.
+
 ### JSIPrimaryFlightDisplay
 
 This background handler might be used to construct a Primary Flight Display, which is *mostly* a flat representation of a stock-like navball with extra bells and whistles. This is accomplished by placing a real model into the scene and taking pictures of it with a camera, which involved far more dirty hacks than I would like, but looks very neat.
