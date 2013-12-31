@@ -55,6 +55,7 @@ Vertical Bar Gauges: There are two vertical bar gauges.  The variables listed be
 * **vertBar1TextureLimit** -- The normalized texture coordinates (in the range 0 to 1) that represent the minimum and maximum values of the vertical gauge.  0 represents the bottom of the texture, 1 represents the top.
 * **vertBar1TextureBoundary** -- The amount of the texture which will be drawn above and below the middle of the bar gauge, in texture coordinates.  Unless you want the gauge to "wrap around", this boundary should be such that (vertBar1TextureLimit.x - vertBar1TextureBoundary) is 0, and (vertBar1TextureLimit.y + vertBar1TextureBoundary) is 1.
 * **vertBar1Variable** -- The variable used to control this graph.  See Defined Variables.
+* **vertBar1UseLog10** -- When this Boolean is set to "true", the vertBar1Variable and vertBar1Limit are rescaled as follows: for values between -1 and +1, the value is unchanged.  For values outside that range, the value becomes (1 + log10(abs(value))) * sign(value).  For instance, 10.0 becomes 2, and -100.0 becomes -3.  This allows for the creation of gauges that are less precise the farther away from 0 the value becomes.
 
 * **staticOverlay** -- An optional overlay texture that is drawn after everything else has been drawn.
 
