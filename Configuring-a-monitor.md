@@ -55,6 +55,9 @@ Parameters within the PAGE block are:
 * **unlockerPage** -- If this parameter is set to anything, this page is an unlocker page and triggering it will allow you to change from a locked page. Selecting an unlocker page will also force the switch if `disableSwitchingTo` option is used.
 * **textureOverlayURL** -- This is a texture URL. If this parameter is present, this texture will be plastered onto the screen as the last step of screen rendering, overlaying anything and everything you have previously printed on it. Be aware that the same shader as the one used to print letters is used to display this texture, while the color it is printed with is full brightness white -- so everything said about colors and font bitmaps applies to texture overlays as well.
 * **textureInterlayURL** -- Works the same as an overlay URL -- but this texture will be plastered onto the screen once the background, whatever it might be, has finished rendering, but before starting to print the text.
+* **localMargins** -- `<left>,<top>,<right>,<bottom>` -- Margins for page text, local for this page only. Most important when you need extra screen space for something else, but are using a page handler. Some page handlers may not observe the right margin directly and will need extra configuration.
+* **defaultFontNumber** -- Default font for this particular page only. A number, with 0 being the global default font.
+* **defaultFontTint** -- Default font color for this particular page only.
 
 A monitor needs to have at least one page. There is no hard limit to the number of pages. If there is a button option, but neither any text nor a background to in the page block, the screen will be blanked when this button is pressed. A page does not actually require having a button, but if it doesn't, it will be impossible to switch to it again.
 
