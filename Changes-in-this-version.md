@@ -25,8 +25,7 @@
 * Courtesy of MOARdV, we now have a full implementation of the data you would typically get from the Protractor plugin, i.e. phase angles, ejection angles and other things helpful in computing interplanetary transfers.
 * Likewise, MOARdV actually completed what I couldn't and made JSIHeadsUpDisplay, an aviation-style primary flight display module, with 'ladder' instead of the usual navball.
 * It is now possible to have context-aware page buttons, though the syntax is kind of convoluted. This involves lots of extra new options for PAGE blocks.
-* Resource variables now have per-stage versions, as well as masses and densities.
-* New variables: VESSELTYPE, TARGETTYPE, RADARALTOCEAN, ENGINEOVERHEATALARM, EFFECTIVEACCEL, AGMEMO0..AGMEMO9, SPEEDATIMPACT, BESTSPEEDATIMPACT, TARGETBODYPHASEANGLE, TARGETBODYPHASEANGLESECS, TARGETBODYEJECTIONANGLE, TARGETBODYEJECTIONANGLESECS, TARGETBODYMOONEJECTIONANGLE, TARGETBODYEJECTIONALTITUDE, TARGETBODYDELTAV, ORBITBODYSYNCORBITALTITUDE, ORBITBODYSYNCORBITVELOCITY, ORBITBODYSYNCORBITCIRCUMFERENCE, TARGETBODYSYNCORBITALTITUDE, TARGETBODYSYNCORBITVELOCITY, TARGETBODYSYNCORBITCIRCUMFERENCE, HORZVELOCITYFORWARD, HORZVELOCITYRIGHT.
+* Resource variables now have per-stage versions, as well as masses and densities. The list of other new variables added got too long for this change list.
 * Bundled ModuleManager version updated to 1.5.6.
 
 For prior changes, see [[Changes in previous versions]].
