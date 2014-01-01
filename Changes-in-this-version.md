@@ -6,10 +6,14 @@
 * DOCKINGANGLEALARM would not detect negative angles. Fixed.
 * GROUNDPROXIMITYALARM considerably more sensible now.
 
-#### New features
+#### Breaking changes
 
 * A small breaking change: Module functions have been consolidated to simplify some things and enable certain new features. Everywhere you would previously write "JSIInternalPersistence", you need to replace it with "RasterPropMonitorComputer" instead. There's a ModuleManager patch included to that will do it automatically, but it's best that you update for this. 
-* This enables you to use vessel descriptions *(you did know KSP had them for a while, didn't you?)* to record your action group assignments *(On a new line, 'AG0=Air brakes', etc)* and the capsules to have buttons with actual labels with what you wrote, providing an equivalent of the Firespitter's FSInfoPopup that works in line with RPM components. The rest of the text can be available on a monitor page.
+* Breaking change: JSISetInternalCameraFOV can now also set the internal camera's maximum rotation and pitch to enable you to see those hatch handles that you can't normally get at, but the syntax has changed completely to enable doing this per-seat. Well, it's not like anyone used this module before anyway.
+
+#### New features
+
+* You can now use vessel descriptions *(you did know KSP had them for a while, didn't you?)* to record your action group assignments *(On a new line, 'AG0=Air brakes', etc)* and the capsules to have buttons with actual labels with what you wrote, providing an equivalent of the Firespitter's FSInfoPopup that works in line with RPM components. The rest of the text can be available on a monitor page.
 * SCREENSHOT! as the debug logs like to say. If you're currently in IVA and controlling a kerbal, *(rather than just watching with a camera from an InternalCameraSwitch)* pressing F1 to take a screenshot will also make every monitor in the capsule take a screenshot of it's own screen and save it directly to your screenshots directory -- which is very handy both for debugging monitor output and for mementos.
 * JSISteerableCamera now has an optional targeting crosshair that points at the original pre-steering direction of the camera and changes size with zoom.
 * JSIVariableLabel now has an extra option for labels which you don't expect to change after being created.
@@ -19,7 +23,6 @@
 * There is now also a separate pod-local crew list as opposed to the vessel-global list it was previously.
 * JSIInternalEVAHatch allows the kerbal you currently control in IVA to go EVA by doubleclicking on the hatch from the inside.
 * Stock IVAs that have visible hatches or hatch handles on the inside -- namely, Mk1 pod, Mk1 lander can, Mk2 lander can, cupola and the crew cabin have been equipped with this feature. Mk1-2 pod needed a new prop to be the hatch -- the stock IVA itself seems to be welded shut otherwise. The location you want to click is the hatch handle in Mk1 pod and the middle of the cross on the door everywhere else.
-* Breaking change: JSISetInternalCameraFOV can now also set the internal camera's maximum rotation and pitch to enable you to see those hatch handles that you can't normally get at, but the syntax has changed to enable doing this per-seat. Well, it's not like anyone used this module before anyway.
 * JSIExternalCameraSelector can now also translate camera transforms for better compatibility with Hullcam VDS.
 * JSIVariableAnimator can now also rotate and translate transforms.
 * Which enabled the packaged Mk1 cockpit IVA to have knobs showing current trim settings without adding any extra models or textures. :)
