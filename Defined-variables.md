@@ -166,7 +166,7 @@ Notice that resource quantities are rounded down to 0.01, because otherwise they
 
 For example, `FUEL` is the total current amount of LiquidFuel, `FUELMAX` is the maximum possible amount, `FUELSTAGE` is the amount of fuel in current stage, `FUELSTAGEMAX` is the maximum possible amount of fuel in the current stage, `FUELMASS` is the mass of the fuel, etc.
 
-* **ELECTRIC**, **FUEL**, **OXIDIZER**, **MONOPROP**, **RSINTAKEAIR**, **XENON** -- Names for addressing stock resources.
+* **ELECTRIC**, **FUEL**, **SOLIDFUEL**, **OXIDIZER**, **MONOPROP**, **RSINTAKEAIR**, **XENON** -- Names for addressing stock resources.
 
 Some mod resources are also available by name:
 
