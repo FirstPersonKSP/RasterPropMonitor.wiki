@@ -32,5 +32,6 @@
 * Resource variables now have per-stage versions, as well as masses and densities. The list of other new variables added got too long for this change list.
 * B9 cockpits got the full prop replacement treatment.
 * Bundled ModuleManager version updated to 1.5.6.
+* Patch files for internals rewritten to take advantage of ModuleManager wildcard functionality and cover mod capsules that use stock internals automatically.
 
 For prior changes, see [[Changes in previous versions]].
