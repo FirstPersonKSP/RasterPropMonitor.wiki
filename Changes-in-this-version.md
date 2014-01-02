@@ -30,6 +30,7 @@
 * Likewise, MOARdV actually completed what I couldn't and made JSIHeadsUpDisplay, an aviation-style primary flight display module, with 'ladder' instead of the usual navball.
 * It is now possible to have context-aware page buttons, though the syntax is kind of convoluted. This involves lots of extra new options for PAGE blocks.
 * Resource variables now have per-stage versions, as well as masses and densities. The list of other new variables added got too long for this change list.
+* B9 cockpits got the full prop replacement treatment.
 * Bundled ModuleManager version updated to 1.5.6.
 
 For prior changes, see [[Changes in previous versions]].
