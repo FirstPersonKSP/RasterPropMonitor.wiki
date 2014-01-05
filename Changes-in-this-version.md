@@ -26,6 +26,7 @@
 * JSIExternalCameraSelector can now also translate camera transforms for better compatibility with Hullcam VDS.
 * JSIVariableAnimator can now also rotate and translate transforms.
 * Which enabled the packaged Mk1 cockpit IVA to have knobs showing current trim settings without adding any extra models or textures. :)
+* Bar formatter now has an option to fill the string right to left rather than just left to right.
 * Courtesy of MOARdV, we now have a full implementation of the data you would typically get from the Protractor plugin, i.e. phase angles, ejection angles and other things helpful in computing interplanetary transfers.
 * Likewise, MOARdV actually completed what I couldn't and made JSIHeadsUpDisplay, an aviation-style primary flight display module, with 'ladder' instead of the usual navball.
 * It is now possible to have context-aware page buttons, though the syntax is kind of convoluted. This involves lots of extra new options for PAGE blocks.
