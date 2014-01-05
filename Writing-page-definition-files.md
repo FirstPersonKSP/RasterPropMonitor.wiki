@@ -108,17 +108,21 @@ Suppose you have ELECTRIC_PERCENT variable, which goes from 0 to 1 and shows the
 
 The full format definition is like this:
 
-	BAR[<bar character>[<empty character>]],<total length>[,<minimum>[,<maximum>]]
+	BAR[<bar character>[<empty character>[<trailer character>]]],<total length>[,<minimum>[,<maximum>]]
 	Examples:
 	
 	BAR,10,10000,200000 -- string of length 10, scale is from 10000 to 200000.
 	BAR =,10,0,200      -- bar is drawn with spaces, = is used for the empty space.
 	BAR~,10,0,200       -- bar is drawn with tildes.
+	BAR~ |,-10,0,200    -- bar is drawn right to left, with tildes, and terminated
+                               with a pipe character.
 	BAR,10              -- Just the simple bar 10 characters long.
 
-If minimum and maximum ends of the scale aren't given, they're assumed to be 0 and 1 respectively. If bar character and empty character are not given, they are `=` and space respectively.
+* **bar character** is the character the 'full' portion of the bar will be printed with.
+* **empty character** is the character the 'empty' portion of the bar will be printed with.
+* **trailer character** is the character that will be the last (or first, if the bar is reversed) character of the filled portion of the bar.
 
-The total length of the string can be given as negative. If that is the case, the bar will be reversed from the normal empty end on the left, full end on the right.
+The total length of the string can be given as negative. If that is the case, the bar will be reversed from the normal empty end on the left, full end on the right. If minimum and maximum ends of the scale aren't given, they're assumed to be 0 and 1 respectively. If bar character and empty character are not given, they are `=` and space respectively. If trailer character is not given, there is no trailer character.
 
 ### Variables
 
