@@ -87,6 +87,8 @@ None of these parameters know anything about vectors and orientations, mind.
 * **TIMETOPESECS** -- Time to periapsis, in seconds.
 * **TIMETOANEQUATORIAL** -- Time to the equatorial ascending node.
 * **TIMETODNEQUATORIAL** -- Time to the equatorial descending node.
+* **TIMESINCELASTAP** -- The time to apoapsis, in seconds, subtracted from the period of the orbit.
+* **TIMESINCELASTPE** -- The time to periapsis, in seconds, subtracted from the period of the orbit.
 
 ## Time
 
