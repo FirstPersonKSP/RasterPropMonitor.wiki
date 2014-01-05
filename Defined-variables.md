@@ -57,7 +57,9 @@ None of these parameters know anything about vectors and orientations, mind.
 * **MAXACCEL** -- Maximum acceleration in m/s^2
 * **GFORCE** -- G forces being experienced by the vessel in g.
 * **REALISP** -- Actual combined ISP of all currently enabled engines.
-* **EFFECTIVEACCEL** -- Acceleration actually experienced, including gravitational, in m/s^2. 
+* **EFFECTIVEACCEL** -- Acceleration actually experienced, including gravitational, in m/s^2.
+* **HOVERPOINT** -- A number between 0 (no throttle) and 1 (full throttle) representing the level of the throttle the ship has to have to negate acceleration from gravity in the point it's currently located. If even the full throttle is insufficient, it will return 1.
+* **HOVERPOINTEXISTS** -- Returns 1 if it is possible to hover by negating gravity acceleration, i.e. if it required less than a full throttle, and -1 if a full throttle will not be sufficient.
 
 ## State of control inputs
 
