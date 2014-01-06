@@ -92,6 +92,9 @@ None of these parameters know anything about vectors and orientations, mind.
 * **TIMETODNEQUATORIAL** -- Time to the equatorial descending node.
 * **TIMESINCELASTAP** -- The time to apoapsis, in seconds, subtracted from the period of the orbit.
 * **TIMESINCELASTPE** -- The time to periapsis, in seconds, subtracted from the period of the orbit.
+* **ENCOUNTEREXISTS** -- Whether the current orbit results in an encounter. 0 if it doesn't, 1 if it results in a SOI change inward (i.e. to a moon), and -1 if it results in a SOI change outward (i.e. an escape).
+* **ENCOUNTERTIME** -- Time until the encounter in seconds if one exists, NaN otherwise.
+* **ENCOUNTERBODY** -- Name of the celestial body that the encounter will be with, or the one to the SOI of which the ship will escape if that is an escape. An empty string otherwise.
 
 ## Time
 
