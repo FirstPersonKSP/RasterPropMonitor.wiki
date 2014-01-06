@@ -259,5 +259,5 @@ Mostly, these variables exist to express reasonable compounds of variables which
 * **SLOPEALARM** -- Returns 1 if vertical speed is negative, radar altitude is less than 100m, and ground slope is higher than 15 degrees.
 * **DOCKINGANGLEALARM** -- Returns 1 if the target is a docking node, it's 10m away or closer, you're approaching the target, and it's X and Y deviation angles are higher than 1.5 degrees.
 * **DOCKINGSPEEDALARM** -- Returns 1 if the target is a docking node, it's 15m away or closer and you're approaching the target faster than at 2.5m/s.
-* **ENGINEOVERHEATALARM** -- Returns 1 if any of the currently enabled engines has a temperature that is 0.7 of it's explosion temperature or higher.
+* **ENGINEOVERHEATALARM** -- Returns 1 if any of the currently enabled engines has a temperature that is 0.9 of it's explosion temperature or higher. *(For reference, MechJeb limits the thrust when engines heat up to 0.95)*
 * **PODTEMPERATUREALARM** -- Returns 1 if the temperature of the pod itself is over 85% of it's maximum temperature, 0 if it's over 75%, and -1 otherwise.
