@@ -83,6 +83,7 @@ Cameras, beyond the primary `cameraTransform` option which defines where the cam
 * **fov** -- A fixed field of view in degrees. This takes precedence over a mutable field of view, which is defined by these options:
 * **zoomFov** -- `<minimumFOV>,<maximumFOV>,<number_of_steps>`. The first two values are in degrees, the third is the number of button clicks it will take to reach from one to the other, with actual FOV values spread linearly between them. Cameras will start out at maximumFOV, the current zoom level will not persist.
 * **zoomButtons** -- `<zoomOut>,<zoomIn>` are numbers of globalButtons that will be taken to mean 'zoom out' and 'zoom in' respectively and pressing these buttons will step through the FOV range.
+* **flickerChance**, **flickerRange** -- Chance the camera has to randomly lose signal, defaults to zero -- I'm told real docking cameras lose signal all the time. Every time the camera is drawn, a random number between 0 and 1000 is generated, and if flickerChance is higher than this number, the camera will lose signal for a randomly chosen number of frames between 0 and `flickerRange`.
 
 Beware that page handlers will also receive those button presses, which makes zooming cameras incompatible with those of them that require button presses.
 
