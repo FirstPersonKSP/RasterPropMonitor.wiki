@@ -187,7 +187,7 @@ Caveats:
 				{
 					name = JSISteerableCamera
 					method = RenderCamera
-
+					pageActiveMethod = PageActive
 					showNoSignal = yes
 					buttonClickMethod = ClickProcessor
 					buttonReleaseMethod = ReleaseProcessor
@@ -214,6 +214,7 @@ Configuration options:
 * **targetIconColor** -- The color of the target icon.  Defaults to (255, 0, 255, 255) magenta.
 * **toggleTargetIcon** -- The number of the globalButton that toggles drawing the target icon.
 * **homeCrosshairColor** -- The color of a crosshair that is drawn to mark the "home" position of the camera (where yaw and pitch are both zero).
+* **flickerChance**, **flickerRange** -- Chance the camera has to randomly lose signal, defaults to zero. The syntax and rules are the same as for normal cameras.
 
 ### JSIVariableGraph
 
