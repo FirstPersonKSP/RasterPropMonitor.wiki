@@ -5,6 +5,7 @@
 * Adjustments to conditions for DOCKINGSPEEDALARM, GEARALARM, ALTITUDEALARM, SLOPEALARM to be slightly less conservative.
 * DOCKINGANGLEALARM would not detect negative angles. Fixed.
 * GROUNDPROXIMITYALARM considerably more sensible now.
+* Thrust calculation now properly accounts for limiting maximum thrust with tweakables.
 
 #### Breaking changes
 
