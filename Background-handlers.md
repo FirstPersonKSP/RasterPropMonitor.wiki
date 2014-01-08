@@ -39,23 +39,46 @@ Configuration Options:
 * **backgroundColor** -- The color of the background of this page, if no camera is specified.
 * **cameraTransform** -- The name of an optional camera to use to draw the background of this page.  Using a camera with transparent horizon textures allows for a HUD to be rendered on any RPM monitor, regardless of whether it's actually a transparent screen by itself.
 * **hudFov** -- The field of view of the camera, in degrees.
-* **horizonTexture** -- The name of the texture to use for rendering the HUD's artificial horizon.  If no name is specified, the horizon is not drawn.
-* **horizonSize** -- The size of the area where the horizon texture should be drawn, in pixels.  The horizon is drawn centered in the display.
-* **use360horizon** -- Indicates whether the horizonTexture is a 360 degree pitch texture (when true) or a 180 degree pitch texture (when false).
+* **horizonTexture** -- The name of the texture to use for rendering the HUD's artificial horizon.  If no name is specified, the horizon is not drawn.  For a 360 degree texture, the 0 degree pitch position is the middle of the texture (vertically).  +90 half way between the center and the top of the image, and -90 is half way between the center and the bottom of the image.  For a 180 degree texture, 0 is again in the middle, +90 is at the top, and -90 is at the bottom.
+* **horizonSize** -- `<width>, <height>` The size of the area where the horizon texture should be drawn, in pixels.  The horizon is drawn centered in the display.
+* **horizonTextureWidth** -- The portion of the horizon texture (in texels) that should be drawn within the horizon area when the craft is wings level.  For instance, if the horizon texture is 256 texels wide, and horizonTextureWidth is 128, then the middle 128 texels of the texture (from column 64 to 192) will be visible when the craft has a roll of 0.  The area outside the horizonTextureWidth region will only be visible when the craft is rolled to the side.
+* **use360horizon** -- Indicates whether the horizonTexture is a 360 degree pitch texture (when true) or a 180 degree pitch texture (when false).  The horizon texture clamps, so a 180 degree texture will show nothing "above" the 90 degree pitch mark, and nothing "below" the -90 degree pitch mark.
 
 * **headingBar** -- The name of the texture to use for rendering the HUD's horizontal heading strip.  If omitted, no heading strip is drawn.
-* **headingBarPosition** -- the X and Y coordinates (measured where from the top-left corner of the display) and the width and height of the heading bar, all measured in pixels.
+* **headingBarPosition** -- `<xPosition>, <yPosition>, <width>, <height>` the X and Y coordinates (measured where from the top-left corner of the display) and the width and height of the heading bar, all measured in pixels.
 
 Vertical Bar Gauges: There are two vertical bar gauges.  The variables listed below control the first gauge.  Gauge 2's configuration values have a '2' instead of '1' (ie "vertBar2Texture").
 * **vertBar1Texture** -- The name of the texture to use for rendering a vertical bar gauge on the HUD.
-* **vertBar1Position** -- The position and size of the vertical bar gauge, in pixels.
-* **vertBar1Limit** -- The minimum and maximum values of the variable used for vertical bar 1.  Results outside of this range are clamped to the limits.
-* **vertBar1TextureLimit** -- The normalized texture coordinates (in the range 0 to 1) that represent the minimum and maximum values of the vertical gauge.  0 represents the bottom of the texture, 1 represents the top.
-* **vertBar1TextureBoundary** -- The amount of the texture which will be drawn above and below the middle of the bar gauge, in texture coordinates.  Unless you want the gauge to "wrap around", this boundary should be such that (vertBar1TextureLimit.x - vertBar1TextureBoundary) is 0, and (vertBar1TextureLimit.y + vertBar1TextureBoundary) is 1.
+* **vertBar1Position** -- `<xPosition>, <yPosition>, <width>, <height>` The position and size of the vertical bar gauge, in pixels.
+* **vertBar1Limit** -- `<minimum>,<maximum>` The minimum and maximum values of the variable used for vertical bar 1.  Results outside of this range are clamped to the limits.
+* **vertBar1TextureLimit** -- `<minValuePosition>, <maxValuePosition>` The pixel locations (measured from the top of the texture) that correspond to the minimum and maximum values of the vertical bar (the values in vertBar1Limit, in other words).
+* **vertBar1TextureSize** -- The height of the visible portion of the vertical bar texture, in texture pixels.  The current value is always centered in the vertical bar.
 * **vertBar1Variable** -- The variable used to control this graph.  See Defined Variables.
 * **vertBar1UseLog10** -- When this Boolean is set to "true", the vertBar1Variable and vertBar1Limit are rescaled as follows: for values between -1 and +1, the value is unchanged.  For values outside that range, the value becomes (1 + log10(abs(value))) * sign(value).  For instance, 10.0 becomes 2, and -100.0 becomes -3.  This allows for the creation of gauges that are less precise the farther away from 0 the value becomes.
 
 * **staticOverlay** -- An optional overlay texture that is drawn after everything else has been drawn.
+
+#### Vertical Bar Configuration
+
+The vertical bars have a number of configuration parameters, all of which are required for the vertical bars to work well.  While they are described above, here is an example to help illustrate how they're used:
+
+Let's say we want a radar altimeter that tells us how high above the surface we are.  We don't really care about tracking altitude above 10km, and we know we're never going to be below ground.  We have a texture, /myHUD/radarAltTexture, that is 128 pixels wide and 1024 pixels high.  It has a log10 scale (as described above under vertBar1UseLog10), with the 0 mark at (0, 878) and the 10000 mark at (0, 146).  We want this on the left side of the screen.  We set up the basic parameters as so:
+
+	vertBar1Texture = /myHUD/radarAltTexture
+	vertBar1UseLog10 = true
+	vertBar1Variable = RADARALTOCEAN
+	vertBar1Limit = 0, 10000
+	vertBar1Position = 0,0,128,640
+
+Since the 0 mark is at y=878 and the 10000 mark is at y=146 in the texture, we add
+
+	vertBar1TextureLimit = 878,146
+
+We decide we want 256 pixels of the texture (about 1/4 of its height) to be visible at any given time, so we finally add
+
+	vertBar1TextureSize = 256
+
+Vertical bar textures clamp (that is, they do not wrap around from top to bottom), so it is safe to have very small top and bottom margins.
 
 ### JSIOrbitDisplay
 
