@@ -23,16 +23,14 @@ There is one extra optional parameter that only makes sense for background handl
 
 ### JSIHeadsUpDisplay
 
-This background handler is intended to represent a 2D type flight display, such as what one might use for a heads-up display.  It includes a number of configurable features that can make it useful for far more than just a HUD / PFD.
+This background handler is intended to represent a 2D type flight display, such as what one might use for a heads-up display in an aircraft, as opposed to the more space-oriented navball. It includes a number of configurable features that can make it useful for far more than just a HUD / PFD.
 
-For instance, the JSI HUD supports to configurable vertical bars.  In a HUD, they could be used to display altitude and vertical speed.  However, they can be used without the horizon texture and heading texture, so that one could have scrolling graphs or gauges as the background of any page.
-
-_MOARdV NOTE: I think an illustration is needed to describe how to set up the vertical bar graphs._
+In particular a set of configurable vertical bars are supported. In a HUD, they could be used to display altitude and vertical speed. However, they can be used without the horizon texture and heading texture, so that one could have scrolling graphs or gauges as the background of any page.
 
 				BACKGROUNDHANDLER
 				{
-					name = JSIPrimaryFlightDisplay
-					method = RenderPFD
+					name = JSIHeadsUpDisplay
+					method = RenderHUD
 					...configuration options go here.
 				}
 
