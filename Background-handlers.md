@@ -59,6 +59,34 @@ Vertical Bar Gauges: There are two vertical bar gauges.  The variables listed be
 
 * **staticOverlay** -- An optional overlay texture that is drawn after everything else has been drawn.
 
+### JSIOrbitDisplay
+
+The JSIOrbitDisplay background handler draws a representation of the current vessel's orbit, along with circles marking the planet / moon / sun that the vessel is orbiting (and the extent of that body's atmosphere, if applicable).  MapView icons for the vessel, Ap, Pe, AN, DN, and maneuver node are drawn on the orbit.
+
+If a vessel in the same SoI is targeted, the target vessel's orbit is drawn, along with the target's position and its Ap and Pe.  If a maneuver is planned, the resulting orbit is drawn, as well.
+
+The display rescales and moves each update as needed to keep the current vessel's orbit on screen.
+
+				BACKGROUNDHANDLER
+				{
+					name = JSIOrbitDisplay
+					method = RenderOrbit
+					...configuration options go here.
+				}
+
+* **backgroundColor** -- The color that the screen is cleared to prior to rendering.
+* **iconColorSelf** -- The color used to render the current vessel's icon on the display.
+* **orbitColorSelf** -- The color of the current vessel's orbit.
+* **iconColorTarget** -- The color of the targeted vessel, if applicable.
+* **iconColorShadow** -- The color of icon drop shadows.
+* **iconColorAP** -- The color of the apoapsis icon on the current vessel's orbit.
+* **iconColorPE** -- The color of the periapsis icon on the current vessel's orbit.
+* **orbitColorNextNode** -- The color of the orbit that will be in effect after executing the next maneuver node, if applicable.
+* **orbitDisplayPosition** -- `<left>, <top>, <width>, <height>` The region of the screen that JSIOrbitDisplay will draw to.  Using less than the full area of the screen allows for header and/or footer text to render without the text hiding parts of the orbit display.  All values are in pixels.
+* **iconPixelSize** -- The size, in pixels, of the various orbital icons.
+* **iconShadowShift** -- The offset of the icon shadows.
+* **orbitPoints** -- The number of subdivisions used to render the various circles, ellipses, and hyperbolae on the display.
+
 ### JSIPrimaryFlightDisplay
 
 This background handler might be used to construct a Primary Flight Display, which is *mostly* a flat representation of a stock-like navball with extra bells and whistles. This is accomplished by placing a real model into the scene and taking pictures of it with a camera, which involved far more dirty hacks than I would like, but looks very neat.
