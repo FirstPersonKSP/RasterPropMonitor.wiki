@@ -37,7 +37,7 @@ In particular a set of configurable vertical bars are supported. In a HUD, they 
 Configuration Options:
 
 * **backgroundColor** -- The color of the background of this page, if no camera is specified.
-* **cameraTransform** -- The name of an optional camera to use to draw the background of this page.  Using a camera with transparent horizon textures allows for a HUD to be rendered on any RPM monitor.
+* **cameraTransform** -- The name of an optional camera to use to draw the background of this page.  Using a camera with transparent horizon textures allows for a HUD to be rendered on any RPM monitor, regardless of whether it's actually a transparent screen by itself.
 * **hudFov** -- The field of view of the camera, in degrees.
 * **horizonTexture** -- The name of the texture to use for rendering the HUD's artificial horizon.  If no name is specified, the horizon is not drawn.
 * **horizonSize** -- The size of the area where the horizon texture should be drawn, in pixels.  The horizon is drawn centered in the display.
