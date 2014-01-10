@@ -41,11 +41,12 @@ Configuration Options:
 * **hudFov** -- The field of view of the camera, in degrees.
 * **horizonTexture** -- The name of the texture to use for rendering the HUD's artificial horizon.  If no name is specified, the horizon is not drawn.  For a 360 degree texture, the 0 degree pitch position is the middle of the texture (vertically).  +90 half way between the center and the top of the image, and -90 is half way between the center and the bottom of the image.  For a 180 degree texture, 0 is again in the middle, +90 is at the top, and -90 is at the bottom.
 * **horizonSize** -- `<width>, <height>` The size of the area where the horizon texture should be drawn, in pixels.  The horizon is drawn centered in the display.
-* **horizonTextureWidth** -- The portion of the horizon texture (in texels) that should be drawn within the horizon area when the craft is wings level.  For instance, if the horizon texture is 256 texels wide, and horizonTextureWidth is 128, then the middle 128 texels of the texture (from column 64 to 192) will be visible when the craft has a roll of 0.  The area outside the horizonTextureWidth region will only be visible when the craft is rolled to the side.
+* **horizonTextureSize** -- `<width>, <height>` The portion of the horizon texture (in texels) that should be drawn within the horizon area when the craft is wings level.  For instance, if the horizon texture is 256 texels wide, and horizonTextureWidth is 128, then the middle 128 texels of the texture (from column 64 to 192) will be visible when the craft has a roll of 0.  The area outside the horizonTextureWidth region will only be visible when the craft is rolled to the side.
 * **use360horizon** -- Indicates whether the horizonTexture is a 360 degree pitch texture (when true) or a 180 degree pitch texture (when false).  The horizon texture clamps, so a 180 degree texture will show nothing "above" the 90 degree pitch mark, and nothing "below" the -90 degree pitch mark.
 
 * **headingBar** -- The name of the texture to use for rendering the HUD's horizontal heading strip.  If omitted, no heading strip is drawn.
 * **headingBarPosition** -- `<xPosition>, <yPosition>, <width>, <height>` the X and Y coordinates (measured where from the top-left corner of the display) and the width and height of the heading bar, all measured in pixels.
+* **headingBarWidth** -- The portion of the heading bar texture, in texels, that will be visible within the aforementioned rectangle. 
 
 Vertical Bar Gauges: There are two vertical bar gauges.  The variables listed below control the first gauge.  Gauge 2's configuration values have a '2' instead of '1' (ie "vertBar2Texture").
 * **vertBar1Texture** -- The name of the texture to use for rendering a vertical bar gauge on the HUD.
