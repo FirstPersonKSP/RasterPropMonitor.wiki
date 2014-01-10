@@ -178,6 +178,8 @@ Notice that resource quantities are rounded down to 0.01, because otherwise they
 
 For example, `FUEL` is the total current amount of LiquidFuel, `FUELMAX` is the maximum possible amount, `FUELSTAGE` is the amount of fuel in current stage, `FUELSTAGEMAX` is the maximum possible amount of fuel in the current stage, `FUELMASS` is the mass of the fuel, etc.
 
+*BEWARE*: At the time of writing, all the 'STAGE' qualifiers display exactly the same data as the stock resource tab displays when you click the 'stage only' checkbox. When it is wrong, they will also be wrong in the same way. Unfortunately it is known to be at times wrong. Figuring out whether a resource is actually accessible in the current stage in KSP or not is nontrivial.
+
 * **ELECTRIC**, **FUEL**, **SOLIDFUEL**, **OXIDIZER**, **MONOPROP**, **RSINTAKEAIR**, **XENON** -- Names for addressing stock resources.
 
 Some mod resources are also available by name:
