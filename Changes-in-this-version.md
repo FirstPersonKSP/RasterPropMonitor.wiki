@@ -1,4 +1,4 @@
-### RasterPropMonitor v0.13-dev
+### RasterPropMonitor v0.13
 
 #### Bug fixes
 
