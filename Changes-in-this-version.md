@@ -6,5 +6,6 @@
 #### New features
 * Sam Hall's Mk2 cockpit got the full prop replacement treatment. If it is installed as distributed, the patch will be automatically used, otherwise you will get the usual Generic Space with props.
 * Custom formatters now support ;-splitting (somewhat).
+* AGSTATE group of variables returns the state of action group toggles.
 
 For prior changes, see [[Changes in previous versions]].
