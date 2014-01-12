@@ -171,6 +171,7 @@ Notice that resource quantities are rounded down to 0.01, because otherwise they
 * **PERCENT** -- A ratio, a number between 0 and 1 -- 1 means the current amount is equal to maximum. You can use formatters to print it as actual percentile.
 * **STAGEPERCENT** -- The same, but for current stage only.
 * **DENSITY** -- Density of the resource, i.e. mass per unit.
+* **DELTA** -- The amount of resource being currently consumed, per second of game time.
 * **MASS** -- Mass of the resource.
 * **MAXMASS** -- What the mass of the resource would be if the tanks were full.
 * **STAGEMASS** -- Same as mass, but for current stage only.
