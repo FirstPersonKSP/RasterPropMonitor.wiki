@@ -42,7 +42,7 @@ Sometimes you may find yourself with the need to print symbol sequences which wo
 
 ### Extra formatting options
 
-The standard String.Format is extended with several extra format options to handle KSP-specific formatting needs:
+The standard String.Format is extended with several extra format options to handle KSP-specific formatting needs, which are listed here. You can still use the >0;<0;0 format splitters, but beware, the resulting behaviour might not be entirely consistent with standard string.format selection.
 
 #### SI prefixes
 
