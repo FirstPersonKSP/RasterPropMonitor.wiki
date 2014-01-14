@@ -13,8 +13,8 @@ RasterPropMonitorComputer looks around GameData for *.cfg files with the RPMCVAR
 	    name = MechJebRPMVariables
 	    method = ProcessVariable
 	    variable = MECHJEBAVAILABLE,0
-	    variable = DELTAV,0
-	    variable = DELTAVSTAGE,0
+	    variable = DELTAV,fallback
+	    variable = DELTAVSTAGE,fallback
     }
 
 The configuration options therein are:
@@ -23,7 +23,9 @@ The configuration options therein are:
 * **method** -- The method within it to call.
 * **variable** -- `<name of the variable>[,<default value>[,<caheability>]]]` -- variables this module handles.
 
-Name of the variable is, obviously, required. By convention, variable names are always uppercase, though this is not actually a requirement. The default value is what gets returned by RPMC if the variable handler could not, for whatever reason, be loaded -- it is zero if not given, but you can replace it with any number that fits into a double. If the value for the default value cannot be parsed as a double, it is treated as a string. 'cacheability' is a boolean, so either true or false, and it defaults to true. If a variable is cacheable, RPMC will avoid computing it more than once per update cycle.
+* Name of the variable is, obviously, required. By convention, variable names are always uppercase, though this is not actually a requirement.
+* The default value is what gets returned by RPMC if the variable handler could not, for whatever reason, be loaded -- it is zero if not given, but you can replace it with any number that fits into a double. If the value for the default value cannot be parsed as a double, it is treated as a string. If the default value is given as `fallback`, when the module cannot be used to return this variable, it is treated as if it doesn't exist, so subsequent processing might determine it. 
+* 'cacheability' is a boolean, so either true or false, and it defaults to true. If a variable is cacheable, RPMC will avoid computing it more than once per update cycle.
 
 Variable handlers are processed before RPMC's own variable handling kicks in and can, therefore, override natively provided variables. The entire block is passed to module initialization as a MODULE {} block, so any options not recognised by handler loader *(and even those that are)* will be available to it as KSPFields.
 
