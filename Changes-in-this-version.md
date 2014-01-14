@@ -2,6 +2,7 @@
 
 #### Bugs fixed
 * JSIHeadsUpDisplay computed pitch upside down.
+* Numerous problems in stock and mod IVA patches fixed. *(sigh)*
 
 #### New features
 * Sam Hall's Mk2 cockpit got the full prop replacement treatment. If it is installed as distributed, the patch will be automatically used, otherwise you will get the usual Generic Space with props.
