@@ -14,6 +14,7 @@
   * [[Variable handlers]]
   * [[Internal modules]]
   * [[Prop modules]]
+  * [[Action handlers]]
   * [[Part modules]]
   * [[Page handlers]]
   * [[Background handlers]]
