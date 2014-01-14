@@ -39,6 +39,28 @@ This module will shift a texture on the prop it is attached to once upon startup
 
 Once the job is done, the module selfdestructs to save memory and reduce component count, leaving the prop with the shifted texture intact until the next time it's instantiated.
 
+### JSISwitchableVariableLabel
+
+This module provides a light-weight way to display a single-line of text, like a JSIVariableLabel, but it adds the ability to use a collider (button) to cycle what is displayed.  It can also change the color of a named transform.  A prime example of its use would be to recycle the stock ledSpeedPanel prop to display other status information, such as FUEL and FUELPERCENT.  Alternatively, it could be applied to the stock squareButton prop with only colors defined, so the button could be pressed to cycle through multiple colors (it wouldn't do anything useful, but it'd be something to click on).
+
+JSISwitchableVariableLabel is configured with these options:
+
+* **labelTransform** -- the name of the transform that will be used for text display.  It can be omitted if no text will be shown.
+* **fontSize** -- the size of the font, in unknown units.  A size of around 0.01 or 0.008 works well for the ledSpeedPanel.  The default is 0.008.
+* **refreshRate** -- the frequency with which the text is updated, in terms of screen refresh cycles.  The text is updated every 10 frames by default.
+* **switchTransform** -- the name of the transform that is used as a button collider.
+* **switchSound** -- the KSP-style URL of the sound to play when the button is pressed.  The "sound_click_flick" stock sound is used by default.
+* **switchSoundVolume** -- the volume, in a 0.0-1.0 range, to play the switch's sound.  This value is 0.5 by default
+* **coloredObject** -- the name of the transform that will have color shifts applied to it.  It may be omitted if no color shifting is desired.
+* **colorName** -- Name of the color property to work with, `_EmissiveColor` by default.
+
+#### Display Configuration
+
+The JSISwitchableVariableLabel uses one or more VARIABLESET blocks within the MODULE block to define the behaviors that are enabled.  Each VARIABLESET must have either a "color" field or a "labelText" field.  A VARIABLESET can have both defined.  You can also alternate between "color" and "labelText" entries, so that one button press will change the color of the colorTransform object, and the next button press will change the text being displayed, if you really want.
+
+* **color** -- The RGBA color that will be applied to the colorTransform object.
+* **labelText** -- The text (including defined variables) that is parsed to display on the labelTransform.
+
 ### JSIVariableAnimator
 
 This module will animate a prop or change it's texture color according to the results of variable computation, interpolating the animation (or colors) given between a minimum and a maximum value according to the output of a variable. The variables are the same as for the RasterPropMonitor *(see [[Defined variables]])*, though keep in mind that you can't use those that are returned as strings. A single instance of the module can drive as many elements as you like, but configuration is slightly complicated:
