@@ -16,6 +16,7 @@
   * [[Part modules]]
   * [[Page handlers]]
   * [[Background handlers]]
+  * [[Variable handlers]]
 * [[Changes in this version]]
 * [[Changes in previous versions]]
 * [[Variables deprecated in v0.10]]
