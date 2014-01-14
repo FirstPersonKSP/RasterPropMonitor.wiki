@@ -1,0 +1,47 @@
+Sometimes, it is necessary to get into variables data that is not available unless a certain plugin is loaded. Instead of making RPM depend on that plugin, it has the variable handler API, which is, in particular, used to provide much more sensible data for delta V than RasterPropMonitor can compute on it's own if MechJeb is installed and available on the vessel.
+
+To provide variables, your plugin must satisfy the following conditions:
+
+* It must be a PartModule. RasterPropMonitorComputer module will take care of instantiating it on the pod it lives on if needed, but it will use the one that is already there if there is one, so use that if your plugin needs to keep persistent data.
+* It must have a method that returns an object and takes a string. The string is the name of the variable.
+* That method must return null if the variable is not among those it actually handles.
+
+RasterPropMonitorComputer looks around GameData for *.cfg files with the RPMCVARIABLEHANDLERBLOCK, like this:
+
+    RPMCVARIABLEHANDLER
+    {
+	    name = MechJebRPMVariables
+	    method = ProcessVariable
+	    variable = MECHJEBAVAILABLE,0
+	    variable = DELTAV,0
+	    variable = DELTAVSTAGE,0
+    }
+
+The configuration options therein are:
+
+* **name** -- The name of the module to be loaded.
+* **method** -- The method within it to call.
+* **variable** -- `<name of the variable>[,<default value>[,<caheability>]]]` -- variables this module handles.
+
+Name of the variable is, obviously, required. By convention, variable names are always uppercase, though this is not actually a requirement. The default value is what gets returned by RPMC if the variable handler could not, for whatever reason, be loaded -- it is zero if not given, but you can replace it with any number that fits into a double. If the value for the default value cannot be parsed as a double, it is treated as a string. 'cacheability' is a boolean, so either true or false, and it defaults to true. If a variable is cacheable, RPMC will avoid computing it more than once per update cycle.
+
+Variable handlers are processed before RPMC's own variable handling kicks in and can, therefore, override natively provided variables.
+
+It is recommended that all variable handlers come with '...AVAILABLE' variable, which is 0 if the handler's variables are not available, and 1 if it is. -1 can be used to mean something else.
+
+## Builtin variable handlers
+
+### MechJebRPMVariable
+
+The one module the whole rigmarole is about, MechJebRPMVariable comes preconfigured:
+    RPMCVARIABLEHANDLER
+    {
+	    name = MechJebRPMVariables
+	    method = ProcessVariable
+	    ....
+    }
+and handles the following variables:
+
+* **MECHJEBAVAILABLE** -- 1 if MechJeb is present on the system and available on the vessel. 0 if MechJeb is not present on the system. -1 if MechJeb is present on the system but not available on the vessel.
+* **DELTAV** -- Total vacuum delta v for the entire ship. Overrides the native DELTAV variable.
+* **DELTAVSTAGE** -- Total vacuum delta v for the current stage. Overrides the native DELTAVSTAGE variable.
