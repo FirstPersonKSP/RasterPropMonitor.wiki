@@ -4,6 +4,8 @@ I am warning you that my understanding of the mathematics involved is practicall
 
 There are currently no provisions to use any kind of mathematical or logical expressions as variables, and certain very good reasons not to do this. If you need a specific expression not covered in this list as it is, it's always possible to add one more variable, and currently this is preferred -- please poke me.
 
+**See also** [[Variable handlers]].
+
 ## Speeds
 
 * **VERTSPEED** -- Vertical speed in m/s.
