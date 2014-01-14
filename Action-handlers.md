@@ -26,3 +26,22 @@ To create your own action handler, you need to know these things:
 ### Builtin action handlers
 
 #### MechJebRPMButtons
+
+This module is part of MechJebRPM.dll and provides access to SmartASS functions with pairs of actionMethod/stateMethod:
+
+* **ButtonOff**/**ButtonOffState** -- OFF
+* **ButtonNode**/**ButtonNodeState** --  NODE
+* **ButtonKillRot**/**ButtonKillRotState** -- KILL ROT
+* **ButtonPrograde**/**ButtonProgradeState** -- PROGRADE
+* **ButtonRetrograde**/**ButtonRetrogradeState** -- RETROGRADE
+* **ButtonNormalPlus**/**ButtonNormalPlusState** -- NML+
+* **ButtonNormalMinus**/**ButtonNormalMinusState** -- NML-
+* **ButtonRadialPlus**/**ButtonRadialPlusState** -- RAD+
+* **ButtonRadialMinus**/**ButtonRadialMinusState** -- RAD-
+* **ButtonTargetPlus**/**ButtonTargetPlusState** -- TGT+
+* **ButtonTargetMinus**/**ButtonTargetMinusState** -- TGT-
+* **ButtonRvelPlus**/**ButtonRvelPlusState** -- RVEL+
+* **ButtonRvelMinus**/**ButtonRvelMinusState** -- RVEL-
+* **ButtonParPlus**/**ButtonParPlusState** -- PAR+
+* **ButtonParMinus**/**ButtonParMinusState** -- PAR-
+* **ButtonNodeExecute**/**ButtonNodeExecuteState** -- Node execution button. Pressing this button will execute the next maneuver node if one exists. The button is in the 'on' state while the node is being executed.
