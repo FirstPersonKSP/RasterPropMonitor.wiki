@@ -4,7 +4,7 @@ The plugin mode is enabled by giving 'plugin' as the action name:
 
     actionName = plugin
 
-When this is present, the PLUGINACTION blocks in the module configuration are parsed:
+When this is present, the PLUGINACTION blocks in the module configuration are parsed. Multiple blocks will be parsed, until one loads successfully:
 
 		PLUGINACTION
 		{
@@ -16,6 +16,8 @@ When this is present, the PLUGINACTION blocks in the module configuration are pa
 * **name** -- is the name of the module to load.
 * **actionMethod** -- The name of the method to call on the module when button state changes.
 * **stateMethod** -- The name of the method to call on the module to determine which state the button is actually in. This parameter is optional, if it is not present, JSIActionGroupSwitch will track the button state itself.
+
+If no block resulted in a successful module instance, the switch will be treated as if the action name was `dummy`.
 
 To create your own action handler, you need to know these things:
 
