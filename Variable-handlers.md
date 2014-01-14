@@ -34,12 +34,14 @@ It is recommended that all variable handlers come with '...AVAILABLE' variable, 
 ### MechJebRPMVariable
 
 The one module the whole rigmarole is about, MechJebRPMVariable comes preconfigured:
+
     RPMCVARIABLEHANDLER
     {
 	    name = MechJebRPMVariables
 	    method = ProcessVariable
 	    ....
     }
+
 and handles the following variables:
 
 * **MECHJEBAVAILABLE** -- 1 if MechJeb is present on the system and available on the vessel. 0 if MechJeb is not present on the system. -1 if MechJeb is present on the system but not available on the vessel.
