@@ -4,7 +4,7 @@ Monitors are not the only props this package supports, there are a number of oth
 
 This module will attach an IVA prop to an action group so that clicking on the prop will change the state of the action group as well as run an animation on the prop. Handy for making animated switches, but ALCOR also uses it to bring up a targeting reticule on some of the monitors, and you can probably find other uses. In addition to triggering a part animation, this module can also simply change a material color.
 
-A function is included to enable and disable a light on the internal model, so you can make a light switch -- to get it's state saved in the persistence file, JSIInternalPersistence needs to be in the part configuration file, just like for the monitors. Configuration options:
+A function is included to enable and disable a light on the internal model, so you can make a light switch. Extra actions can be provided through a plugin API. Configuration options:
 
 	MODULE
 	{
