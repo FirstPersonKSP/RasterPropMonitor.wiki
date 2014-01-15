@@ -2,6 +2,7 @@
 
 #### Bugs fixed
 * JSIHeadsUpDisplay computed pitch upside down.
+* Shader in JSIHeadsUpDisplay changed so the ladder will now render correctly on transparent screens.
 * Numerous problems in stock and mod IVA patches fixed. *(sigh)*
 
 #### New features
