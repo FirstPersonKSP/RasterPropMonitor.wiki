@@ -163,6 +163,7 @@ This is a complete equivalent of the stock FlagDecal PartModule for use inside I
 This module is exactly what it says -- *double clicking (rather than single clicking, to reduce the number of lost kerbals)* on the transform will make the kerbal you currently control in IVA go EVA. It can be used both inside INTERNAL and inside PROP just like JSIInternalFlagDecal. It is recommended to keep the collider small, as any doubleclick will register, which may be unexpected to the user.
 
 * **hatchTransform** -- Name of the transform to work with.
+* **internalAnimation** -- Optional. If this parameter is provided, the module will search for an animation with that name on it's prop (or the internal model if it's on the model) and play it to completion before kicking the kerbal out.
 
 ### JSIPropIDFinder
 
