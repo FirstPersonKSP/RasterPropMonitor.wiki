@@ -22,7 +22,7 @@ If no block resulted in a successful module instance, the switch will be treated
 To create your own action handler, you need to know these things:
 
 * The handler must be an InternalModule. Only one copy will be created per prop if multiple instances of JSIActionGroupSwitch are present in it, and it must survive calls by multiple copies.
-* The actionMethod is a method that takes one bool parameter -- true if the switch is to be turned on, and false if the switch is to be turned off.
+* The actionMethod is a void method that takes one bool parameter -- true if the switch is to be turned on, and false if the switch is to be turned off.
 * The stateMethod is a method that takes no parameters and returns a bool value -- true if the switch is currently in the 'on' state and false if it's in the off state. If this method is not provided, JSIActionGroupSwitch will keep track of the current state of the switch itself -- use it if the state of your action cannot change independently of the switch.
 
 ### Builtin action handlers
