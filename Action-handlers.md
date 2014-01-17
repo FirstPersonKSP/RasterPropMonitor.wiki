@@ -47,3 +47,4 @@ This module is part of MechJebRPM.dll and provides access to SmartASS functions 
 * **ButtonParPlus**/**ButtonParPlusState** -- PAR+
 * **ButtonParMinus**/**ButtonParMinusState** -- PAR-
 * **ButtonNodeExecute**/**ButtonNodeExecuteState** -- Node execution button. Pressing this button will execute the next maneuver node if one exists. The button is in the 'on' state while the node is being executed.
+* **ButtonAscentGuidance**/**ButtonAscentGuidanceState** -- Ascent autopilot button. Pressing this button will turn ascent autopilot on. The button is in the 'on' state while the ascent autopilot is active.
