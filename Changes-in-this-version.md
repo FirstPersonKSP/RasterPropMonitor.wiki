@@ -5,6 +5,7 @@
 * Shader in JSIHeadsUpDisplay changed so the ladder will now render correctly on transparent screens.
 * Radial markers on JSIPrimaryFlightDisplay were backwards. Why do people only notice this now?
 * Numerous problems in stock and mod IVA patches fixed. *(sigh)*
+* Hauling kerbals in IVA-less pods beside RPM-based pods should no longer cause breakage.
 
 #### New features
 * Sam Hall's Mk2 cockpit got the full prop replacement treatment. If it is installed as distributed, the patch will be automatically used, otherwise you will get the usual Generic Space with props.
