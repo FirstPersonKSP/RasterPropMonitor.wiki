@@ -95,6 +95,7 @@ Once the scale is defined, you have a choice of four actuation modes. Only one o
 
 #### Animation mode
 * **animationName** -- Name of the animation to run.
+* **animateExterior** -- If this variable is present, the animation is located on the exterior of the pod, otherwise, it is searched for on the prop itself.
 
 Animation mode is actually the easiest to use, since you define everything else in the Unity editor when defining the animation -- the beginning and end of the scale will correspond to the first and last frame respectively.
 
