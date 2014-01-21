@@ -15,8 +15,10 @@ A function is included to enable and disable a light on the internal model, so y
 		switchSound = path/to/buttonbeep
 	}
 
-* **switchTransform** -- name of the collider transform on the switch that the user will be clicking.
+* **switchTransform** -- name of the collider transform on the switch that the user will be clicking. It is by default empty. It is perfectly legal for this module to have no switchTransform at all, in which case it is a 'slave' module existing purely for it's animation capabilities, for more on the usage of that see below.
 * **animationName** -- name of the animation to run. First frame of the animation is the 'off' position and last frame is the 'on' position. This is not a mandatory variable -- the switch doesn't have to be animated if, for example, you want it to use this module only for the sound effect instead.
+* **animateExterior** -- Boolean, defaults to false. If this is false, the module looks for the animation on the prop it lives in, if it is true, it searches for the animation on the part exterior -- this way, you can use an IVA switch to animate external elements of the pod.
+* **perPodPersistenceName** -- The state of switches which are not part of KSP standard action list (most importantly, 'dummy') is stored in the persistence file with a name unique to the prop the module lives in. It is possible to have a per-pod global name for a specific switch instead, which permits you to synchronise multiple switches or set up master-slave relationships between ActionGroupSwitch modules.
 * **coloredObject** -- Name of the gameObject to change the material color on. Animation takes precedence.
 * **disabledColor** -- Color of that object when the switch is in the disabled state.
 * **enabledColor** -- Color of the object in an enabled state.
@@ -28,6 +30,29 @@ A function is included to enable and disable a light on the internal model, so y
 * **switchSound** -- An URL (in the KSP sense) of a sound file that will be played whenever the user flicks the switch or presses a button. By default uses a Squad-supplied switch sound (in Squad/Sounds) -- if you wish to disable it, put this variable into the config and keep it empty.
 * **switchSoundVolume** -- Volume of the switch sound, defaults to 0.5. 
 * **needsElectricCharge** -- Boolean, defaults to true. If the switch toggles an internal light source, it will check for the presence of electric charge on the vessel *(but not consume any)*. If there's no electric charge, internal lights will go out. No such checks will be performed if this variable is false.
+
+#### Master-slave usage of JSIActionGroupSwitch
+
+This is an excerpt from an actual configuration of a pod for which this feature was made:
+
+	MODULE
+	{
+		name = JSIActionGroupSwitch
+		animationName = H3_SW
+		switchTransform = but
+		perPodPersistenceName = medhatch
+		actionName = dummy
+	}
+	MODULE
+	{
+		name = JSIActionGroupSwitch
+		animationName = tesla_med_door
+		animateExterior = true
+		perPodPersistenceName = medhatch
+		actionName = dummy
+	}
+
+In this example, one switch prop operates both an internal animation of the switch itself (with the first module) and an animation on the part exterior. The second module is slaved to the first by using a single variable name to store the state of the switch, so the animation on the pod exterior is effected by toggling the IVA switch.
   
 ### JSIPropTextureShift
 
