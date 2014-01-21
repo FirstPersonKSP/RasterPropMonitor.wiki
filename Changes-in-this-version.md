@@ -13,8 +13,8 @@
 * Courtesy of MOARdV, JSISwitchableVariableLabel permits you to have a VariableLabel-style prop that cycles between multiple display strings based on button clicks.
 * JSIInternalEVAHatch can now play an animation of the hatch opening.
 * Action handler API permits JSIActionGroupSwitch actions to be defined in foreign plugins. Thanks to this, the MechJeb control buttons in ALCOR will now work. :)
-* JSIActionGroupSwitch can now also animate things on the pod exterior.
-* So can JSIVariableAnimator.
+* JSIActionGroupSwitch can now also animate things on the pod exterior. BobCat wanted this one.
+* So can JSIVariableAnimator, for completeness. Now you can have your pod lit up if it has electric charge, or something of the sort.
 * JSISCANsatRPM will now draw maneuver nodes, post-node projected orbits, and ascending/descending nodes.
 * Variable handler API now permits other modules to provide variables. This is the first step towards mathematical expressions in variables, by the way.
 * MASSPROPELLANT and MASSPROPELLANTSTAGE will give you the masses of propellant resources only. Consequently, very, very rough delta V calculation is available in DELTAV and DELTAVSTAGE variables. Due to the variable handler API, this calculation magically becomes about as precise as they get if you have MechJeb installed on the vessel.
