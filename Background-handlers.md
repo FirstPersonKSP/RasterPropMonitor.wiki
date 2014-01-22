@@ -103,6 +103,7 @@ The display rescales and moves each update as needed to keep the current vessel'
 * **iconColorShadow** -- The color of icon drop shadows.
 * **iconColorAP** -- The color of the apoapsis icon on the current vessel's orbit.
 * **iconColorPE** -- The color of the periapsis icon on the current vessel's orbit.
+* **iconColorClosestApproach** -- The color of the tick marks denoting the ship and target vessel's position at closest approach.
 * **orbitColorNextNode** -- The color of the orbit that will be in effect after executing the next maneuver node, if applicable.
 * **orbitDisplayPosition** -- `<left>, <top>, <width>, <height>` The region of the screen that JSIOrbitDisplay will draw to.  Using less than the full area of the screen allows for header and/or footer text to render without the text hiding parts of the orbit display.  All values are in pixels.
 * **iconPixelSize** -- The size, in pixels, of the various orbital icons.
