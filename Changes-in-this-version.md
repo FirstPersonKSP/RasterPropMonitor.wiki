@@ -9,6 +9,7 @@
 
 #### New features
 * Sam Hall's Mk2 cockpit got the full prop replacement treatment. If it is installed as distributed, the patch will be automatically used, otherwise you will get the usual Generic Space with props.
+* Certain plane cockpits now have a special transparent HUD prop.
 * Custom formatters now support ;-splitting (somewhat).
 * Courtesy of MOARdV, JSISwitchableVariableLabel permits you to have a VariableLabel-style prop that cycles between multiple display strings based on button clicks.
 * JSIInternalEVAHatch can now play an animation of the hatch opening.
