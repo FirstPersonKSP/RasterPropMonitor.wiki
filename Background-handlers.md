@@ -314,7 +314,7 @@ Due to limitations of KSP's configuration reading system, graph sets need to be 
 		}
 	}
 
-* **variableName** -- Name of a defined variable. You can obviously only use variables that return numbers.
+* **variableName** -- Name of a defined variable. You can obviously only use variables that return numbers. You can use a number in place of a variable, which will result in a straight horizontal line, although you probably don't want to.
 * **color** -- Color the graph line will be drawn with.
 * **floatingMaximum**,**floatingMinimum** -- If either of these parameters is present, the graph of this particular variable will ignore the `ySpan` settings regarding the minimum and maximum vertical span values -- instead, they will be computed to make the minimum of the graph correspond to the smallest recorded and maximum to the highest recorded value respectively.
 
