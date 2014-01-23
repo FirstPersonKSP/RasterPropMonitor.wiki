@@ -19,6 +19,7 @@
 * So can JSIVariableAnimator, for completeness. Now you can have your pod lit up if it has electric charge, or something of the sort.
 * JSIVariableAnimator can now also animate texture offset and scale.
 * JSISCANsatRPM will now draw maneuver nodes, post-node projected orbits, and ascending/descending nodes.
+* JSIVariableGraph can now have graphs with adaptive vertical scale.
 * Variable handler API now permits other modules to provide variables. This is the first step towards mathematical expressions in variables, by the way.
 * MASSPROPELLANT and MASSPROPELLANTSTAGE will give you the masses of propellant resources only. Consequently, very, very rough delta V calculation is available in DELTAV and DELTAVSTAGE variables. Due to the variable handler API, this calculation magically becomes about as precise as they get if you have MechJeb installed on the vessel.
 * AGSTATE group of variables returns the state of action group toggles.
