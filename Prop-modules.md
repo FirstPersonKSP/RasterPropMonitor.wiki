@@ -66,7 +66,7 @@ Once the job is done, the module selfdestructs to save memory and reduce compone
 
 ### JSIVariableAnimator
 
-This module will animate a prop or change it's texture color according to the results of variable computation, interpolating the animation (or colors) given between a minimum and a maximum value according to the output of a variable. The variables are the same as for the RasterPropMonitor *(see [[Defined variables]])*, though keep in mind that you can't use those that are returned as strings. A single instance of the module can drive as many elements as you like, but configuration is slightly complicated:
+This module will animate a prop or change it's texture color according to the results of variable computation, interpolating the animation (or colors, or positions, or texture offsets) given between a minimum and a maximum value according to the output of a variable. The variables are the same as for the RasterPropMonitor *(see [[Defined variables]])*, though keep in mind that you can't use those that are returned as strings. A single instance of the module can drive as many elements as you like, but configuration is slightly complicated:
 
 	MODULE 
 	{
@@ -117,6 +117,20 @@ The color shift mode will interpolate or switch between two color properties of 
 
 * **controlledTransform** -- Name of the transform that will be moved.
 * **localTranslationStart**,**localTranslationEnd** -- `<x>,<y>,<z>` Positions, that will correspond to the beginning and end of the scale respectively. Notice that the initial position of the transform is remembered, these values are relative to whatever the initial position was, and in scale based on the parent transform.
+
+#### Texture shift mode
+
+* **controlledTransform** -- Name of the transform the material on which will be affected.
+* **textureLayers** -- A comma-separated list of texture layers to affect, i.e. `_MainTex,_Emissive`.
+* **textureShiftStart**,**textureShiftEnd** -- `<x>,<y>` vectors denoting start and end positions of the texture offset.
+
+#### Texture scale mode
+
+* **controlledTransform** -- Name of the transform the material on which will be affected.
+* **textureLayers** -- A comma-separated list of texture layers to affect, i.e. `_MainTex,_Emissive`.
+* **textureScaleStart**,**textureScaleEnd** -- `<x>,<y>` vectors denoting start and end scales of the texture. 
+
+Notice that texture shift and texture scale modes will work independently of each other on the same material.
 
 #### Threshold mode
 
