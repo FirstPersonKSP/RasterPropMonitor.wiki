@@ -1,4 +1,4 @@
-### RasterPropMonitor v0.14-dev
+### RasterPropMonitor v0.14
 
 #### Bugs fixed
 * JSIHeadsUpDisplay computed pitch upside down.
