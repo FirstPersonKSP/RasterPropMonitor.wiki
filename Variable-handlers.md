@@ -49,5 +49,6 @@ The one module the whole rigmarole is about, MechJebRPMVariable comes preconfigu
 and handles the following variables:
 
 * **MECHJEBAVAILABLE** -- 1 if MechJeb is present on the system and available on the vessel. 0 if MechJeb is not present on the system. -1 if MechJeb is present on the system but not available on the vessel.
+* **PREDICTEDLANDINGERROR** -- The predicted distance from a landing target where the vessel is expected to land, according to the MechJeb landing predictor.  -1 if the current orbit does not land, or if the predictor is not enabled (either in the MJ Landing Guidance menu, or via MechJebRPMButtons ButtonEnableLandingPrediction). 
 * **DELTAV** -- Total vacuum delta v for the entire ship. Overrides the native DELTAV variable.
 * **DELTAVSTAGE** -- Total vacuum delta v for the current stage. Overrides the native DELTAVSTAGE variable.
