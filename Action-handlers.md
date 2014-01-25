@@ -29,22 +29,26 @@ To create your own action handler, you need to know these things:
 
 #### MechJebRPMButtons
 
-This module is part of MechJebRPM.dll and provides access to SmartASS functions with pairs of actionMethod/stateMethod:
+This module is part of MechJebRPM.dll and provides access to SmartASS and other functions with pairs of actionMethod/stateMethod:
 
-* **ButtonOff**/**ButtonOffState** -- OFF
-* **ButtonNode**/**ButtonNodeState** --  NODE
-* **ButtonKillRot**/**ButtonKillRotState** -- KILL ROT
-* **ButtonPrograde**/**ButtonProgradeState** -- PROGRADE
-* **ButtonRetrograde**/**ButtonRetrogradeState** -- RETROGRADE
-* **ButtonNormalPlus**/**ButtonNormalPlusState** -- NML+
-* **ButtonNormalMinus**/**ButtonNormalMinusState** -- NML-
-* **ButtonRadialPlus**/**ButtonRadialPlusState** -- RAD+
-* **ButtonRadialMinus**/**ButtonRadialMinusState** -- RAD-
-* **ButtonTargetPlus**/**ButtonTargetPlusState** -- TGT+
-* **ButtonTargetMinus**/**ButtonTargetMinusState** -- TGT-
-* **ButtonRvelPlus**/**ButtonRvelPlusState** -- RVEL+
-* **ButtonRvelMinus**/**ButtonRvelMinusState** -- RVEL-
-* **ButtonParPlus**/**ButtonParPlusState** -- PAR+
-* **ButtonParMinus**/**ButtonParMinusState** -- PAR-
-* **ButtonNodeExecute**/**ButtonNodeExecuteState** -- Node execution button. Pressing this button will execute the next maneuver node if one exists. The button is in the 'on' state while the node is being executed.
 * **ButtonAscentGuidance**/**ButtonAscentGuidanceState** -- Ascent autopilot button. Pressing this button will turn ascent autopilot on. The button is in the 'on' state while the ascent autopilot is active.
+* **ButtonEnableLandingPrediction**/**ButtonEnableLandingPredictionState** -- Enables the MechJeb Landing Guidance prediction system.  This system estimates where the vessel will land, and how far from its target that landing will be.  When Land at Target is enabled, this function is automatically engaged.  The button state is on when the prediction system is on.  To get a better idea why you might want to use this, take a look at MechJebRPMVariable.* **ButtonForceRoll**/**ButtonForceRollState** -- Enable the SmartASS Force Roll button.  The button state is on when Force Roll is active.
+* **ButtonKillRot**/**ButtonKillRotState** -- KILL ROT
+* **ButtonLandingGuidance**/**ButtonLandingGuidanceState** -- Engage the MechJeb Landing Guidance pilot.  If a valid ground target is targeted, this button acts as "Land at Target".  Otherwise, this button acts as "Land Somewhere".  The button is in the 'on' state when the landing pilot is enabled.
+* **ButtonNode**/**ButtonNodeState** --  NODE
+* **ButtonNodeExecute**/**ButtonNodeExecuteState** -- Node execution button. Pressing this button will execute the next maneuver node if one exists. The button is in the 'on' state while the node is being executed.
+* **ButtonNormalMinus**/**ButtonNormalMinusState** -- NML-
+* **ButtonNormalPlus**/**ButtonNormalPlusState** -- NML+
+* **ButtonOff**/**ButtonOffState** -- OFF
+* **ButtonParMinus**/**ButtonParMinusState** -- PAR-
+* **ButtonParPlus**/**ButtonParPlusState** -- PAR+
+* **ButtonPlotHohmannTransfer**/**ButtonPlotHohmannTransferState** -- Plot a Hohmann transfer orbit and create a maneuver node for it to the selected target (either a target in the same SoI, or another planet when orbiting a planet).  The button is in the 'on' state (and functional) when a valid target is selected, and the ship is not in a highly elliptical orbit, and neither ship nor target are in hyperbolic orbits.
+* **ButtonPrograde**/**ButtonProgradeState** -- PROGRADE
+* **ButtonRadialMinus**/**ButtonRadialMinusState** -- RAD-
+* **ButtonRadialPlus**/**ButtonRadialPlusState** -- RAD+
+* **ButtonRetrograde**/**ButtonRetrogradeState** -- RETROGRADE
+* **ButtonRvelMinus**/**ButtonRvelMinusState** -- RVEL-
+* **ButtonRvelPlus**/**ButtonRvelPlusState** -- RVEL+
+* **ButtonTargetMinus**/**ButtonTargetMinusState** -- TGT-
+* **ButtonTargetPlus**/**ButtonTargetPlusState** -- TGT+
+
