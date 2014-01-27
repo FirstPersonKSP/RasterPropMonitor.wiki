@@ -1,5 +1,12 @@
 ### RasterPropMonitor v0.15-dev
 
-* No changes yet.
+#### Bugs fixed
+
+* TARGETDISTANCEZ would be negative if the target was in front of the ship and positive if it was behind. The sign on that was flipped to get it to make more sense.
+
+#### New features
+
+* The needsElectricCharge option in JSIActionGroupSwitch is now applicable to all actions.
+* A new option in handler configuration now lets you write background and page handlers which are aware of each other.
 
 For prior changes, see [[Changes in previous versions]].
