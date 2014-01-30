@@ -228,13 +228,25 @@ A markup line is defined using a top-level config section "JSISCANSATVECTORMARK"
 
 This background handler provides an enhanced camera, allowing buttons in IVA to control not only the camera zoom, but pan as well (aiming the camera side-to-side and up-and-down).  Zoom and pan features are smooth and continuous while the associated buttons are held down.  The JSISteerableCamera can also optionally display a target icon on the screen to indicate the direction of the current target.
 
-When the homeCrosshairColor parameter is set with a non-zero alpha value, a crosshair is drawn on the screen to indicate where the "home" position of the camera is.  The home position represents the location where yaw and pitch are both zero.  This crosshair also changes in size to represent the zoom level of the camera.  The size of the crosshair is controlled by iconPixelSize.
+Multiple cameras (with different configurations) can be tied to JSISteerableCamera by listing multiple names in cameraTransform, separated by the pipe symbol '|'.  The user can then cycle between the cameras by pressing the button associated with nextCamera or prevCamera.
+
+				BACKGROUNDHANDLER
+				{
+					name = JSISteerableCamera
+					... required settings omitted...
+					cameraTransform=ExtCam1|ExtCam2
+					fovLimits=40,60|10,60
+					zoomRate=10|15
+				}
+
+In this example, the handler will use ExtCam1 and ExtCam2.  ExtCam1 will have fovLimits of 40 and 60, while ExtCam2 has limits of 10 and 60.  The zoom rates are 10 and 15, respectively.  The cameraTransform list controls configuration of multiple cameras.  If any of the other configuration parameters have longer lists (such as 4 zoom rates, but only 3 cameras configured), the extra parameters are ignored.  Configuration parameters are applied in the same order as the camera names.  If there are not enough configuration parameters, defaults will be used for the remaining cameras.
+
+When the homeCrosshairColor parameter is set with a non-zero alpha value, a crosshair is drawn on the screen to indicate where the "home" position of the camera is.  The home position represents the location where yaw and pitch are both zero.  This crosshair also changes in size to represent the zoom level of the camera.  The size of the crosshair is controlled by iconPixelSize.  If the seekHome button is hooked up, pressing it will cause the camera to automatically center the crosshair.
 
 Caveats:
 
 * Cameras mounted on a ship can clip through the surface of the ship, which looks pretty bad.  This is especially easy to see when using negative pitch values, so remember to check how things look at all of the pan extents.
 * This module makes use of global buttons.  It needs at least one to do anything interactive, and really needs at least two.
-* Unless you have six global buttons available, you will not be able to have a camera that features full movement.
 
 				BACKGROUNDHANDLER
 				{
@@ -250,12 +262,12 @@ Caveats:
 Configuration options:
 
 * **cameraTransform** -- Name of the camera transform that will be used to draw the background for the page. The reserved name `CurrentReferenceDockingPortCamera` also applies.
-* **fovLimits** -- `<maximum>,<minimum>` the maximum and minimum field-of-view for the camera, in degrees.
-* **zoomRate** -- controls how quickly the zoom transitions, in degrees-per-second.
-* **yawLimits** -- `<left>,<right>` the maximum amount the camera can pan to the left and right.  Negative values are to the left.  The left limit must be zero or less, while the right limit must be zero or more.
-* **yawRate** -- controls how quickly the camera pans from side-to-side, in degrees-per-second.
-* **pitchLimits** -- `<up>,<down>` the maximum amount the camera can pan up and down.  Negative values are down.  The down limit must be zero or less, while the up limit must be zero or more.
-* **pitchRate** -- controls how quickly the camera pans up and down, in degrees-per-second.
+* **fovLimits** -- `<maximum>,<minimum>` the maximum and minimum field-of-view for the camera, in degrees.  The default is (60, 60).
+* **zoomRate** -- controls how quickly the zoom transitions, in degrees-per-second.  The default is 0.
+* **yawLimits** -- `<left>,<right>` the maximum amount the camera can pan to the left and right.  Negative values are to the left.  The left limit must be zero or less, while the right limit must be zero or more.  The default is (0, 0).
+* **yawRate** -- controls how quickly the camera pans from side-to-side, in degrees-per-second.  The default is 0.
+* **pitchLimits** -- `<up>,<down>` the maximum amount the camera can pan up and down.  Negative values are down.  The down limit must be zero or less, while the up limit must be zero or more.  The default is (0, 0).
+* **pitchRate** -- controls how quickly the camera pans up and down, in degrees-per-second.  The default is 0.
 * **zoomIn** -- Number of the globalButton that will zoom the camera in.
 * **zoomOut** -- Number of the globalButton that will zoom the camera out.
 * **yawLeft** -- Number of the globalButton that will pan the camera left.
@@ -268,6 +280,8 @@ Configuration options:
 * **toggleTargetIcon** -- The number of the globalButton that toggles drawing the target icon.
 * **homeCrosshairColor** -- The color of a crosshair that is drawn to mark the "home" position of the camera (where yaw and pitch are both zero).
 * **flickerChance**, **flickerRange** -- Chance the camera has to randomly lose signal, defaults to zero. The syntax and rules are the same as for normal cameras.
+* **nextCamera**, **prevCamera** -- The globalButtons that will select the next camera or previous camera connected to this background handler.
+* **seekHome** -- The globalButtons ID that will cause the current camera to seek "home" (return the yaw and pitch to the default 0 setting).  It does not affect zoom (unless there's enough demand for that to reset, too).
 
 ### JSIVariableGraph
 
