@@ -32,7 +32,12 @@ To create your own action handler, you need to know these things:
 This module is part of MechJebRPM.dll and provides access to SmartASS and other functions with pairs of actionMethod/stateMethod:
 
 * **ButtonAscentGuidance**/**ButtonAscentGuidanceState** -- Ascent autopilot button. Pressing this button will turn ascent autopilot on. The button is in the 'on' state while the ascent autopilot is active.
-* **ButtonEnableLandingPrediction**/**ButtonEnableLandingPredictionState** -- Enables the MechJeb Landing Guidance prediction system.  This system estimates where the vessel will land, and how far from its target that landing will be.  When Land at Target is enabled, this function is automatically engaged.  The button state is on when the prediction system is on.  To get a better idea why you might want to use this, take a look at MechJebRPMVariable.* **ButtonForceRoll**/**ButtonForceRollState** -- Enable the SmartASS Force Roll button.  The button state is on when Force Roll is active.
+* **ButtonEnableLandingPrediction**/**ButtonEnableLandingPredictionState** -- Enables the MechJeb Landing Guidance prediction system.  This system estimates where the vessel will land, and how far from its target that landing will be.  When Land at Target is enabled, this function is automatically engaged.  The button state is on when the prediction system is on.  To get a better idea why you might want to use this, take a look at MechJebRPMVariable.
+* **ButtonForceRoll**/**ButtonForceRollState** -- Enable the SmartASS Force Roll button.  The button state is on when Force Roll is active.
+* **ButtonForceRoll0**/**ButtonForceRoll0State** -- Enables Force Roll, and sets the orientation to 0.  The button state is on when Force Roll is engaged, and the roll is set to 0.
+* **ButtonForceRoll90**/**ButtonForceRoll90State** -- Enables Force Roll, and sets the orientation to +90.  The button state is on when Force Roll is engaged, and the roll is set to +90.
+* **ButtonForceRoll180**/**ButtonForceRoll180State** -- Enables Force Roll, and sets the orientation to 180.  The button state is on when Force Roll is engaged, and the roll is set to 180.
+* **ButtonForceRoll270**/**ButtonForceRoll270State** -- Enables Force Roll, and sets the orientation to -90.  The button state is on when Force Roll is engaged, and the roll is set to -90.
 * **ButtonKillRot**/**ButtonKillRotState** -- KILL ROT
 * **ButtonLandingGuidance**/**ButtonLandingGuidanceState** -- Engage the MechJeb Landing Guidance pilot.  If a valid ground target is targeted, this button acts as "Land at Target".  Otherwise, this button acts as "Land Somewhere".  The button is in the 'on' state when the landing pilot is enabled.
 * **ButtonNode**/**ButtonNodeState** --  NODE
@@ -46,6 +51,7 @@ This module is part of MechJebRPM.dll and provides access to SmartASS and other 
 * **ButtonPrograde**/**ButtonProgradeState** -- PROGRADE
 * **ButtonRadialMinus**/**ButtonRadialMinusState** -- RAD-
 * **ButtonRadialPlus**/**ButtonRadialPlusState** -- RAD+
+* **ButtonRendezvousAutopilot**/**ButtonRendezvousAutopilotState** -- Engages the Rendezvous Autopilot.  The ship must be targeting a docking port for this mode to activate.  The button is "on" when the autopilot is engaged.
 * **ButtonRetrograde**/**ButtonRetrogradeState** -- RETROGRADE
 * **ButtonRvelMinus**/**ButtonRvelMinusState** -- RVEL-
 * **ButtonRvelPlus**/**ButtonRvelPlusState** -- RVEL+
