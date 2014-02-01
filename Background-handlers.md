@@ -47,6 +47,8 @@ Configuration Options:
 * **headingBar** -- The name of the texture to use for rendering the HUD's horizontal heading strip.  If omitted, no heading strip is drawn.
 * **headingBarPosition** -- `<xPosition>, <yPosition>, <width>, <height>` the X and Y coordinates (measured where from the top-left corner of the display) and the width and height of the heading bar, all measured in pixels.
 * **headingBarWidth** -- The portion of the heading bar texture, in texels, that will be visible within the aforementioned rectangle. 
+* **progradeColor** -- The color of the prograde icon used to show slip and angle-of-attack on the heading bar and the pitch ladder, respectively.  Defaults to (214, 250, 0, 255).
+* **iconPixelSize** -- The size of the prograde icon, in pixels.  Defaults to 64.
 
 Vertical Bar Gauges: There are two vertical bar gauges.  The variables listed below control the first gauge.  Gauge 2's configuration values have a '2' instead of '1' (ie "vertBar2Texture").
 * **vertBar1Texture** -- The name of the texture to use for rendering a vertical bar gauge on the HUD.
