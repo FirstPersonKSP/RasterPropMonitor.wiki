@@ -8,6 +8,7 @@
 
 * The needsElectricCharge option in JSIActionGroupSwitch is now applicable to all actions.
 * A new option in handler configuration now lets you write background and page handlers which are aware of each other.
+* By popular request, most of the informational logging can be turned off.
 * JSIOrbitDisplay now makes better decisions on what to display, making it more useful.
 * JSIOrbitDisplay will now draw the orbits and positions of all celestial bodies orbiting the body that the vessel is orbiting (for instance, the Mun and Minmus when the ship orbits Kerbin).
 * JSISteerableCamera supports multiple cameras (selected with the new nextCamera and prevCamera config parameters).  JSISteerableCamera now also has a seekHome config parameter.  When the button associated with this parameter is pressed, the currently-displayed camera returns to its initial position (pitch and yaw are set to 0).
