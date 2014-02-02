@@ -133,10 +133,13 @@ There are certain things you need to remember:
 
 ### RasterPropMonitorComputer configuration.
 
-RasterPropMonitorComputer has the important job to compute things for all the modules of this package, as well as to store persistence data for InternalModules, which normally can't do it on their own. This is a **PartModule**. You want to add this module to the capsule that will be hosting the various InternalModules supplied by this package. They will still work if you don't, but certain things will not persist when they would otherwise, and things like AGMEMO variables will not work. There are no parameters to configure:
+RasterPropMonitorComputer has the important job to compute things for all the modules of this package, as well as to store persistence data for InternalModules, which normally can't do it on their own. This is a **PartModule**. You want to add this module to the capsule that will be hosting the various InternalModules supplied by this package. They will still work if you don't, but certain things will not persist when they would otherwise, and things like AGMEMO variables will not work.
 
     MODULE
     {
         name = RasterPropMonitorComputer
     }
 
+There is one optional parameter to configure:
+
+* **debugLogging** -- Defaults to 'true'. If this parameter is false, most of informational logging of what happens to RasterPropMonitor components is turned off for any parts anywhere that use them. Please do not publish configurations with this flag set to 'true', there's a difference between log spam *(endless repetitions of the same log message)* and extensive logging.
