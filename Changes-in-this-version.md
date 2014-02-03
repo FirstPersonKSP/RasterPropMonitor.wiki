@@ -12,7 +12,7 @@
 * JSIOrbitDisplay now makes better decisions on what to display, making it more useful.
 * JSIOrbitDisplay will now draw the orbits and positions of all celestial bodies orbiting the body that the vessel is orbiting (for instance, the Mun and Minmus when the ship orbits Kerbin).
 * JSISteerableCamera supports multiple cameras (selected with the new nextCamera and prevCamera config parameters).  JSISteerableCamera now also has a seekHome config parameter.  When the button associated with this parameter is pressed, the currently-displayed camera returns to its initial position (pitch and yaw are set to 0).
-* MechJebRPM new buttons: Rendezvous Autopilot, Force Roll 0, Force Roll +90, Force Roll 180, and Force Roll -90.  Landing Guidance (Land at Target / Land Somewhere) and Rendezvous Autopilot are both in the MJRPM page handler.
+* MechJebRPM new buttons: Force Roll 0, Force Roll +90, Force Roll 180, and Force Roll -90.  Landing Guidance (Land at Target / Land Somewhere) and Docking Autopilot are both in the MJRPM page handler.  A Rendezvous Autopilot button exists, but it requires a MechJeb update to function.
 * JSIHeadsUpDisplay now displays a prograde icon on the heading bar and the pitch ladder to represent slip and angle-of-attack.
 
 For prior changes, see [[Changes in previous versions]].
