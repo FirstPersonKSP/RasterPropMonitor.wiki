@@ -27,6 +27,13 @@ To create your own action handler, you need to know these things:
 
 ### Builtin action handlers
 
+#### JSIInternalRPMButtons
+
+This module is part of the core RPM DLL.  It provides access to some functionality that can be implemented without using external plugins.
+
+* **ButtonClearNodes**/**ButtonClearNodesState** -- Clears all maneuver nodes on the current vessel.  The button is 'on' when there is at least one valid maneuver node.
+* **ButtonClearTarget**/**ButtonClearTargetState** -- Clears the current target.  The button is 'on' when there is a valid target.
+
 #### MechJebRPMButtons
 
 This module is part of MechJebRPM.dll and provides access to SmartASS and other functions with pairs of actionMethod/stateMethod:
