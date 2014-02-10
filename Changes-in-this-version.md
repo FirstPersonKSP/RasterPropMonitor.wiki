@@ -3,6 +3,7 @@
 #### Bugs fixed
 
 * TARGETDISTANCEZ would be negative if the target was in front of the ship and positive if it was behind. The sign on that was flipped to get it to make more sense.
+* Looping alarm sounds did not actually work.
 
 #### New features
 
