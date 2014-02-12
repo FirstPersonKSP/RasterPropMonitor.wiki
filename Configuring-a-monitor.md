@@ -58,6 +58,7 @@ Parameters within the PAGE block are:
 * **localMargins** -- `<left>,<top>,<right>,<bottom>` -- Margins for page text, in rows/columns of characters, rather than pixels, local for this page only. Most important when you need extra screen space for something else, but are using a page handler. Some page handlers may not observe the right margin directly and will need extra configuration.
 * **defaultFontNumber** -- Default font for this particular page only. A number, with 0 being the global default font.
 * **defaultFontTint** -- Default font color for this particular page only.
+* **textOverlay** -- This option can be either straight text or a text file like a page definition. This text is printed on a separate layer *after* all normal text is printed, but *before* graphical overlays are applied. Variables **do not** work in this text, tags **do work**. This option exists to add static button hints to your page handler pages as appropriate.
 
 A monitor needs to have at least one page. There is no hard limit to the number of pages. If there is  neither any text nor a background in the page block, the screen will be blanked when this page is selected.
 
