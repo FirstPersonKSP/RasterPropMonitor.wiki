@@ -10,6 +10,7 @@
 * The needsElectricCharge option in JSIActionGroupSwitch is now applicable to all actions.
 * A new option in handler configuration now lets you write background and page handlers which are aware of each other.
 * textOverlay option in page definition can now overlay a static text print over other sources of text, like a page handler, allowing you to make button hints on screen with text.
+* By popular request, you can now disable taking the screenshots of individual monitors by setting *doScreenshots* option in their configuration to false.
 * By popular request, most of the informational logging can be turned off.
 * JSIOrbitDisplay now makes better decisions on what to display, making it more useful.
 * JSIOrbitDisplay will now draw the orbits and positions of all celestial bodies orbiting the body that the vessel is orbiting (for instance, the Mun and Minmus when the ship orbits Kerbin).
