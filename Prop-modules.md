@@ -118,6 +118,11 @@ The color shift mode will interpolate or switch between two color properties of 
 * **controlledTransform** -- Name of the transform that will be moved.
 * **localTranslationStart**,**localTranslationEnd** -- `<x>,<y>,<z>` Positions, that will correspond to the beginning and end of the scale respectively. Notice that the initial position of the transform is remembered, these values are relative to whatever the initial position was, and in scale based on the parent transform.
 
+#### Scale mode
+
+* **controlledTransform** -- Name of the transform that will be scaled.
+* **localScaleStart**,**localScaleEnd** -- `<x>,<y>,<z>` Scales, per axis, that will correspond to the beginning and end of the scale respectively. Notice that the initial scale of the transform is remembered, these values are relative to whatever the initial scale was, and it is also relative to the parent transform.
+
 #### Texture shift mode
 
 * **controlledTransform** -- Name of the transform the material on which will be affected.
