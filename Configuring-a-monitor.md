@@ -24,6 +24,7 @@ There's one more module you will need, **RasterPropMonitorComputer**. Notice tha
 * **defaultFontTint** -- Optional. An RGBA color, this tint will be applied to the font when printing unless colortags change it. A normal non-transparent white is the default, if you, e.g. want a transparent font, you can make it something like 255,255,255,128.
 * **noSignalTextureURL** -- Optional. If the page is supposed to display a camera view but can't, because the camera is missing or destroyed, the texture referenced by this URL will be displayed instead.
 * **doScreenshots** -- Optional, defaults to true. If this option is true, whenever you take a screenshot while IVA, screenshot of this monitor's screen will also be saved. If it's false, that won't happen.
+* **oneshot** -- Boolean, defaults to false. For a deeper discussion of what it does, see the "Oneshot mode" section below.
 
 Multiple screens in the same IVA will share their computing modules, but this also means that the lowest refreshTextRate and refreshDataRate among all those given will be used when computing variables. refreshDrawRate remains individual per monitor.
 
@@ -132,6 +133,22 @@ There are certain things you need to remember:
 * Both pages involved in a redirect must have a name for this to work.
 * 'pageA' in the above example is not the name of a *button* -- it is the name of a *page*. I.e. if you want to recycle a button that is otherwise assigned to two different pages, you will need to add a redirect entry for both of them.
 * There's no chaining of redirects. I.e. if 'pageA' redirects to 'pageB', and 'pageB' redirects to 'pageC', pressing the button for 'pageA' will not activate 'pageC'.
+
+#### Oneshot mode
+
+At times, you might want to make a printed label that depends on a variable, but auxiliary modules like JSIVariableLabel and friends are unsuitable for one reason or another. In this case, you can create a monitor and put it in oneshot mode:
+
+    ....
+    oneshot = true
+    PAGE
+    {
+        ...
+
+A monitor in oneshot mode is completely identical to a regular monitor, but renders it's contents only once. Upon doing that, it creates a permanent texture to store the result of the render, places it where the screen was, and selfdestructs to clear memory. This will typically happen upon loading the craft and well before the player ever reaches IVA. The advantage of this approach is that you can use any fonts, tags and variables that RPM is capable of to change the output. The disadvantages, however, are pretty numerous:
+
+* Rendered textures are permanent. Once created in this manner they will not change until the IVA is instantiated again.
+* The monitor does not clean up after itself. I.e. if the pages defined for it had any buttons or instantiated any handlers, they will remain and continue to consume resources.
+* The whole activity *will* cause a memory usage spike upon loading the craft, and even though the memory will be freed almost immediately, it might still cause an out of memory crash if the user's memory is overloaded. Avoid doing lots of small labels as individual props for this reason.
 
 ### RasterPropMonitorComputer configuration.
 
