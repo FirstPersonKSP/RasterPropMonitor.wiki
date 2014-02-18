@@ -11,6 +11,7 @@ To work, the module requires the camera object to have a named transform, which 
 * **maximum** -- Maximum camera ID the user will be permitted, defaults to 8.
 * **rotateCamera** -- Additional rotation vector to be applied to the child transform after it's position and rotation are slaved to that of the parent transform, around X,Y,Z, in degrees. Unity rotates them in reverse order, so remember that first rotation around Z will be applied, then around Y. Using this is only recommended if you have no other option and are forced to use a model that you can't edit for whatever reason -- it is always better to just correctly orient the parent transform if you can.
 * **translateCamera** -- Additional offset vector to be applied to the child transform. Note that it is applied in the local scale, so may need quite a bit of tuning to get right.
+* **showRay** -- Boolean, defaults to true. If it is false, the visibility cone will not be turned on automatically when the camera is picked up.
 
 The generated camera names will have the form *\<cameraIDPrefix>\<number>*, camera numbering starts with 1, so on the first launch of the vessel the camera will by default be named "ExtCam1" and allow switching all the way up to "ExtCam8". You probably want to have your own name prefix.
 
