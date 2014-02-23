@@ -31,8 +31,10 @@ To create your own action handler, you need to know these things:
 
 This module is part of the core RPM DLL.  It provides access to some functionality that can be implemented without using external plugins.
 
+* **ButtonActivateReserves**/**ButtonActivateReservesState** -- Turns on all resources that were disabled by the player (for instance, by right-clicking on a monopropellant tank, and clicking on the small icon next to the tank's capacity to prevent it from being used).  The button is 'on' when there is at least one resource whose flow was disabled.
 * **ButtonClearNodes**/**ButtonClearNodesState** -- Clears all maneuver nodes on the current vessel.  The button is 'on' when there is at least one valid maneuver node.
 * **ButtonClearTarget**/**ButtonClearTargetState** -- Clears the current target.  The button is 'on' when there is a valid target.
+* **ButtonEnableEngines**/**ButtonEnableEnginesState** -- Turns on all engines on the current stage, the same as right-clicking each engine and selecting "Activate".  When engines are on, the button turns off all engines on any stage that have been activated and can be turned off (SRBs, for instance, are not affected).
 
 #### MechJebRPMButtons
 
