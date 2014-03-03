@@ -4,6 +4,8 @@
 
 * TARGETDISTANCEZ would be negative if the target was in front of the ship and positive if it was behind. The sign on that was flipped to get it to make more sense.
 * Looping alarm sounds did not actually work.
+* STAGEREADY accounts for manual stage locking/disabling.
+* JSIActionGroupSwitch's "stage" feature likewise checks to see if staging is locked.
 
 #### New features
 
@@ -19,5 +21,6 @@
 * JSISteerableCamera supports multiple cameras (selected with the new nextCamera and prevCamera config parameters).  JSISteerableCamera now also has a seekHome config parameter.  When the button associated with this parameter is pressed, the currently-displayed camera returns to its initial position (pitch and yaw are set to 0).
 * MechJebRPM new buttons: Force Roll 0, Force Roll +90, Force Roll 180, and Force Roll -90.  Landing Guidance (Land at Target / Land Somewhere) and Docking Autopilot are both in the MJRPM page handler.  A Rendezvous Autopilot button exists, but it requires a MechJeb update to function.
 * JSIHeadsUpDisplay now displays a prograde icon on the heading bar and the pitch ladder to represent slip and angle-of-attack.
+* Stage locking can now be done using RPM with JSIInternalRPMButtons.ButtonStageLock().
 
 For prior changes, see [[Changes in previous versions]].
