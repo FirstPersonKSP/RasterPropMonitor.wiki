@@ -35,6 +35,8 @@ This module is part of the core RPM DLL.  It provides access to some functionali
 * **ButtonClearNodes**/**ButtonClearNodesState** -- Clears all maneuver nodes on the current vessel.  The button is 'on' when there is at least one valid maneuver node.
 * **ButtonClearTarget**/**ButtonClearTargetState** -- Clears the current target.  The button is 'on' when there is a valid target.
 * **ButtonEnableEngines**/**ButtonEnableEnginesState** -- Turns on all engines on the current stage, the same as right-clicking each engine and selecting "Activate".  When engines are on, the button turns off all engines on any stage that have been activated and can be turned off (SRBs, for instance, are not affected).
+* **ButtonSpeedMode**/**ButtonSpeedModeState** -- Toggles the speed mode between orbital, surface, and target.  The button is 'on' at all times.
+* **ButtonStageLock**/**ButtonStageLockState** -- Toggles stage locking (preventing staging), the same as alt-L.  The button is 'on' when staging is locked, and off otherwise.
 
 #### MechJebRPMButtons
 
