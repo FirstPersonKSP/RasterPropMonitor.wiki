@@ -22,5 +22,6 @@
 * MechJebRPM new buttons: Force Roll 0, Force Roll +90, Force Roll 180, and Force Roll -90.  Landing Guidance (Land at Target / Land Somewhere) and Docking Autopilot are both in the MJRPM page handler.  A Rendezvous Autopilot button exists, but it requires a MechJeb update to function.
 * JSIHeadsUpDisplay now displays a prograde icon on the heading bar and the pitch ladder to represent slip and angle-of-attack.
 * Stage locking can now be done using RPM with JSIInternalRPMButtons.ButtonStageLock().
+* And the speed display mode (ORB / SRF / TGT) can be changed with JSIInternalRPMButtons.ButtonSpeedMode().
 
 For prior changes, see [[Changes in previous versions]].
