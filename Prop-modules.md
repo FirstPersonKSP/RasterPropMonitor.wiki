@@ -163,6 +163,39 @@ For example, this will create an animated "low fuel" alarm light that will engag
 	}
 
 
+### JSIOdometer
+
+This module mimics the behavior of analog numeric displays (such as that found in older automobiles).  It can be configured to operate in two modes, linear and SI.  In linear mode, the odometer will show an 8 digit numeric value (plus an optional sign), while in SI mode, it will display a six digit number, plus a sign and the SI prefix.  Furthermore, this module can be linked to a JSIActionGroupSwitch by using a shared perPodPersistenceName.  When it is linked to an action group switch, the odometer can switch between displaying two different variables (for instance, to switch between altitude ASL and radar altitude).  The display is a single row of nine characters.
+
+When in linear mode, the odometer will show only the 8 least significant digits, so 100,000,000 will look like "00000000".  When in SI mode, values of less than 0.001 (1 milli-whatever) will appear as zero.  Values in excess of 999.999G will be displayed incorrectly (1,000,000,000,000 will appear as 000.000G).
+
+#### Prop and Texture Requirements
+
+The JSIOdometer's screenTransform has the same requirements as a full RasterPropMonitor display.  Any prop that can be used for a RasterPropMonitor can be used for a JSIOdometer (although you will want to rescale the prop to make it a 4:1 or 4.5:1 aspect ratio).
+
+All JSIOdometer configurations require a digitTexture.  This is a simple texture arranged in a vertical strip that contains the digits 9 through 0 (9 on the top, 0 on the bottom).
+
+All JSIOdometer configurations using SI mode, and any JSIOdometer that wishes to display a variable's sign (+ or -) must include a characterTexture.  This texture should contain eight characters arranged vertically.  From top to bottom, these are '+' (or blank, if you do not want a sign to display for positive values), ' ' (a blank for neither positive nor negative), '-' (for negative values), 'G' (for the giga- prefix), 'M' (for the mega- prefix), 'k' (for the kilo- prefix), ' ' (for no prefix), and 'm' (for the milli- prefix).
+
+In SI mode, the odometer does not display a decimal point.  It skips that location, leaving it blank.  To display a decimal point, use an overlayTexture.
+
+* **screenTransform** -- The name of the transform that will be used to display the odometer.
+* **textureLayerID** -- The texture layer that will be replaced with the odometer's render texture.  Defaults to "\_MainTex".
+* **screenPixelWidth**, **screenPixelHeight** -- Just like with a RasterPropMonitor, the width and height of the area that the odometer will draw to.
+* **refreshDrawRate** -- How frequently the odometer updates itself, in frames rendered.  The default is 6.
+* **variable** -- The variable whose value the odometer displays.
+* **altVariable** -- Optional.  When perPodPersistenceName is defined, and its value is "true", the odometer displays this value, instead.
+* **perPodPersistenceName** -- Optional. When defined, this value controls displaying the altVariable instead of the regular variable.  Remember to define a prop with a JSIActionGroupSwitch configured to the same name to allow changing the setting.
+* **digitTexture** -- The texture that contains the numeric digits displayed by the odometer.
+* **characterTexture** -- The texture that contains the sign and prefix characters displayed by the odometer.
+* **overlayTexture** -- An optional texture that is drawn on the screenTransform after the odometer has rendered.
+* **characterSize** -- This size, in pixels, that each digit occupies on the screenTransform.
+* **displayPosition** -- The location on the screenTransform where the odometer will start drawing.
+* **backgroundColor** -- The color used to clear the screenTransform before drawing the odometer characters.
+* **useSIscaling** -- A Boolean.  When true, the variable (and altVariable) is converted to an SI format (similar to what the SIP format string does).  When false (the default), the variable is not converted to SI format.
+* **odometerRotationScaling** -- Controls how quickly the digits rotate when changing.  The default of 10 makes for quick snaps.  Smaller numbers make the digits roll slower.
+
+
 ### JSIVariableLabel
 
 This module is appropriate to use when you need to display a variable somewhere, but a full RasterPropMonitor is overkill. It permits you to use all the variable processing features of RasterPropMonitor while displaying the text the same way the stock InternalSpeed module does it. The inherent drawback of the method is that you can only use the same font that InternalSpeed does, you can't supply your own. On the plus side, it's nowhere as resource intensive as a full RPM. Configuration:
