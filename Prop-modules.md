@@ -175,9 +175,11 @@ The JSIOdometer's screenTransform has the same requirements as a full RasterProp
 
 All JSIOdometer configurations require a digitTexture.  This is a simple texture arranged in a vertical strip that contains the digits 9 through 0 (9 on the top, 0 on the bottom).
 
-All JSIOdometer configurations using SI mode, and any JSIOdometer that wishes to display a variable's sign (+ or -) must include a characterTexture.  This texture should contain eight characters arranged vertically.  From top to bottom, these are '+' (or blank, if you do not want a sign to display for positive values), ' ' (a blank for neither positive nor negative), '-' (for negative values), 'G' (for the giga- prefix), 'M' (for the mega- prefix), 'k' (for the kilo- prefix), ' ' (for no prefix), and 'm' (for the milli- prefix).
+All JSIOdometer configurations using SI mode, and a linear JSIOdometer that wishes to display a variable's sign (+ or -) must include a characterTexture.  This texture should contain eight characters arranged vertically.  From top to bottom, these are '+' (or blank, if you do not want a sign to display for positive values), ' ' (a blank for neither positive nor negative), '-' (for negative values), 'G' (for the giga- prefix), 'M' (for the mega- prefix), 'k' (for the kilo- prefix), ' ' (for no prefix), and 'm' (for the milli- prefix).
 
-In SI mode, the odometer does not display a decimal point.  It skips that location, leaving it blank.  To display a decimal point, use an overlayTexture.
+In SI mode, the odometer does not display a decimal point.  It skips that location, leaving it blank.  To display a decimal point, use an overlayTexture that has the decimal.
+
+In TIME mode, the odometer does not display the colon characters (':').  Those places are left blank, so an overlayTexture must be used if a colon is desired.  In time mode, there is no sign (negative times will appear positive).
 
 * **screenTransform** -- The name of the transform that will be used to display the odometer.
 * **textureLayerID** -- The texture layer that will be replaced with the odometer's render texture.  Defaults to "\_MainTex".
@@ -192,7 +194,7 @@ In SI mode, the odometer does not display a decimal point.  It skips that locati
 * **characterSize** -- This size, in pixels, that each digit occupies on the screenTransform.
 * **displayPosition** -- The location on the screenTransform where the odometer will start drawing.
 * **backgroundColor** -- The color used to clear the screenTransform before drawing the odometer characters.
-* **useSIscaling** -- A Boolean.  When true, the variable (and altVariable) is converted to an SI format (similar to what the SIP format string does).  When false (the default), the variable is not converted to SI format.
+* **odometerMode** -- One of the following: `LINEAR`, which will display an eight-digit signed integer (eg, `+12345678`); `SI`, which will display a six-digit value using SI formatting (eg, `+002.345k`); or `TIME_HHHMMSS`, which displays the value as a time with 3 digits for hours, plus minutes and seconds.
 * **odometerRotationScaling** -- Controls how quickly the digits rotate when changing.  The default of 10 makes for quick snaps.  Smaller numbers make the digits roll slower.
 
 
