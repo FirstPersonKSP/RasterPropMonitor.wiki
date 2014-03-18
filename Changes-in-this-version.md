@@ -6,6 +6,7 @@
 * Looping alarm sounds did not actually work.
 * STAGEREADY accounts for manual stage locking/disabling.
 * JSIActionGroupSwitch's "stage" feature likewise checks to see if staging is locked.
+* Fixed a bug where showing JSIOrbitalDisplay and JSIHUD at the same time would show incorrect colors for the HUD textures.
 
 #### New features
 
