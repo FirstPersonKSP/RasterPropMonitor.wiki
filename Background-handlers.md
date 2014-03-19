@@ -47,6 +47,7 @@ Configuration Options:
 * **headingBar** -- The name of the texture to use for rendering the HUD's horizontal heading strip.  If omitted, no heading strip is drawn.
 * **headingBarPosition** -- `<xPosition>, <yPosition>, <width>, <height>` the X and Y coordinates (measured where from the top-left corner of the display) and the width and height of the heading bar, all measured in pixels.
 * **headingBarWidth** -- The portion of the heading bar texture, in texels, that will be visible within the aforementioned rectangle. 
+* **showHeadingBarPrograde** -- Indicates whether a prograde icon is displayed in the heading strip (as a proxy for a slip indicator).  Defaults to true.
 * **progradeColor** -- The color of the prograde icon used to show slip and angle-of-attack on the heading bar and the pitch ladder, respectively.  Defaults to (214, 250, 0, 255).
 * **iconPixelSize** -- The size of the prograde icon, in pixels.  Defaults to 64.
 
