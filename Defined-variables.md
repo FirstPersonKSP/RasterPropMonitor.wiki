@@ -102,6 +102,9 @@ None of these parameters know anything about vectors and orientations, mind.
 * **ENCOUNTEREXISTS** -- Whether the current orbit results in an encounter. 0 if it doesn't, 1 if it results in a SOI change inward (i.e. to a moon), and -1 if it results in a SOI change outward (i.e. an escape).
 * **ENCOUNTERTIME** -- Time until the encounter in seconds if one exists, NaN otherwise.
 * **ENCOUNTERBODY** -- Name of the celestial body that the encounter will be with, or the one to the SOI of which the ship will escape if that is an escape. An empty string otherwise.
+* **NEXTAPSIS** -- The altitude of the next apsis in the current orbit, in meters.
+* **TIMETONEXTAPSIS** -- The time to the next apsis in the current orbit, in seconds.
+* **NEXTAPSISTYPE** -- Returns -1 for periapsis, 1 for apoapsis, or 0 if neither (such as when landed, or in a hyperbolic orbit after the periapsis).
 
 ## Time
 
