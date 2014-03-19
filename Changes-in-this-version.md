@@ -7,6 +7,8 @@
 * STAGEREADY accounts for manual stage locking/disabling.
 * JSIActionGroupSwitch's "stage" feature likewise checks to see if staging is locked.
 * Fixed a bug where showing JSIOrbitalDisplay and JSIHUD at the same time would show incorrect colors for the HUD textures.
+* Fixed a bug where the prograde icon in the JSIHeadsUpDisplay pitch ladder was drawn upside down.
+* Fixed a bug where the prograde icons in JSIHUD were invisible if drawn on a transparent prop (like a HUD).
 
 #### New features
 
@@ -24,5 +26,7 @@
 * JSIHeadsUpDisplay now displays a prograde icon on the heading bar and the pitch ladder to represent slip and angle-of-attack.
 * Stage locking can now be done using RPM with JSIInternalRPMButtons.ButtonStageLock().
 * And the speed display mode (ORB / SRF / TGT) can be changed with JSIInternalRPMButtons.ButtonSpeedMode().
+* The prograde icon in the JSIHeadsUpDisplay heading strip can be suppressed with `showHeadingBarPrograde = false`.
+* Added NEXTAPSIS, TIMETONEXTAPSIS, and NEXTAPSISTYPE variables.
 
 For prior changes, see [[Changes in previous versions]].
