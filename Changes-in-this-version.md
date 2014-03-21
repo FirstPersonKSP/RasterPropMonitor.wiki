@@ -28,5 +28,6 @@
 * And the speed display mode (ORB / SRF / TGT) can be changed with JSIInternalRPMButtons.ButtonSpeedMode().
 * The prograde icon in the JSIHeadsUpDisplay heading strip can be suppressed with `showHeadingBarPrograde = false`.
 * Added NEXTAPSIS, TIMETONEXTAPSIS, and NEXTAPSISTYPE variables.
+* Added JSIOdometer, which emulates a mechanical odometer to display numerical values in either raw numeric format (8 digits + sign), SI format (3.3 precision plus an SI prefix), or HHH:MM:SS time format.
 
 For prior changes, see [[Changes in previous versions]].
