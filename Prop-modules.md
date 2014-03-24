@@ -145,6 +145,7 @@ Threshold mode works regardless of which actuation method you choose, and is ini
 * **flashingDelay** -- In seconds. If this parameter is present, if the threshold condition is satisfied, the animation (or color) will flip between states continuously, spending only *flashingDelay* seconds in each state.
 * **alarmSound** -- A sound URL. If present, this sound will start playing when the threshold is entered.
 * **alarmSoundVolume** -- Sound volume. Defaults to 0.5.
+* **alarmMustPlayOnce** -- A boolean, defaults to false. If true, the alarm sound must finish playing and cannot be interrupted by the threshold condition disappearing.
 * **alarmSoundLooping** -- A boolean. True if the alarm should loop when it's triggered. Defaults to false.
 * **alarmShutdownButton** -- The name of a collider clicking which with a mouse will stop the sound alarm. Stopping the sound will have no effect on the state of the animation. If the variable isn't present, there will be no way to stop the alarm.
 
