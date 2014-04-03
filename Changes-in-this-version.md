@@ -9,6 +9,9 @@
 * Fixed a bug where showing JSIOrbitalDisplay and JSIHUD at the same time would show incorrect colors for the HUD textures.
 * Fixed a bug where the prograde icon in the JSIHeadsUpDisplay pitch ladder was drawn upside down.
 * Fixed a bug where the prograde icons in JSIHUD were invisible if drawn on a transparent prop (like a HUD).
+* Time formatter now observes the KERBIN_TIME system settings. If the system says your day is 6 hours long and year is 426 days long, so will your monitors.
+* Courtesy of angavrilov, closest approach calculations now correctly work with landed vessels.
+* Courtesy of angavrilov, SCANsatRPM now correctly plots post-node trajectory.
 
 #### New features
 
