@@ -77,7 +77,9 @@ All other characters will be passed unaltered. Example usage:
 
 #### Time formatting
 
-Kerbals have some special needs regarding the display of time -- for example, it makes no sense whatsoever to speak of Kerbal months. To fit those special needs, the KDT formatter was introduced. Notice that all of this refers to a "year" that is 365 days long, a "day" that is 24 hours long, etc -- actual orbital and rotational periods of Kerbin are not used for Kerbal calendar anywhere in the game, and the real Kerbin year is just over 100 calendar days long.
+Kerbals have some special needs regarding the display of time -- for example, it makes no sense whatsoever to speak of Kerbal months. To fit those special needs, the KDT formatter was introduced.
+
+The length of the year and day observes game settings -- If your game settings are set to observe true Kerbin rotational time, a 'day' is 6 hours long and a 'year' is 426 days long. If they aren't, a 'year' is 365 days long and a 'day' is 6 hours long.
 
 * **KDT** -- format prefix
 * **+** -- Replaced by a plus sign if the time span is positive and a minus sign if the time span is negative.
