@@ -2,6 +2,7 @@
 
 #### Bugs fixed
 
+* Variables that have been deprecated and undocumented since version 0.10 have been completely removed.
 * TARGETDISTANCEZ would be negative if the target was in front of the ship and positive if it was behind. The sign on that was flipped to get it to make more sense.
 * Looping alarm sounds did not actually work.
 * STAGEREADY accounts for manual stage locking/disabling.
@@ -15,7 +16,7 @@
 
 #### New features
 
-* The new grappling claws had cameras installed in them, available just as docking port cameras are, and are otherwise supported in the targeting menu. ISCLAWREFERENCE variable tells you if the current reference point is a claw.
+* The new grappling claws had cameras installed in them, available just as docking port cameras are, and are otherwise supported in the targeting menu. ISCLAWREFERENCE variable tells you if the current reference point is a claw, ISREMOTEREFERENCE tells you if the current reference port is not a pod.
 * The needsElectricCharge option in JSIActionGroupSwitch is now applicable to all actions.
 * A new option in handler configuration now lets you write background and page handlers which are aware of each other.
 * textOverlay option in page definition can now overlay a static text print over other sources of text, like a page handler, allowing you to make button hints on screen with text.
