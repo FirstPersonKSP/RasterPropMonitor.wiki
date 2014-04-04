@@ -15,6 +15,7 @@
 
 #### New features
 
+* The new grappling claws had cameras installed in them, available just as docking port cameras are, and are otherwise supported in the targeting menu. ISCLAWREFERENCE variable tells you if the current reference point is a claw.
 * The needsElectricCharge option in JSIActionGroupSwitch is now applicable to all actions.
 * A new option in handler configuration now lets you write background and page handlers which are aware of each other.
 * textOverlay option in page definition can now overlay a static text print over other sources of text, like a page handler, allowing you to make button hints on screen with text.
