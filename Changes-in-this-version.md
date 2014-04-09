@@ -16,7 +16,7 @@
 
 #### New features
 
-* The new grappling claws had cameras installed in them, available just as docking port cameras are, and are otherwise supported in the targeting menu. ISCLAWREFERENCE variable tells you if the current reference point is a claw, ISREMOTEREFERENCE tells you if the current reference port is not a pod.
+* The new grappling claws had cameras installed in them, available just as docking port cameras are, and are otherwise supported in the targeting menu. ISCLAWREFERENCE variable tells you if the current reference point is a claw, ISREMOTEREFERENCE tells you if the current reference port is not a pod. Unfortunately, cameras are embedded too deeply in the claw structure at the moment...
 * The Target Menu can now select asteroids that are being tracked under the Space Objects menu item.
 * The needsElectricCharge option in JSIActionGroupSwitch is now applicable to all actions.
 * A new option in handler configuration now lets you write background and page handlers which are aware of each other.
