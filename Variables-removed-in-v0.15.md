@@ -1,4 +1,4 @@
-Version 0.10 deprecates a number of variables that previously returned pre-formatted strings, due to the availability of new custom formatters. The following is a list of all variables and their suggested replacements -- that is what the deprecated variables are actually doing right now and will keep doing until they are removed:
+Version 0.10 deprecated and version 0.15 completely removed a number of variables that previously returned pre-formatted strings, due to the availability of new custom formatters since version 0.10. The following is a list of all those variables and their suggested formatter string replacements:
 
 * LONGITUDE_DMS -> LONGITUDE {0:DMSd+ mm+ ss+ E}
 * LATITUDE_DMS -> LATITUDE {0:DMSd+ mm+ ss+ N}
