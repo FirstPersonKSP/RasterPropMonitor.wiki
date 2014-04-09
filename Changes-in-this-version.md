@@ -1,5 +1,10 @@
 ### RasterPropMonitor v0.15-dev
 
+#### Known issues in this version
+
+* There is still no way to arm and disarm the grappling claw from IVA.
+* Cameras in grappling claws are embedded inside the claw structure.
+
 #### Bugs fixed
 
 * Variables that have been deprecated and undocumented since version 0.10 have been completely removed.
