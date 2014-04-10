@@ -2,7 +2,7 @@
 
 #### Known issues in this version
 
-* There is still no way to arm and disarm the grappling claw from IVA.
+* There is still no way to arm and disarm the grappling claw from IVA. There will be in the future, but in the meantime you can use action group buttons.
 * Cameras in grappling claws can display the insides of the objects they grapple.
 
 #### Bugs fixed
