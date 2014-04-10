@@ -2,8 +2,7 @@
 
 #### Known issues in this version
 
-* There is still no way to arm and disarm the grappling claw from IVA. There will be in the future, but in the meantime you can use action group buttons.
-* Cameras in grappling claws can display the insides of the objects they grapple.
+* There is still no way to arm and disarm the grappling claw from IVA, even though you can release it from the targeting menu just like a docking port. There will be in the future, but in the meantime you can use action group buttons.
 
 #### Bugs fixed
 
@@ -23,7 +22,7 @@
 #### New features
 
 * The new grappling claws had cameras installed in them, available just as docking port cameras are, and are otherwise supported in the targeting menu. ISCLAWREFERENCE variable tells you if the current reference point is a claw, ISREMOTEREFERENCE tells you if the current reference port is not a pod.
-* Claws can be disengaged from the targeting menu just like docking ports. They can't be armed or otherwise controlled from the menu just yet.
+* Claws can be disengaged from the targeting menu just like docking ports.
 * The Target Menu can now select asteroids that are being tracked under the Space Objects menu item.
 * The needsElectricCharge option in JSIActionGroupSwitch is now applicable to all actions.
 * A new option in handler configuration now lets you write background and page handlers which are aware of each other.
