@@ -9,6 +9,7 @@
 
 * Variables that have been deprecated and undocumented since version 0.10 have been completely removed.
 * TARGETDISTANCEZ would be negative if the target was in front of the ship and positive if it was behind. The sign on that was flipped to get it to make more sense.
+* LONGITUDETGT actually returned latitude.
 * Looping alarm sounds did not actually work.
 * STAGEREADY accounts for manual stage locking/disabling.
 * JSIActionGroupSwitch's "stage" feature likewise checks to see if staging is locked.
