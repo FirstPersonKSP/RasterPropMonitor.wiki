@@ -114,7 +114,7 @@ Configuration options:
 * **distanceColumnWidth** -- The width the distance column will be truncated to. Defaults to 8.
 * **distanceFormatString** -- Format string for the distance. Defaults to " <=0:SIP_6=>m".
 * **menuTitleFormatString** -- Menu title format string. You can't use variables in this one, but the title of the menu predefined for various menu branches will be inserted in place of {0} -- which has to be written as <=0=> because it's being loaded from a .cfg file.
-* **defaultFilter** -- The filter setting the monitors start up with, an integer bit mask. To produce one, sum up the numbers for things you want to see in the default filter:
+* **defaultFilter** -- The filter setting the monitors start up with, an integer bit mask. The default value is 15, i.e. to show ships, stations, probes and landers. To produce a new value, sum up the numbers for things you want to be enabled in the default filter:
     * 1 - Ship
     * 2 - Station
     * 4 - Probe
