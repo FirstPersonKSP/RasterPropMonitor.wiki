@@ -1,6 +1,10 @@
 ### RasterPropMonitor v0.16-dev
 
 
+#### Bugs fixed
+
+* Courtesy of John FX, the provided camera model now has a marking on it allowing you to tell where the top side is.
+
 #### New features
 
 * It is now possible to change the default filter mask for JSITargetMenu. The default has been changed to include landers.
