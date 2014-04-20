@@ -4,6 +4,7 @@
 #### Bugs fixed
 
 * Courtesy of John FX, the provided camera model now has a marking on it allowing you to tell where the top side is.
+* textOverlay option would obey localMargins, when the intent was specifically that it would not do so.
 
 #### New features
 
