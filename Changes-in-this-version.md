@@ -1,6 +1,6 @@
 ### RasterPropMonitor v0.16
 
-This is a maintenance release, released early because MechJeb's version number changed *yet again*.
+This is a maintenance release, released early because MechJeb's version number changed *yet again*. This version now requires MechJeb version 2.2.1 or a subsequent development build that still has this version number. (0.15 was compiled for 2.2.0).
 
 #### Bugs fixed
 
