@@ -1,4 +1,4 @@
-### RasterPropMonitor v0.16-dev
+### RasterPropMonitor v0.16
 
 This is a maintenance release, released early because MechJeb's version number changed *yet again*.
 
