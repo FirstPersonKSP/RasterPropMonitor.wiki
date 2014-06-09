@@ -176,7 +176,7 @@ These variables produce numeric output. If you wish to format it into degrees, m
 
 ## Resources
 
-Notice that resource quantities are rounded down to 0.01, because otherwise they never become properly zero, which hinders the neat formatting features. If your resource requires a more fine grained measurement, poke me and we'll talk about it. Every resource can be addressed as named (I.e. 'ELECTRIC') to get it's current quantity, and suffixed with a qualifier:
+Notice that resource quantities are rounded down to 0.01, because otherwise they never become properly zero, which hinders the neat formatting features. If your resource requires a more fine grained measurement, poke me and we'll talk about it. Every resource can be addressed by name (I.e. 'SYSR_ELECTRICCHARGE') to get it's current quantity, and suffixed with a qualifier:
 
 * **MAX** -- Maximum possible amount per ship.
 * **STAGEMAX** -- Maximum possible amount in current stage.
@@ -190,24 +190,11 @@ Notice that resource quantities are rounded down to 0.01, because otherwise they
 * **STAGEMASS** -- Same as mass, but for current stage only.
 * **STAGEMAXMASS** -- Same as max mass, but for current stage only.
 
-For example, `FUEL` is the total current amount of LiquidFuel, `FUELMAX` is the maximum possible amount, `FUELSTAGE` is the amount of fuel in current stage, `FUELSTAGEMAX` is the maximum possible amount of fuel in the current stage, `FUELMASS` is the mass of the fuel, etc.
+For example, `SYSR_LIQUIDFUEL` is the total current amount of LiquidFuel, `SYSR_LIQUIDFUELMAX` is the maximum possible amount, `SYSR_LIQUIDFUELSTAGE` is the amount of fuel in current stage, `SYSR_LIQUIDFUELSTAGEMAX` is the maximum possible amount of fuel in the current stage, `SYSR_LIQUIDFUELMASS` is the mass of the fuel, etc.
 
 *BEWARE*: At the time of writing, all the 'STAGE' qualifiers display exactly the same data as the stock resource tab displays when you click the 'stage only' checkbox. When it is wrong, they will also be wrong in the same way. Unfortunately it is known to be at times wrong. Figuring out whether a resource is actually accessible in the current stage in KSP or not is nontrivial.
 
-* **ELECTRIC**, **FUEL**, **SOLIDFUEL**, **OXIDIZER**, **MONOPROP**, **RSINTAKEAIR**, **XENON** -- Names for addressing stock resources.
-
-Some mod resources are also available by name:
-
-* **KETHANE** -- obvious.
-* **MFLH2**, **MFLOX**,	**MFN2O4**, **MFMMH**, **MFAEROZINE**,  **MFUDMH**, **MFHYDRAZINE**,  **MFMETHANE**,  **MFNUCLEARFUEL**,  **MFNUCLEARWASTE**. -- Real Fuels from ModularFuels mod. If you use it, you should easily guess which one is which.
-* **LSFOOD**, **LSWATER**, **LSOXYGEN**, **LSCO2**, **LSWASTE**, **LSWASTEWATER**. -- Resource names common to TAC and Ioncross life support systems.
-* **ECLSSCO2**, **ECLSSO2C**. -- ECLSS for some reason uses it's own resource names.
-* **ABLATIVESHIELD** -- Ablative shielding of Deadly Reentry.
-* **ISTTHERMALPOWER**, **ISTMEGAJOULES**, **ISTANTIMATTER**, **ISTINTAKEATM**, **ISTUF4**,**ISTTHF4**,  **ISTACTINIDES**, **ISTDEPLETEDFUEL**, **ISTSCIENCE**, **ISTVACUUMPLASMA**, **ISTARGON**, **ISTALIMINIUM**, **ISTEXOTICMATTER**, **ISTDEUTERIUM**, **ISTLITHIUM**, **ISTTRITIUM**, **ISTWASTEHEAT**, **ISTLQDMETHANE**. -- KSP Interstellar resources.
-* **ELPROCKETPARTS**, **ELPMETAL**, **ELPORE**. -- Extraplanetary Launchpads resources.
-* **NFARGON**, **NFHYDROGEN**, **NFPTFE**, **NFSTOREDCHARGE**, **NFURANIUM**, **NFDEPLETEDURANIUM**. -- Near Future pack resources.
-
-So why does everyone need their own kind of uranium...
+The name of the resource when addressed as `SYSR_` is produced from the system resource name (as given in resources.cfg) converted to upper case, with every space, if any *(I'm not sure if any currently published mods have resources with spaces in their names, but just in case)* replaced with a `-`.
 
 An alphabetically sorted list of all resources present in the craft is available as well:
 
