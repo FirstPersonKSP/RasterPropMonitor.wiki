@@ -233,9 +233,16 @@ These variables compute planetary transfer values for a celestial target. In cas
 * **TARGETBODYEJECTIONALTITUDE** -- Returns the altitude above a planet at which the transfer burns needs to start when transferring from a moon.
 * **TARGETBODYDELTAV** -- An estimate of the delta-V required to intercept the targeted body.
 
-## Miscellanneous
+## Meta-variables
+
+That is, variables relating to the state of KSP itself.
 
 * **ISLOADED_<assembly name>** -- Returns 1 if a specific plugin is loaded and 0 otherwise, allowing you to enable or disable and switch around pages based on what functionality is available. The name is in upper case, i.e. MechJeb2.dll is seen as `ISLOADED_MECHJEB2`. A full list of assemblies loaded into memory and the variable names they will be recognized under is printed into the log during startup.
+* **RPMVERSION** -- A string containing the current version and build number of RasterPropMonitor.
+* **STOREDSTRING_0,STOREDSTRING_1...** -- Strings recovered from the MODULE definition block of RasterPropMonitorComputer, in order of appearance in the `storedStrings` configuration parameter.
+
+## Miscellanneous
+
 * **STAGE** -- Number of current stage.
 * **STAGEREADY** -- 1 when the next stage can be separated right now, 0 otherwise.
 * **SCIENCEDATA** -- Amount of science data in Mits stored in the entire vessel.
