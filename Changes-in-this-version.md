@@ -1,6 +1,7 @@
 ### RasterPropMonitor v0.17-dev
 
 * A new system for addressing resources by name is meant to future-proof RPM against mods coming up with new resources. Every resource can now be addressed as SYSR_\<system name of resource in upper case\>. Old names for resources are now undocumented and deprecated.
+* New variable ISLOADED_<assembly name in upper case> returns 1 if a specific plugin is loaded and 0 otherwise.
 * MechJebRPM is now compiled against the latest development version of MechJeb. Since version numbering in MechJeb builds has been changed to accomodate Squad's plugin loader braindead versioning policies, this should make it possible to always use the most current version of MechJeb.
 * SCANsatRPM is now compiled against the version of SCANsat maintained by technogeeky at https://github.com/S-C-A-N/SCANsat -- this should stay compatible throughout.
 * The bundled version of ModuleManager has been updated to current.
