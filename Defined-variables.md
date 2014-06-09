@@ -190,11 +190,11 @@ Notice that resource quantities are rounded down to 0.01, because otherwise they
 * **STAGEMASS** -- Same as mass, but for current stage only.
 * **STAGEMAXMASS** -- Same as max mass, but for current stage only.
 
-For example, `SYSR_LIQUIDFUEL` is the total current amount of LiquidFuel, `SYSR_LIQUIDFUELMAX` is the maximum possible amount, `SYSR_LIQUIDFUELSTAGE` is the amount of fuel in current stage, `SYSR_LIQUIDFUELSTAGEMAX` is the maximum possible amount of fuel in the current stage, `SYSR_LIQUIDFUELMASS` is the mass of the fuel, etc. Should a space or an underscore be present in the name of a resource, they will be replaced with a `-` -- so Food_TAC will become `SYSR_FOOD-TAC`.
+For example, `SYSR_LIQUIDFUEL` is the total current amount of LiquidFuel, `SYSR_LIQUIDFUELMAX` is the maximum possible amount, `SYSR_LIQUIDFUELSTAGE` is the amount of fuel in current stage, `SYSR_LIQUIDFUELSTAGEMAX` is the maximum possible amount of fuel in the current stage, `SYSR_LIQUIDFUELMASS` is the mass of the fuel, etc. 
 
 *BEWARE*: At the time of writing, all the 'STAGE' qualifiers display exactly the same data as the stock resource tab displays when you click the 'stage only' checkbox. When it is wrong, they will also be wrong in the same way. Unfortunately it is known to be at times wrong. Figuring out whether a resource is actually accessible in the current stage in KSP or not is nontrivial.
 
-The name of the resource when addressed as `SYSR_` is produced from the system resource name (as given in resources.cfg) converted to upper case, with every space, if any *(I'm not sure if any currently published mods have resources with spaces in their names, but just in case)* replaced with a `-`.
+The name of the resource when addressed as `SYSR_` is produced from the system resource name (as given in resources.cfg) converted to upper case, with every space, if any *(I'm not sure if any currently published mods have resources with spaces in their names, but just in case)* replaced with a `-`. Underscores will also be replaces with a `-`, so a resource named Food_TAC will become `SYSR_FOOD-TAC`.
 
 An alphabetically sorted list of all resources present in the craft is available as well:
 
