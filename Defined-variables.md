@@ -235,6 +235,7 @@ These variables compute planetary transfer values for a celestial target. In cas
 
 ## Miscellanneous
 
+* **ISLOADED_<assembly name>** -- Returns 1 if a specific plugin is loaded and 0 otherwise, allowing you to enable or disable and switch around pages based on what functionality is available. The name is in upper case, i.e. MechJeb2.dll is seen as `ISLOADED_MECHJEB2`. A full list of assemblies loaded into memory and the variable names they will be recognized under is printed into the log during startup.
 * **STAGE** -- Number of current stage.
 * **STAGEREADY** -- 1 when the next stage can be separated right now, 0 otherwise.
 * **SCIENCEDATA** -- Amount of science data in Mits stored in the entire vessel.
