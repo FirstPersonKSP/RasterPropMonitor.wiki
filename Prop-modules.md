@@ -30,6 +30,8 @@ A function is included to enable and disable a light on the internal model, so y
 * **switchSound** -- An URL (in the KSP sense) of a sound file that will be played whenever the user flicks the switch or presses a button. By default uses a Squad-supplied switch sound (in Squad/Sounds) -- if you wish to disable it, put this variable into the config and keep it empty.
 * **switchSoundVolume** -- Volume of the switch sound, defaults to 0.5. 
 * **needsElectricCharge** -- Boolean, defaults to true. If the switch toggles an internal light source, it will check for the presence of electric charge on the vessel *(but not consume any)*. If there's no electric charge, internal lights will go out. No such checks will be performed if this variable is false.
+* **consumeOnToggle** -- The switch will consume a given resource when being toggled if this parameter is given. The format is `<Resource name as per resource.cfg>,<Amount to consume per switching>,<on|off|both>`. Beware of master-slave switching consuming resources.
+* **consumeWhileActive** -- The switch will consume a given resource while in the 'on' position once every FixedUpdate cycle. The format is `<Resource name as per resource.cfg>,<Amount to consume per cycle>`. 
 
 #### Master-slave usage of JSIActionGroupSwitch
 
