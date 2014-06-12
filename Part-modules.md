@@ -30,3 +30,4 @@ There are two optional parameters to control it's auxiliary function: changing s
 
 * **transparentTransforms** -- A '|'-separated list of transforms that need to have their shader changed.
 * **transparentShaderName** -- The shader to substitute. Defaults to `"Transparent/Specular"`.
+* **restoreShadersOnIVA** -- Defaults to true. If true, shaders changed by transparentTransforms will be returned to original state when the user goes IVA. This allows you to conceal the fact that when the user is IVA, transparent internals will not be shown.
