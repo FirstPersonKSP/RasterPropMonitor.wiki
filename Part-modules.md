@@ -16,3 +16,17 @@ To work, the module requires the camera object to have a named transform, which 
 The generated camera names will have the form *\<cameraIDPrefix>\<number>*, camera numbering starts with 1, so on the first launch of the vessel the camera will by default be named "ExtCam1" and allow switching all the way up to "ExtCam8". You probably want to have your own name prefix.
 
 In editor, the part with this module enabled will display a light cone indicating the general direction of what it will be seeing, with the default field of view angle of 60 degrees. Selecting the camera ID in the editor can be accomplished through tweakables. Holding down U *(or whatever the light toggle button is mapped to)* will display the field of view of all cameras at once.
+
+### JSITransparentPod
+
+This module will make your pod transparent, i.e. it will be possible to see what's going on inside while you're looking from the outside. The major drawback is that when looking from inside of any pod, you will not see the inside of any other pod. *(It was either that, or various takes on seeing double kerbals floating around your face.)* The module needs no configuration:
+
+    MODULE
+    {
+        name = JSITransparentPod
+    }
+
+There are two optional parameters to control it's auxiliary function: changing shaders on transforms of the pod, so that you could adapt an existing pod to use it:
+
+* **transparentTransforms** -- A '|'-separated list of transforms that need to have their shader changed.
+* **transparentShaderName** -- The shader to substitute. Defaults to `"Transparent/Specular"`.
