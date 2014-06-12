@@ -19,7 +19,7 @@ In editor, the part with this module enabled will display a light cone indicatin
 
 ### JSITransparentPod
 
-This module will make your pod transparent, i.e. it will be possible to see what's going on inside while you're looking from the outside. The major drawback is that when looking from inside of any pod, you will not see the inside of any other pod. *(It was either that, or various takes on seeing double kerbals floating around your face.)* The module needs no configuration:
+This module will make your pod transparent, i.e. it will be possible to see what's going on inside while you're looking from the outside. The major drawback is that when looking from inside of any pod, you will not see the inside of any other pod. *(It was either that, or various takes on seeing double kerbals floating around your face. Blame Squad for introducing a different coordinate system for IVAs for no discernible reason and then making everything rely on it.)* The module needs no configuration:
 
     MODULE
     {
