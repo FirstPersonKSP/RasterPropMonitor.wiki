@@ -6,7 +6,7 @@ To provide variables, your plugin must satisfy the following conditions:
 * It must have a method that returns an object and takes a string. The string is the name of the variable, the object is whatever it returns. None of the native variables return anything except doubles and strings, and none of the further formatting functions will work with anything else, mind you -- if you want to return a boolean, you must take care of converting it to a double.
 * That method must return null if the variable is not among those it actually handles.
 
-RasterPropMonitorComputer looks around GameData for *.cfg files with the RPMCVARIABLEHANDLERBLOCK, like this:
+RasterPropMonitorComputer looks around GameData for *.cfg files with the RPMCVARIABLEHANDLER block, like this:
 
     RPMCVARIABLEHANDLER
     {
