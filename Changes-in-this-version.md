@@ -1,14 +1,21 @@
 ### RasterPropMonitor v0.17-dev
 
+#### Breaking changes.
+
 * A new system for addressing resources by name is meant to future-proof RPM against mods coming up with new resources. Every resource can now be addressed as SYSR_\<system name of resource in upper case\>. Old names for resources are now undocumented and deprecated.
-* New variable ISLOADED_\<assembly name in upper case\> returns 1 if a specific plugin is loaded and 0 otherwise.
-* New variable RPMVERSION reports the version number of RPM itself.
-* New feature -- stored strings. RasterPropMonitorComputer module configuration can contain a 'storedStrings' parameter which is a list of pipe-separated strings, accessible as variables STOREDSTRING_0, STOREDSTRING_1, etc.
-* JSIActionGroupSwitch module can now be configured to actually consume resources when toggling as well as when whatever it switches is active.
-* JSISelectivelyVisibleProp module permits you to make a prop that is only visible to the occupant of one specific seat.
-* The JSITransparentPod module will clean your pod windows just like the infamous sfr's plugin would. The drawback is that you can't see any internals within transparent pods if you are IVA. I'm not sure this KSP limitation is possible to work around -- the challenge isn't that you can't see them, the challenge is that you would see double.
+
+#### Bug fixes
+
 * MechJebRPM is now compiled against the latest development version of MechJeb. Since version numbering in MechJeb builds has been changed to accomodate Squad's plugin loader braindead versioning policies, this should make it possible to always use the most current version of MechJeb. Due to API changes in MechJeb, a fresh developer build is required though.
 * SCANsatRPM is now compiled against the version of SCANsat maintained by technogeeky at https://github.com/S-C-A-N/SCANsat -- this should stay compatible throughout. Use the 6.0 build of SCANsat with the SCANsatRPM.dll from this package.
 * The bundled version of ModuleManager has been updated to current.
+
+#### New features
+* New variable ISLOADED_\<assembly name in upper case\> returns 1 if a specific plugin is loaded and 0 otherwise.
+* New variable RPMVERSION reports the version number of RPM itself.
+* Stored strings. RasterPropMonitorComputer module configuration can contain a 'storedStrings' parameter which is a list of pipe-separated strings, accessible as variables STOREDSTRING_0, STOREDSTRING_1, etc.
+* JSIActionGroupSwitch module can now be configured to actually consume resources when toggling as well as when whatever it switches is active.
+* JSISelectivelyVisibleProp module permits you to make a prop that is only visible to the occupant of one specific seat.
+* The JSITransparentPod module will clean your pod windows just like the infamous sfr's plugin would. The drawback is that you can't see any internals within transparent pods if you are IVA. I'm not sure this KSP limitation is possible to work around -- the challenge isn't that you can't see them, the challenge is that you would see double.
 
 For prior changes, see [[Changes in previous versions]].
