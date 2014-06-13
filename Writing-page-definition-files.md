@@ -106,7 +106,7 @@ All other characters are passed unchanged. Using one specifier character will in
 
 This formatter takes a numeric value and produces a string of a given length, proportionally filled with one of two characters depending on it's arguments... That needs more elaboration.
 
-Suppose you have ELECTRIC_PERCENT variable, which goes from 0 to 1 and shows the percent of total electric charge you have left, and you have exactly 50% of it remaining. You feed it into `{0:BAR,10}` format string, and get the string `=====     ` *(padded to ten characters long exactly)*. As your electric charge dwindles, the proportion of the string filled with `=` will also dwindle.
+Suppose you have SYSR_ELECTRICCHARGEPERCENT variable, which goes from 0 to 1 and shows the percent of total electric charge you have left, and you have exactly 50% of it remaining. You feed it into `{0:BAR,10}` format string, and get the string `=====     ` *(padded to ten characters long exactly)*. As your electric charge dwindles, the proportion of the string filled with `=` will also dwindle.
 
 The full format definition is like this:
 
