@@ -1,8 +1,8 @@
 ### RasterPropMonitor v0.17-dev
 
-#### Breaking changes.
+#### Breaking changes
 
-* A new system for addressing resources by name is meant to future-proof RPM against mods coming up with new resources. Every resource can now be addressed as SYSR_\<system name of resource in upper case\>. Old names for resources are now undocumented and deprecated.
+* A new system for addressing resources by name is meant to future-proof RPM against mods coming up with new resources. Every resource can now be addressed as SYSR_\<system name of resource in upper case\>. Old names for resources are now undocumented and deprecated. They will keep working for a few more months, but in version 1.0 at the latest they will be gone.
 
 #### Bug fixes
 
