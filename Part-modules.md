@@ -19,7 +19,7 @@ In editor, the part with this module enabled will display a light cone indicatin
 
 ### JSITransparentPod
 
-This module will make your pod transparent, i.e. it will be possible to see what's going on inside while you're looking from the outside. The major drawback is that when looking from inside of any pod, you will not see the inside of any other pod. *(It was either that, or various takes on seeing double kerbals floating around your face. Blame Squad for introducing a different coordinate system for IVAs for no discernible reason and then making everything rely on it.)* The module needs no configuration:
+This module will make your pod transparent, i.e. it will be possible to see what's going on inside while you're looking from the outside. The major drawback is that when looking from inside of any pod, you will not see the inside of any other pod. *(It was either that, or various takes on seeing double kerbals floating around your face. Blame Squad for introducing a different coordinate system for IVAs for no discernible reason and then making everything rely on it.)* The module requires no configuration:
 
     MODULE
     {
@@ -33,4 +33,3 @@ There are two optional parameters to control it's auxiliary function: changing s
 * **restoreShadersOnIVA** -- Defaults to true. If true, shaders changed by transparentTransforms will be returned to original state when the user goes IVA.
 
 The reason for the whole changing-shaders-around circus is the fact that it is impossible *(unless someone can figure out a workaround and I have established this someone is probably not me)* to show transparent pods while the user is in IVA without unavoidable display artifacts due to inherent KSP limitations. The shader swapping trick allows you to conceal this fact by displaying non-transparent windows while in IVA and transparent windows while out of IVA.
-
