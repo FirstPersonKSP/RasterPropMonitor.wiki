@@ -5,7 +5,7 @@ A Page Handler is the most basic variant of an RPM plugin. To make a RasterPropM
 				button = ThatButtonTransform
 				PAGEHANDLER
 				{
-					name = YourModuleName
+					name = YourClassName
 					method = TheMethodToCall
 				}
 			}
