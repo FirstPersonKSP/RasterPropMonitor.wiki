@@ -14,8 +14,8 @@ When this is present, the PLUGINACTION blocks in the module configuration are pa
 		}
 
 * **name** -- is the name of the module to load.
-* **actionMethod** -- The name of the method to call on the module when button state changes.
-* **stateMethod** -- The name of the method to call on the module to determine which state the button is actually in. This parameter is optional, if it is not present, JSIActionGroupSwitch will track the button state itself.
+* **actionMethod** -- The name of the method to call on the module when button state changes. (`public void ActionMethod(bool buttonState)`)
+* **stateMethod** -- The name of the method to call on the module to determine which state the button is actually in. (`public bool StateMethod()`) This parameter is optional, if it is not present, JSIActionGroupSwitch will track the button state itself.
 
 If no block resulted in a successful module instance, the switch will be treated as if the action name was `dummy`.
 
@@ -68,4 +68,3 @@ This module is part of MechJebRPM.dll and provides access to SmartASS and other 
 * **ButtonRvelPlus**/**ButtonRvelPlusState** -- RVEL+
 * **ButtonTargetMinus**/**ButtonTargetMinusState** -- TGT-
 * **ButtonTargetPlus**/**ButtonTargetPlusState** -- TGT+
-
