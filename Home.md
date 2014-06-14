@@ -10,6 +10,7 @@
 * [[Configuring a monitor]]
 * [[Writing page definition files]]
 * [[Defined variables]]
+* [[Writing plugins for RasterPropMonitor]]
 * Auxiliary modules:
   * [[Variable handlers]]
   * [[Internal modules]]
