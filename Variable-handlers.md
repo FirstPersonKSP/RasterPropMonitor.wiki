@@ -20,7 +20,7 @@ RasterPropMonitorComputer looks around GameData for *.cfg files with the RPMCVAR
 The configuration options therein are:
 
 * **name** -- The name of the module to be loaded.
-* **method** -- The method within it to call.
+* **method** -- The method within it to call. (`public object Method(string variableName)`)
 * **variable** -- `<name of the variable>[,<default value>[,<caheability>]]]` -- variables this module handles.
 
 The actual meaning of the components to a variable definition is a bit more involved:
