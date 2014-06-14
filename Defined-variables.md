@@ -121,7 +121,7 @@ None of these parameters know anything about vectors and orientations, mind.
 
 ## Crew
 
-* **CREW_**<*id*>**_**<**FULL**|**FIRST**|**LAST**|**PRESENT**|**EXISTS**|**STUPIDITY**|**COURAGE**|**BADASS**|**WHEE**|**PANIC**> -- Names of crewmembers. IDs start with 0, the list is vessel-global. I.e. for Jebediah Kerman being the only occupant of the only capsule on the ship: 
+* **CREW_**<*id*>**_**<*suffix*> -- Names of crewmembers. IDs start with 0, the list is vessel-global. Valid suffixes are `FULL`, `FIRST`, `LAST`, `PRESENT`, `EXISTS`, `STUPIDITY`, `COURAGE`, `BADASS`, `WHEE`, `PANIC`. For example, with Jebediah Kerman being the only occupant of the only capsule on the ship, depending on the suffix: 
   * `FIRST` will produce "Jebediah", `LAST` will produce "Kerman" and `FULL` will produce "Jebediah Kerman". An empty string if the seat is unoccupied.
   * `PRESENT` qualifier is a number, -1 if the seat is empty and 1 if it is occupied.
   * `EXISTS` does the same depending on whether a seat with that number exists, regardless of whether it's occupied or not.
@@ -237,9 +237,9 @@ These variables compute planetary transfer values for a celestial target. In cas
 
 That is, variables relating to the state of KSP itself.
 
-* **ISLOADED_<assembly name>** -- Returns 1 if a specific plugin is loaded and 0 otherwise, allowing you to enable or disable and switch around pages based on what functionality is available. The name is in upper case, i.e. MechJeb2.dll is seen as `ISLOADED_MECHJEB2`. A full list of assemblies loaded into memory and the variable names they will be recognized under is printed into the log during startup.
+* **ISLOADED_**<*assembly name*> -- Returns 1 if a specific plugin is loaded and 0 otherwise, allowing you to enable or disable and switch around pages based on what functionality is available. The name is in upper case, i.e. MechJeb2.dll is seen as `ISLOADED_MECHJEB2`. A full list of assemblies loaded into memory and the variable names they will be recognized under is printed into the log during startup.
 * **RPMVERSION** -- A string containing the current version and build number of RasterPropMonitor.
-* **STOREDSTRING_0,STOREDSTRING_1...** -- Strings recovered from the MODULE definition block of RasterPropMonitorComputer, in order of appearance in the `storedStrings` configuration parameter.
+* **STOREDSTRING_**<*number*> -- Strings recovered from the MODULE definition block of RasterPropMonitorComputer, in order of appearance in the `storedStrings` configuration parameter, i.e. `STOREDSTRING_0`, `STOREDSTRING_1`, etc.
 
 ## Miscellanneous
 
