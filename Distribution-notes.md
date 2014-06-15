@@ -22,5 +22,5 @@ If you do modify the source code, patches and pull requests are quite welcome. P
 If you depend on RPM distribution package and tell your users to install RPM, keep the following in mind:
 
 * The files in `JSI/RasterPropMonitor/Library` are there for you to reference. They are not expected to change. If they need to change, new ones will be added instead. If you need to change them, create your own copy, distribute it with your mod and reference that instead.
-* The files in `JSI/RPMPodPatches` are not expected to be present, do not rely on them. In the future, it is expected they will be split into their own separate package. If you wish to use them anyway, make your own copy and avoid name conflicts.
+* The files in `JSI/RPMPodPatches` are not expected to be present, do not rely on them. In the future, it is expected they will be split into their own separate package. If you wish to use them anyway, prefer to make your own copy and avoid name conflicts.
 
