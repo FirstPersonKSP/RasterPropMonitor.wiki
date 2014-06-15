@@ -1,6 +1,6 @@
 Please, if you use this plugin to create a screen or any other prop of your own, do one of the following but not both:
 
-## Distributing RPM components with your mod.
+## Distributing RPM components with your mod
 
 Distribute a copy of the plugin in this fashion with your mod package:
 
@@ -9,7 +9,7 @@ Distribute a copy of the plugin in this fashion with your mod package:
 * GameData\\**SCANsatRPM\SCANsatRPM.dll**
 * GameData\\**MechJeb2RPM\MechJebRPM.dll**
 
-In general, if it came with the basic distribution, and you do not need to change it, reference it, and wish to redistribute it, keep the same path and make sure the user knows to do so.
+Please do not use anything from the `JSI\RasterPropMonitor\Library` in this case and make your own copies. *(hopefully they're better what I have in Library...)*
 
 This is very important, because to work, the plugin requires placing multiple interface DLLs in very specific locations around GameData -- this affects the loading order, and loading order affects whether they can load after the plugins they interface to. *(If they end up loading before the plugins they reference, the interface DLLs just won't work.)* While GPLv3 license leaves your hands free to do more or less whatever, including taking over the project if I no longer have the interest to continue it, this way at least avoids the DLL conflicts -- the user is meant to overwrite these files with the fresh versions from the package I maintain. Please instruct your users to compare version numbers on the DLLs when doing so -- Windows shows version numbers of DLLs when you attempt to do that.
 
