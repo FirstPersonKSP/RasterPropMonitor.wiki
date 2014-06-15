@@ -36,3 +36,8 @@ There are two optional parameters to control it's auxiliary function: changing s
 * **restoreShadersOnIVA** -- Defaults to true. If true, shaders changed by transparentTransforms will be returned to original state when the user goes IVA.
 
 The reason for the whole changing-shaders-around circus is the fact that it is impossible *(unless someone can figure out a workaround and I have established this someone is probably not me)* to show transparent pods while the user is in IVA without unavoidable display artifacts due to inherent KSP limitations. The shader swapping trick allows you to conceal this fact by displaying non-transparent windows while in IVA and transparent windows while out of IVA.
+
+Other caveats:
+
+* Having sfr's original transparent pod module on any objects within your world will cause visual artifacts.
+* To prevent some other visual artifacts, a module needs to be added to every pod that is *not* transparent. This is handled by a ModuleManager patch you can see in *JSI/RasterPropMonitor/Plugins/invisible-pods-handling.cfg*
