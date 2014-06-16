@@ -2,7 +2,7 @@ Monitors are not the only props this package supports, there are a number of oth
 
 ### JSIActionGroupSwitch
 
-This module will attach an IVA prop to an action *(Initially, they were only action groups, but now the module can toggle a lot more things.)* so that clicking on the prop will change the state of the action group as well as run an animation on the prop. Handy for making animated switches, but animation can be the primary purpose of such a switch, and animations on both the internal model and on the pod exterior can be triggered. In addition to triggering a part animation, this module can also manipulate materials and transforms.
+This module will attach an IVA prop to an action *(Initially, they were only action groups, but now the module can toggle a lot more things.)* so that clicking on the prop will change the state of the action group as well as run an animation on the prop. Handy for making animated switches, but animation can be the primary purpose of such a switch, and animations on both the internal model and on the pod exterior can be triggered. In addition to triggering a part animation, this module can also change a material's color.
 
 A function is included to enable and disable a light on the internal model, so you can make a light switch. Extra actions can be provided through a plugin API. Configuration options:
 
