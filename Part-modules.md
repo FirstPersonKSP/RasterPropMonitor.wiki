@@ -30,7 +30,7 @@ This module will make your pod transparent, i.e. it will be possible to see what
 
 There are two optional parameters to control it's auxiliary function: changing shaders on transforms of the pod:
 
-* **transparentTransforms** -- A '|'-separated list of transforms that need to have their shader changed.
+* **transparentTransforms** -- A '|'-separated list of transforms that need to have their shader changed. This list is empty by default, if you give no transform names, no shader flipping will be performed.
 * **transparentShaderName** -- The shader to substitute. Defaults to `"Transparent/Specular"`.
 * **opaqueShaderName** -- Empty by default. If this is given, instead of restoring the original shaders when the pod needs to go to a non-transparent shader, the given named shader will be used.
 * **restoreShadersOnIVA** -- Defaults to true. If true, shaders changed by transparentTransforms will be returned to original state when the user goes IVA.
