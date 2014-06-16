@@ -14,7 +14,7 @@ With that configuration, RasterPropMonitor will automatically load your module i
 
 The return string is the entire screen with Environment.NewLine marking the line breaks, and it will be processed exactly like RasterPropMonitor's own page definition file. Anything that doesn't fit into the screen will be smoothly ignored. 
 
-There is some optional configuration, these parameters don't have to be present or handled, but these names are reserved:
+There are some optional parameters, which don't have to be present or handled, but these names are reserved:
 
 * **pageActiveMethod** -- This must be the name of a method that returns void and takes a single bool argument and a single int argument. (`public void pageActiveMethod(bool pageActive,int pageNumber)`)  If this option is present, the method with that name will be called whenever the page is activated (with the value of true) and whenever it is deactivated (with the value of false). The integer argument will contain the page number, starting with zero -- pages are numbered in the order they are declared. Your module is active all the time, but only called occasionally -- so if you want to handle extra special events or suspend processing when your page is not active, this is the way to do it.
 * **buttonClickMethod** -- This must be the name of a method that returns void and takes a single int argument. (`public void buttonClickMethod(int buttonNumber)`) If the monitor has any *globalButtons* defined, these will be handled by the monitor, and the number of button in the list of globalButtons will be passed to your buttonClickMethod so you can act upon it. It's recommended to keep which button ID is understood as what configurable.
