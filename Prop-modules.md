@@ -214,7 +214,7 @@ This module is appropriate to use when you need to display a variable somewhere,
 
 ### JSISwitchableVariableLabel
 
-This module provides a light-weight way to display a single-line of text, like a JSIVariableLabel, but it adds the ability to use a collider (button) to cycle what is displayed.  It can also change the color of a named transform.  A prime example of its use would be to recycle the stock ledSpeedPanel prop to display other status information, such as FUEL and FUELPERCENT.  Alternatively, it could be applied to the stock squareButton prop with only colors defined, so the button could be pressed to cycle through multiple colors (it wouldn't do anything useful, but it'd be something to click on).
+This module provides a light-weight way to display a single-line of text, like a JSIVariableLabel, but it adds the ability to use a collider (button) to cycle what is displayed.  It can also change the color of a named transform.  A prime example of its use would be to recycle the stock ledSpeedPanel prop to display other status information, such as SYSR_LIQUIDFUEL and SYSR_LIQUIDFUELPERCENT.  Alternatively, it could be applied to the stock squareButton prop with only colors defined, so the button could be pressed to cycle through multiple colors (it wouldn't do anything useful, but it'd be something to click on).
 
 JSISwitchableVariableLabel is configured with these options:
 
