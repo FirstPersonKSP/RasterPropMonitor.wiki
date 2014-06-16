@@ -21,14 +21,16 @@ In editor, the part with this module enabled will display a light cone indicatin
 
 **Warning:** This module is still highly experimental.
 
-This module will make your pod transparent, i.e. it will be possible to see what's going on inside while you're looking from the outside. The major drawback is that when looking from inside of any pod, you will not see the inside of any other pod. *(It was either that, or various takes on seeing double kerbals floating around your face. Blame Squad for introducing a different coordinate system for IVAs for no discernible reason and then making everything rely on it.)* The module requires no configuration:
+This module will make your pod transparent, i.e. it will be possible to see what's going on inside while you're looking from the outside -- just like with the once-famous plugin by sfr, which has always been known to be temperamental. This module is a complete rewrite from the ground up to make the technique actually works reliably.
+
+The biggest disadvantage this version has is that when looking from inside of any pod, you will not see the inside of any other pod. *(It was either that, or various takes on seeing double kerbals floating around your face. Blame Squad for introducing a different coordinate system for IVAs for no discernible reason and then making everything rely on it.)* The module strictly speaking requires no configuration:
 
     MODULE
     {
         name = JSITransparentPod
     }
 
-There are two optional parameters to control it's auxiliary function: changing shaders on transforms of the pod:
+There are four optional parameters to control it's auxiliary function -- changing shaders on transforms of the pod:
 
 * **transparentTransforms** -- A '|'-separated list of transforms that need to have their shader changed. This list is empty by default, if you give no transform names, no shader flipping will be performed.
 * **transparentShaderName** -- The shader to substitute. Defaults to `"Transparent/Specular"`.
