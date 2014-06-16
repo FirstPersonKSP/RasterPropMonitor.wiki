@@ -90,8 +90,8 @@ Everything else is done in VARIABLESET blocks, and you can have as many as you l
 * **reverse** -- A boolean. If true, the actuation of the scale will be reversed.
 * **variableName** -- Name of the driving variable. This is actually something of a misnomer, in that it can also be a floating point number, i.e. you can drive a scale around a static number if you want to.
 
-For example, to drive a fuel gauge, you give it `scale = 0,FUELMAX` and
-`variableName = FUEL`.
+For example, to drive a fuel gauge, you give it `scale = 0,SYSR_LIQUIDFUELMAX` and
+`variableName = SYSR_LIQUIDFUEL`.
 
 Once the scale is defined, you have a choice of four actuation modes. Only one of the four can be used in a single VARIABLESET block. There is nothing stopping you from applying multiple actuation modes to the same object in different VARIABLESET blocks, as long as they are all different actuation modes -- using multiple variable blocks to apply the same actuation to the same object is probably not going to give you satisfactory results.
 
