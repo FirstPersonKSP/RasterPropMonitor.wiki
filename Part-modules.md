@@ -42,7 +42,7 @@ The reason for the whole changing-shaders-around circus is the fact that it is i
 Other caveats:
 
 * Having sfr's original transparent pod module on any objects within your world will cause visual artifacts.
-* To prevent some other visual artifacts, a module needs to be added to every pod that is *not* transparent. This is handled by a ModuleManager patch you can see in *JSI/RasterPropMonitor/Plugins/invisible-pods-handling.cfg*
+* To prevent some other visual artifacts, a module needs to be added to every pod that has an IVA but is *not* transparent. This is handled by a ModuleManager patch you can see in *JSI/RasterPropMonitor/Plugins/invisible-pods-handling.cfg*
 
 A capsule properly designed for transparency must fit these criteria:
 
