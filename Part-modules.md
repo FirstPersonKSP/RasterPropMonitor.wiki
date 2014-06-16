@@ -41,3 +41,12 @@ Other caveats:
 
 * Having sfr's original transparent pod module on any objects within your world will cause visual artifacts.
 * To prevent some other visual artifacts, a module needs to be added to every pod that is *not* transparent. This is handled by a ModuleManager patch you can see in *JSI/RasterPropMonitor/Plugins/invisible-pods-handling.cfg*
+
+A capsule properly designed for transparency must fit these criteria:
+
+* IVA and the outer model should match up strictly, which is apparently not the case for most pods.
+* Windows must be a transform of their own, so that their transparency can be manipulated.
+* They must appear transparent *(at least partially, or there's no point)* with one shader and opaque with another shader. For example, they can have a texture with an alpha layer on the windows, and use KSP/Diffuse for opaque state while using KSP/Alpha/Translucent for transparent state. You can pick any pair of shaders, or even use one shader for transparent state and multiple others for opaque state, as long as this condition is satisfied, though.
+* These windows must remain transparent from the inside regardless of that state. I.e. pod exterior should be a mesh with normals pointed out only, and if any glass texture is desired from the inside, it should be a transparent texture on the internal model that can always be seen through.
+
+It is unfortunate that sfr's original transparent pod does not satisfy these conditions due to having double-sided windows that only exist on pod exterior.
