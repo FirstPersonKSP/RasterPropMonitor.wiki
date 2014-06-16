@@ -157,8 +157,8 @@ For example, this will create an animated "low fuel" alarm light that will engag
 	{
 		name = JSIVariableAnimator
 		animationName = LightThatButton
-		variableName = FUEL
-		scale = 0,FUELMAX
+		variableName = SYSR_LIQUIDFUEL
+		scale = 0,SYSR_LIQUIDFUELMAX
 		threshold = 0.0,0.1
 		alarmSound = MyPropLocation/AnnoyingSound
 		alarmSoundLoop = true
