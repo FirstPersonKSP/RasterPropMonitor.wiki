@@ -30,8 +30,8 @@ A function is included to enable and disable a light on the internal model, so y
 * **switchSound** -- An URL (in the KSP sense) of a sound file that will be played whenever the user flicks the switch or presses a button. By default uses a Squad-supplied switch sound (in Squad/Sounds) -- if you wish to disable it, put this variable into the config and keep it empty.
 * **switchSoundVolume** -- Volume of the switch sound, defaults to 0.5. 
 * **needsElectricCharge** -- Boolean, defaults to true. If the switch toggles an internal light source, it will check for the presence of electric charge on the vessel *(but not consume any)*. If there's no electric charge, internal lights will go out. No such checks will be performed if this variable is false.
-* **consumeOnToggle** -- The switch will consume a given resource when being toggled if this parameter is given. The format is `<Resource name as per resource.cfg>,<Amount to consume per switching>,<on|off|both>`. Beware of master-slave switching consuming resources.
-* **consumeWhileActive** -- The switch will consume a given resource while in the 'on' position. The format is `<Resource name as per resource.cfg>,<consumption rate>`.
+* **consumeOnToggle** -- The switch will consume a given resource when being toggled if this parameter is given. The format is `<Resource name as per resource.cfg>,<Amount to consume per switching>,<on|off|both>`. 'on' means 'while turning on', 'off' means 'while turning off'. Beware of master-slave switching consuming resources, as it may produce more complicated effects than you expect.
+* **consumeWhileActive** -- The switch will consume a given resource while in the 'on' position. The format is `<Resource name as per resource.cfg>,<consumption rate>`. A master-slave pair where the master consumes a resource while a slave consumes a negative amount of another resource can be used to produce a primitive resource converter.
 
 #### Master-slave usage of JSIActionGroupSwitch
 
