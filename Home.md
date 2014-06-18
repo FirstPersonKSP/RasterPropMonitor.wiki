@@ -4,6 +4,8 @@
 
 ### Contents
 
+With great power comes a long developer's manual.
+
 * [[Distribution notes]]
 * [[Making a prop for RasterPropMonitor]]
 * [[Setting up cameras]]
