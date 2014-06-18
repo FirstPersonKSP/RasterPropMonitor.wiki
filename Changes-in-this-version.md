@@ -4,7 +4,7 @@
 
 * A new system for addressing resources by name is meant to future-proof RPM against mods coming up with new resources. Every resource can now be addressed as SYSR_\<system name of resource in upper case\>. Old names for resources are now undocumented and deprecated. They will keep working for a few more months, but in version 1.0 at the latest they will be gone.
 * Due the the introduction of JSITransparentPod, the example model of the MFD had to be replaced with a new one. *(The old one has broken colliders, which cause Unity to complain profusely when it is exposed to rigors of real space.)* The new one has identical dimensions and orientation, but has more buttons, which is likely to screw up your customization.
-* Since I had to introduce a new model, I reorganized the structure of the distribution completely. It is recommended that the users delete GameData/JSI/RasterPropMonitor completely before installing this version. Please double check your IVAs using RPM and look at the fresh Distribution Notes in the wiki.
+* Since I had to introduce a new model, I reorganized the structure of the distribution to finally settle the question 'Mod X wants to use RPM, but it messes with the rest of my pods' for good. It is recommended that the users delete GameData/JSI/RasterPropMonitor completely before installing this version. Please double check your IVAs using RPM and look at the fresh Distribution Notes in the wiki.
 * A side effect of the above, the modified IndicatorPanel prop is now called IndicatorPanelRPM, and no longer attempts to install itself into every pod that ever used IndicatorPanel.
 
 #### Bug fixes
