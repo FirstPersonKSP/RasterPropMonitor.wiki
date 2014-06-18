@@ -1,6 +1,6 @@
 ## Creating a model
    
-You need a model for your screen. If it's to have buttons, they need to be named colliders. The screen must be a named transform, arranged in such a way that the texture's 0,1 coordinates are the top left corner of the screen. Whatever shader you have selected for it will remain unchanged. It must already have a texture in the layer you name (`_MainTex`, `_Emissive`, etc) that the plugin will replace, or KSP will refuse to load the model. To save memory, that placeholder texture should be the minimum size possible, which for KSP appears to be 32x32 pixels. It's not entirely clear why KSP needs a placeholder texture in there, but it definitely does.
+You need a model for your screen. If it's to have buttons, they need to be named colliders. In no circumstances those colliders can be open mesh colliders, by the way, Unity hates that whenever transparent internals are involved, even if your pod itself is not transparent. The screen must be a named transform, arranged in such a way that the texture's 0,1 coordinates are the top left corner of the screen. Whatever shader you have selected for it will remain unchanged. It must already have a texture in the layer you name (`_MainTex`, `_Emissive`, etc) that the plugin will replace, or KSP will refuse to load the model. To save memory, that placeholder texture should be the minimum size possible, which for KSP appears to be 32x32 pixels. It's not entirely clear why KSP needs a placeholder texture in there, but it definitely does.
    
 There are no restrictions whatsoever on the shape of the screen, and the mapping of the texture is not touched, so if you want a bulging screen, or a screen animated using some other included module, or some other plugin entirely, it's not a problem at all to make one.
 
@@ -8,7 +8,7 @@ It is likewise not a problem to have a transparent screen -- to do it, you just 
 
 ## Creating a bitmap font
 
-The plugin treats fonts as if they were fixed width, so it's best to take a fixed width font to start with. [CBFG](http://www.codehead.co.uk/cbfg/) works for generation of bitmaps from a regular TrueType font, though it isn't ideal, and [Fixedsys Excelsior](http://www.fixedsysexcelsior.com/) is a nice font, but there are other programs to do the same thing and probably fonts more suited to your taste.
+You can always use one of the fonts provided in `RasterPropMonitor/Library/Fonts`, but there's a lot to be said for making your own. The plugin treats fonts as if they were fixed width, so it's best to take a fixed width font to start with. [CBFG](http://www.codehead.co.uk/cbfg/) works for generation of bitmaps from a regular TrueType font, though it isn't ideal, and [Fixedsys Excelsior](http://www.fixedsysexcelsior.com/) is a nice font, but there are other programs to do the same thing and probably fonts more suited to your taste.
    
 Every letter is assumed to occupy a block of **fontLetterWidth** by **fontLetterHeight** pixels on the bitmap. Font texture size **must** be evenly divisible by fontLetterWidth/fontLetterHeight respectively. For Unity reasons, the font bitmap has to have sizes that are a power of 2, but it doesn't have to be square. Characters are read from the font left to right, top to bottom.
 
