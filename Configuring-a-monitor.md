@@ -61,6 +61,8 @@ Parameters within the PAGE block are:
 * **defaultFontNumber** -- Default font for this particular page only. A number, with 0 being the global default font.
 * **defaultFontTint** -- Default font color for this particular page only.
 * **textOverlay** -- This option can be either straight text or a text file like a page definition. This text is printed on a separate layer *after* all normal text is printed, but *before* graphical overlays are applied. Variables **do not** work in this text, tags **do work**. This option exists to add static button hints to your page handler pages as appropriate.
+* **techsRequired** -- This option, if present, contains a comma-separated list of technologies *(in the career mode sense, and using the same naming as you would use for parts)* that are required to be researched to display a particular page. The list is tested when a page is switched to. If at least one of these technologies is unavailable, a fallback page will be switched to instead. If no fallback page is given, the page switch will happen anyway.
+* **fallbackOnNoTech** -- If the `techsRequred` list contains anything, this option is the name of the page that the monitor will switch to if any of them are not available.
 
 A monitor needs to have at least one page. There is no hard limit to the number of pages. If there is  neither any text nor a background in the page block, the screen will be blanked when this page is selected.
 
