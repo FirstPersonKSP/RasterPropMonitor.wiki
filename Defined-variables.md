@@ -93,6 +93,7 @@ None of these parameters know anything about vectors and orientations, mind.
 * **INCLINATION** -- Inclination of the current orbit in degrees.
 * **ECCENTRICITY** -- Eccentricity of the current orbit.
 * **ORBPERIODSECS** -- Period of the current orbit, in seconds.
+* **SEMIMAJORAXIS** -- The semimajor axis of the current orbit.
 * **TIMETOAPSECS** -- Time to apoapsis, in seconds.
 * **TIMETOPESECS** -- Time to periapsis, in seconds.
 * **TIMETOANEQUATORIAL** -- Time to the equatorial ascending node.
@@ -158,6 +159,7 @@ These variables produce numeric output. If you wish to format it into degrees, m
   there's no target.
 * **TARGETDISTANCE** -- Distance to the target in meters. -1 if there's
   no target.
+* **TARGETSEMIMAJORAXIS** -- The semimajor axis of the target's orbit.
 * **TARGETDISTANCEX**, **TARGETDISTANCEY**, **TARGETDISTANCEZ** -- Distance
   to the target separated by axis.
 * **RELATIVEINCLINATION** -- Relative inclination of the target orbit. Returns
