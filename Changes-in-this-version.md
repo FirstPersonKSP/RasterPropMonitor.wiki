@@ -21,6 +21,7 @@
 * JSISelectivelyVisibleProp module permits you to make a prop that is only visible to the occupant of one specific seat.
 * The JSITransparentPod module will clean your pod windows just like the infamous sfr's plugin would. The drawback is that you can't see any internals within transparent pods if you are IVA. I'm not sure this KSP limitation is possible to work around -- the challenge isn't that you can't see them, the challenge is that you would see double. Warning, this is still highly experimental because I keep finding new things wrong with it.
 * Access to pages can now be limited depending on whether a specific tech has been purchased in career mode.
+* New variables: SEMIMAJORAXIS, TARGETSEMIMAJORAXIS
 * A patch to add RPM into K-P0110 capsule by Ledenko is now included, up until the time Ledenko decides to make his own.
 
 For prior changes, see [[Changes in previous versions]].
