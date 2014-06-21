@@ -24,7 +24,7 @@ There are some optional parameters, which don't have to be present or handled, b
 
 ### PartModule based handlers
 
-There are cases when an InternalModule just won't do as a handler because of how it's getting instantiated and then destroyed all the time, or for some other reason. If you really need to, you can have a PartModule be your page or background handler, but the following restrictions must be observed:
+There are cases when an InternalModule just won't do as a handler because of how it's getting instantiated and then destroyed all the time -- KSP likes to destroy and recreate IVAs every time something interesting happens -- or for some other reason. If you really need to, you can have a PartModule be your page or background handler, but the following restrictions must be observed:
 
 * RPM cannot instantiate such a module, for the simple reason that RPM instances come and go while you switch vessels, but part modules come and go much less often. It needs to be defined within the part.cfg of the pod itself, because that's the only part that is guaranteed to be there when RPM wakes up.
 * It follows that RPM can't pass it any configuration options either, and that there can only be one instance of such a module per pod, which must be capable of serving any number of diverse RPM instances within the pod that you configure to call it. I.e. a **multiHandler** option is implied with extra complications.
