@@ -8,7 +8,6 @@ With great power comes a long developer's manual.
 
 * [[Distribution notes]]
 * [[Making a prop for RasterPropMonitor]]
-* [[Making an IVA that works both with and without RasterPropMonitor]]
 * [[Setting up cameras]]
 * [[Configuring a monitor]]
 * [[Writing page definition files]]
@@ -22,9 +21,11 @@ With great power comes a long developer's manual.
   * [[Part modules]]
   * [[Page handlers]]
   * [[Background handlers]]
-* [[Changes in this version]]
-* [[Changes in previous versions]]
-* [[Variables deprecated in v0.17]]
-* [[Variables removed in v0.15]]
+* [[Making an IVA that works both with and without RasterPropMonitor]]
+* Meta topics:
+  * [[Changes in this version]]
+  * [[Changes in previous versions]]
+  * [[Variables deprecated in v0.17]]
+  * [[Variables removed in v0.15]]
 
 **Warning**: This manual reflects the current state of development, *(I literally edit it every time I change something)* and may *(and often does)* run ahead of the last published version. A snapshot of it reflecting the state at the moment of release is included with the release since version 0.10, so in case of doubt, please refer to that -- they are available on the [Releases page](https://github.com/Mihara/RasterPropMonitor/releases) along with the binaries. The version on the wiki directly corresponds to the current [development build](https://dl.dropboxusercontent.com/u/532373/RasterPropMonitor-dev.zip), but do not attempt to install it unless you know what you are doing, because it literally gets updated every time I press the build button, so it isn't guaranteed to work at all, and certainly isn't guaranteed not to change before the official release.
