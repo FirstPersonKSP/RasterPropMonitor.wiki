@@ -6,6 +6,7 @@
 * Due the the introduction of JSITransparentPod, the example model of the MFD had to be replaced with a new one. *(The old one has broken colliders, which cause Unity to complain profusely when it is exposed to rigors of real space.)* The new one has identical dimensions and orientation, but has more buttons, which is likely to screw up your customization.
 * Since I had to introduce a new model, I reorganized the structure of the distribution to finally settle the question 'Mod X wants to use RPM, but it messes with the rest of my pods' for good. It is recommended that the users delete GameData/JSI/RasterPropMonitor completely before installing this version. Please double check your IVAs using RPM and look at the fresh Distribution Notes in the wiki.
 * A side effect of the above, the modified IndicatorPanel prop is now called IndicatorPanelRPM, and no longer attempts to install itself into every pod that ever used IndicatorPanel.
+* At the request of K3|Chris, a contributor to B9 Aerospace, the patches for B9 cockpits were moved to GameData/B9_Aerospace/RPM/Patches, so be careful when installing if you want to keep your B9 cockpits with RPM monitors. In the upcoming release of B9, B9 components will natively include RPM support and overwrite these files. When this happens, the next RPM release will no longer include them.
 
 #### Bug fixes
 
@@ -23,6 +24,5 @@
 * Access to pages can now be limited depending on whether a specific tech has been purchased in career mode.
 * New variables: SEMIMAJORAXIS, TARGETSEMIMAJORAXIS
 * A patch to add RPM into K-P0110 capsule by Ledenko is now included, up until the time Ledenko decides to make his own.
-* At the request of K3|Chris, a contributor to B9 Aerospace, the patches for B9 cockpits were moved to GameData/B9_Aerospace/RPM/Patches. In the upcoming release of B9, B9 components will natively include RPM support and overwrite these files. When this happens, the next RPM release will no longer include them.
 
 For prior changes, see [[Changes in previous versions]].
