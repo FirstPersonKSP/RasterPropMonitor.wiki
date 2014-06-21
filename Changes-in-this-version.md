@@ -23,5 +23,6 @@
 * Access to pages can now be limited depending on whether a specific tech has been purchased in career mode.
 * New variables: SEMIMAJORAXIS, TARGETSEMIMAJORAXIS
 * A patch to add RPM into K-P0110 capsule by Ledenko is now included, up until the time Ledenko decides to make his own.
+* At the request of K3|Chris, a contributor to B9 Aerospace, the patches for B9 cockpits were moved to GameData/B9_Aerospace/RPM/Patches. In the upcoming release of B9, B9 components will natively include RPM support and overwrite these files.
 
 For prior changes, see [[Changes in previous versions]].
