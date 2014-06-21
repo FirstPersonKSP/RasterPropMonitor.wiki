@@ -2,7 +2,7 @@ Monitors are created by adding a **RasterPropMonitor** into the prop.cfg for the
 
 There's one more module you will need, **RasterPropMonitorComputer**. Notice that it's a *PartModule*, not an *InternalModule*, and requires no configuration. You just need to add it to the *pod* that will be hosting your IVA. Many other modules in this package also use it to store persistence data and compute all the variables, so you really want it to be there.
 
-**WARNING:** The configuration relies heavily on direct texture URLs. Remember that in all cases, path names must use "**/**" slashes, and not the other kind. Forgetting that can produce hard to debug configuration errors.
+**WARNING:** The configuration relies heavily on direct texture URLs. In all cases, path names must use "**/**" slashes, and not the other kind. Forgetting that can produce hard to debug configuration errors. To cut down on those, whenever possible, RasterPropMonitor will correct the slash orientation without asking you, so beware if this is not what you expect.
 
 ### RasterPropMonitor configuration
 
