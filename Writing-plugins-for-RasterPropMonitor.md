@@ -18,8 +18,8 @@ The mechanism is in almost all cases the same:
 			}
 
 * When seeing such a configuration block, RasterPropMonitor *(except where explicitly stated otherwise)* takes care of locating your class, creating an instance of it and attaching it to a game object in KSP. *(In almost all cases, an IVA prop, which is why your class usually needs to be an InternalModule)*
-* Except where stated otherwise, the \*HANDLER {} block is passed to the module as if it were a MODULE {} block in a regular configuration file. Anything inside it is accessible in your class as a regular `[KSPField]`.
-* Certain reserved words in that block contain parameters for RasterPropMonitor, telling it about other interesting methods to call on that class when something happens *(for example, the user presses an RPM button)* or is needed to display a screen. The full list differs depending on the type of handler and what it's supposed to do.
+* Except where stated otherwise, the \*HANDLER {} block is passed to the module as if it were a MODULE {} block in a regular configuration file. Anything inside it is accessible in your class as a regular `[KSPField]`. That's the expected way for your plugin to receive configuration parameters.
+* Certain reserved words in that block contain parameters for RasterPropMonitor, telling it about other interesting methods to call on that class when something happens *(for example, the user presses an RPM button)* or is needed to display a screen. The full list differs depending on the type of handler and what it's supposed to do. Since they also make it to KSPFields, you can even see what they were.
 * The classes are perfectly regular classes otherwise, and as long as they respond to RPM's calls, they can do whatever they please.
 
 The entire mechanism is used internally for much of RPM's own more advanced functions, so you can see examples in RPM's own code -- every handler works as one, but JSIFlightLog.cs is particularly instructive, as it's commented throughout specifically for this purpose. The particular things that can be plugged into are:
