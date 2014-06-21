@@ -43,4 +43,29 @@ Files in RasterPropMonitor/Library are meant to be reused, so here's a reference
     * *MFD40x15v2-Diffuse.png* -- The texture for the body of the model, includes button markings.
     * *MFD40x15v2-Emissive.png* -- The emissive texture for same.
     * *screen.png*, *screen-emissive.png* -- Placeholder textures for the screen mesh.
-  * NavBall
+  * *NavBall* -- The navball model. One is required for correct operation of JSIPrimaryFlightDisplay module, though you can always substitute your own if you so wish.
+    * *NavBall000.png* -- The texture for the surface of the navball itself.
+    * *HDG.png* -- The texture for the heading bar.
+    * *StaticMask.png* -- The texture for the static components of the display.
+* **Fonts** -- The fonts for RPM. While they have descriptive names, they are historical and there's no restriction on using whichever font as the primary one.
+  * *fontDefinition.txt* -- The font definition file. This file is exactly the same as the default hardcoded font definition and is mostly provided for reference.
+  * *baseFont.png* -- A font based on FixedSys Excelsior.
+  * *extraFont1.png*, *hudfont.png* -- ...wait, I forgot what fonts I made these from.
+* **Parts** -- Extra parts for RPM.
+  * *ExternalCameraPart* -- An external camera. References the stock model of the singular RCS thruster, and substitutes a texture.
+* **Props** -- Preconfigured props for you to use. Mostly reference stock models, with a few exceptions.
+  * *CockpitHandle* -- A cockpit handle for doubleclick-for-EVA for aircraft, for cockpits which have no identifiable handle on the interior.
+  * *IndicatorPanelReplacement* -- A stock indicator panel with replaced textures, configured so that all lamps actually work.
+  * *InternalAirlock* -- An animated airlock door to use in pods which have no identifiable airlock door on the interior.
+  * *InternalFlagPlate* -- A simple textured plate to display the current flag. Doesn't currently work well with alpha flags, which will need correcting someday.
+  * *InternalHatch* -- A transparent collider model configured to be a doubleclick-for-IVA hatch. To be used for pods which do have an identifiable airlock door on the interior.
+  * *SimpleProps* -- A collection of stock prop configurations which actually make them do something useful, or at least pretty.
+* **Sounds** -- Sounds to use in your IVA.
+  * *buttonbeep.ogg* -- The default button beep.
+* **Textures** -- Various texture components for use in monitor configuration.
+  * *bg01.png* -- A simple background texture designed to highlight the top line out of twenty on a 20-line monitor.
+  * *graphgrid.png* -- A 7x7 grid to serve as a background for graphs.
+  * *noscansat.png* -- A texture that says "No satellite connection", for use as a failover background in case SCANsat is not installed.
+  * *nosignal.png* -- The default "No signal" texture.
+  * *scalebar.png* -- The scale bar texture for SCANsatRPM.
+  * *scaleLabels.png* -- The scale labels texture for SCANsatRPM.
