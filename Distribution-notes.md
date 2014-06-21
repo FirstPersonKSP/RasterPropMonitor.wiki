@@ -26,7 +26,7 @@ If you depend on RPM distribution package and tell your users to install RPM, ke
 
 ## Library reference
 
-Files in RasterPropMonitor/Library are meant to be reused, so here's a reference on what's what:
+Files in RasterPropMonitor/Library are meant to be reused, so here's a reference on what's what. You can count on those files existing if RasterPropMonitor is correctly installed:
 
 * **Components** -- Contains models and accompanying textures for props meant to be used as a unit. Currently contains:
   * *HUD* -- A transparent heads up display for aircraft.
