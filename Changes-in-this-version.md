@@ -18,7 +18,7 @@
 * New variable RPMVERSION reports the version number of RPM itself.
 * Stored strings. RasterPropMonitorComputer module configuration can contain a 'storedStrings' parameter which is a list of pipe-separated strings, accessible as variables STOREDSTRING_0, STOREDSTRING_1, etc.
 * JSIActionGroupSwitch module can now be configured to actually consume resources when toggling as well as when whatever it switches is active.
-* JSISelectivelyVisibleProp module permits you to make a prop that is only visible to the occupant of one specific seat.
+* JSISelectivelyVisibleProp module permits you to make a prop that is only visible to the occupant of one specific seat, which is handy for transparent projection HUD displays.
 * The JSITransparentPod module will clean your pod windows just like the infamous sfr's plugin would. The drawback is that you can't see any internals within transparent pods if you are IVA. I'm not sure this KSP limitation is possible to work around -- the challenge isn't that you can't see them, the challenge is that you would see double. Warning, this is still highly experimental because I keep finding new things wrong with it.
 * Access to pages can now be limited depending on whether a specific tech has been purchased in career mode.
 * New variables: SEMIMAJORAXIS, TARGETSEMIMAJORAXIS
