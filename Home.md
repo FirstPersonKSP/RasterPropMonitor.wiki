@@ -8,6 +8,7 @@ With great power comes a long developer's manual.
 
 * [[Distribution notes]]
 * [[Making a prop for RasterPropMonitor]]
+* [[Library reference]]
 * [[Setting up cameras]]
 * [[Configuring a monitor]]
 * [[Writing page definition files]]
