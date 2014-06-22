@@ -109,7 +109,7 @@ None of these parameters know anything about vectors and orientations, mind.
 
 ## Time
 
-* **UTSECS** -- Universal time, in seconds.
+* **UTSECS** -- Universal time, in seconds. The first year is number 1, not 0, so a number of seconds equal to the length of the year *(whatever it is this season)* is added to the actual number received from the system.
 * **METSECS** -- Mission Elapsed Time, in seconds.
 * **ISONKERBINTIME** -- Returns 1 if the game is set to report time in Kerbin-orbit relative units, i.e. assumes a 6 hour day and a 426-day year. 0 otherwise.
 
