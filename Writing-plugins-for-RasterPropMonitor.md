@@ -31,7 +31,7 @@ The entire mechanism is used internally for much of RPM's own more advanced func
 
 ### What if I do need to hard link to RPM anyway?
 
-If you do, you need to know about `KSPAssembly` and `KSPAssemblyDependency`. These are supposed to help with plugin loading order, at the very least. In the AssemblyInfo.cs for the main RasterPropMonitor, you can find these lines:
+If you do, you need to know about `KSPAssembly` and `KSPAssemblyDependency`. These are supposed to help with plugin loading order, at the very least -- if you have a dependency statement in your plugin, and the plugin you depend on has a KSPAssembly statement, they will not be broken by loading out of alphabetical order. In the AssemblyInfo.cs for the main RasterPropMonitor, you can find these lines:
 
     // This supposedly helps avoid plugin depencency problems.
     [assembly: KSPAssembly("RasterPropMonitor", 0, 17)]
