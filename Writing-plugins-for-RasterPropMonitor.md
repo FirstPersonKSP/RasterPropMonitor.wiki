@@ -28,3 +28,17 @@ The entire mechanism is used internally for much of RPM's own more advanced func
 * [[Background handlers]] -- Modules that get an RPM screen to draw graphics on.
 * [[Action handlers]] -- Modules that can be triggered by RPM-driven switches to perform an action of any kind and report any kind of on/off state.
 * [[Variable handlers]] -- Modules that add extra variables that RPM pages can use.
+
+### What if I do need to hard link to RPM anyway?
+
+If you do, you need to know about `KSPAssembly` and `KSPAssemblyDependency`. These are supposed to help with plugin loading order, at the very least. In the AssemblyInfo.cs for the main RasterPropMonitor, you can find these lines:
+
+    // This supposedly helps avoid plugin depencency problems.
+    [assembly: KSPAssembly("RasterPropMonitor", 0, 17)]
+
+Check the code for the actual version number given in this statement, then in your own AssemblyInfo.cs write this:
+
+    // This depends on RPM 0.17...
+    [assembly: KSPAssemblyDependency("RasterPropMonitor", 0, 17)]
+
+It's a good idea to always have your own KSPAssembly statement and not to change the version number unless you have altered the public API.
