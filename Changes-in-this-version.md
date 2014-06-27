@@ -1,4 +1,4 @@
-### RasterPropMonitor v0.17-dev
+### RasterPropMonitor v0.17
 
 #### Breaking changes
 
