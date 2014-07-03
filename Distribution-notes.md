@@ -7,7 +7,7 @@ Distribute a copy of the plugin in this fashion with your mod package:
 * GameData\\WhereverYouLikeToKeepYourFiles
 * GameData\\**JSI\RasterPropMonitor\Plugins\RasterPropMonitor.dll**
 * GameData\\**JSI\RasterPropMonitor\Plugins\MechJebRPM.dll**
-* GameData\\**JSI\RasterPropMonitor\Plugins\*.cfg**
+* GameData\\**JSI\RasterPropMonitor\Plugins\\*.cfg**
 * GameData\\**SCANsatRPM\SCANsatRPM.dll**
 
 Please do not use anything from the `JSI\RasterPropMonitor\Library` in this case and make your own versions. *(hopefully they're better than what I have in Library...)* If you do use anything in the Library, and still feel you need to distribute it, distribute the entire Library. *(This will at least prevent people from complaining that "package X installs RasterPropMonitor and it doesn't work for other things")*
