@@ -9,7 +9,7 @@ Distribute a copy of the plugin in this fashion with your mod package:
 * GameData\\**JSI\RasterPropMonitor\Plugins\MechJebRPM.dll**
 * GameData\\**SCANsatRPM\SCANsatRPM.dll**
 
-Please do not use anything from the `JSI\RasterPropMonitor\Library` in this case and make your own versions. *(hopefully they're better what I have in Library...)* If you do use anything in the Library, and still feel you need to distribute it, distribute the entire Library. *(This will at least prevent people from complaining that "package X installs RasterPropMonitor and it doesn't work for other things")*
+Please do not use anything from the `JSI\RasterPropMonitor\Library` in this case and make your own versions. *(hopefully they're better than what I have in Library...)* If you do use anything in the Library, and still feel you need to distribute it, distribute the entire Library. *(This will at least prevent people from complaining that "package X installs RasterPropMonitor and it doesn't work for other things")*
 
 The correct placement of files is very important, because to work, the plugin requires placing interface DLLs in very specific locations around GameData. While GPLv3 license leaves your hands free to do more or less whatever, including taking over the project if I no longer have the interest to continue it, this way at least avoids the DLL conflicts -- the user is meant to overwrite these files with the fresh versions from the package I maintain. Please instruct your users to compare version numbers on the DLLs when doing so -- Windows shows version numbers of DLLs when you attempt to do that.
 
