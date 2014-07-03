@@ -39,7 +39,7 @@ Files in RasterPropMonitor/Library are meant to be reused, so here's a reference
     * *leftscale.png* -- Texture for the left scale bar.
     * *rightscale.png* -- Texture for the right scale bar.
   * *MDF40v20* -- The basic MFD prop sans configuration of any kind. Names are historical, as the first iteration of the prop was a 40x10, and later a 40x15 character screen.
-    * *model.mu* -- The model itself. Screen transform name is FlatMon40x10Screen. Button transform names are button_UP, button_DOWN, button_ENTER, button_ESC, button_HOME, button_RIGHT, button_LEFT, button_STBY, buttonR1..buttonR10, button_A..button_H. 
+    * *model.mu* -- The model itself. Screen transform name is FlatMon40x10Screen. Button transform names are: In top row -- button_A..button_G, in bottom row - buttonR1..buttonR7, in left column -- button_LEFT, button_RIGHT, buttonR9, buttonR10, button_STBY, in right column --  button_UP, button_DOWN, button_ENTER, button_ESC, button_HOME.
     * *MFD40x15v2-Diffuse.png* -- The texture for the body of the model, includes button markings.
     * *MFD40x15v2-Emissive.png* -- The emissive texture for same.
     * *screen.png*, *screen-emissive.png* -- Placeholder textures for the screen mesh.
