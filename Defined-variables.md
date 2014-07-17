@@ -235,6 +235,11 @@ These variables compute planetary transfer values for a celestial target. In cas
 * **TARGETBODYEJECTIONALTITUDE** -- Returns the altitude above a planet at which the transfer burns needs to start when transferring from a moon.
 * **TARGETBODYDELTAV** -- An estimate of the delta-V required to intercept the targeted body.
 
+## Career variables
+
+* **REPUTATION** -- the current value of career mode reputation.
+* **FUNDS** -- The current value of career mode funds.
+
 ## Meta-variables
 
 That is, variables relating to the state of KSP itself.
