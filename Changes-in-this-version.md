@@ -1,4 +1,4 @@
-### RasterPropMonitor v0.18-dev
+### RasterPropMonitor v0.18
 
 This is (mostly) a maintenance release corresponding with the release of KSP 0.24 and includes certain minor renovations.
 
