@@ -11,6 +11,7 @@ This is (mostly) a maintenance release corresponding with the release of KSP 0.2
 Bugs fixed:
 
 * The lost texture on the primitive camera model has been returned.
+* The model for the internal flag plate prop has been updated with a new one that correctly handles transparent flag textures, but is otherwise identical.
 
 New features:
 
