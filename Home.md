@@ -4,7 +4,7 @@
 
 ### Contents
 
-With great power comes a long developer's manual.
+With great power comes a long developer's manual. RPM contains tools for creating everything for your IVA except the kitchen sink. *(I'm still working on the sink.)* None of the packages that use it make use of all of the features, and you do need to read this manual to see all of them.
 
 * [[Distribution notes]]
 * [[Making a prop for RasterPropMonitor]]
