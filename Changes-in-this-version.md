@@ -6,4 +6,8 @@
 * Transparent pods had a chance to misplace the portraits of their denizens in certain cases, hopefully this will no longer be the case.
 * More advanced error detection should distinguish between cases of being broken by a third party mod killing the startup chain and being incorrectly configured.
 
+#### New features:
+
+* Not much of a feature, but Junk Systems Inc. now has a flag and will offer contracts in the same manner as the stock agencies do -- please don't blame me when those become silly.
+
 For prior changes, see [[Changes in previous versions]].
