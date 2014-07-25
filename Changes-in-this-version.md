@@ -9,5 +9,6 @@
 #### New features:
 
 * Not much of a feature, but Junk Systems Inc. now has a flag and will offer contracts in the same manner as the stock agencies do -- please don't blame me when those become silly.
+* Monitors within transparent pods will update even when the user is not in IVA, so if they're visible from outside their contents will change.
 
 For prior changes, see [[Changes in previous versions]].
