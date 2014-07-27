@@ -1,4 +1,6 @@
-### RasterPropMonitor v0.19-dev
+### RasterPropMonitor v0.18.1
+
+This is a maintenance release, mostly to get rid of the version compatibility warnings *(it worked fine)* and shoehorning in a few bug fixes for certain obscure issues.
 
 #### Bugs fixed:
 
