@@ -1,5 +1,7 @@
 ### RasterPropMonitor v0.19-dev
 
-* No changes yet.
+#### Bugs fixed:
+
+* In certain cases, when used with transparent pods, RPM monitors could report initialization errors in editor, even though they work fine in flight. That's because some things they need simply don't exist before they go to flight, and as such, generate errors while in the editor. A few of such problems were caught and fixed.
 
 For prior changes, see [[Changes in previous versions]].
