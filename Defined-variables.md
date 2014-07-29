@@ -70,8 +70,11 @@ None of these parameters know anything about vectors and orientations, mind.
 
 ## State of control inputs
 
-* **THROTTLE** -- Current state of the engine throttle, a number from 0 to 1. All others range from -1 to 1:
+* **THROTTLE** -- Current state of the engine throttle, a number from 0 to 1.
 * **EFFECTIVETHROTTLE** -- Current effective state of the throttle, i.e. the actual thrust currently enabled engines produce divided by the maximum thrust they can produce, which in many engines lags behind the directed throttle.
+
+Other control inputs range from -1 to 1:
+
 * **STICKPITCH**, **STICKROLL**, **STICKYAW** -- Current state of the orientation input.
 * **STICKPITCHTRIM**, **STICKROLLTRIM**, **STICKYAWTRIM** -- Current state of orientation trimmers -
 * **STICKRCSX**, **STICKRCSY**, **STICKRCSZ** -- Current state of RCS input.
