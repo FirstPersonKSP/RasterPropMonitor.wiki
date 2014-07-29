@@ -151,12 +151,10 @@ Ooof, I'm not touching quaternions for at least a month after this one.
 
 This is a case of a background handler that interoperates with an alien plugin that I neither wrote nor include in the package -- it started out as a separate DLL, and went on to become part of it, so technically, it should be documented with it, but for the moment this section of the documentation will remain.
 
-This background handler will access the maps collected by the [SCANsat mapping plugin](https://github.com/S-C-A-N/SCANsat) and display them, marking them up with icons denoting things of interest. Doing that necessitates directly accessing the SCANsat DLL, without which this module will not load. If you set up a monitor page to use it, and SCANsat is not installed, the monitor will still work, you just won't have anything on the background on the particular page that calls it. In the future, this particular handler is scheduled to migrate to become part of SCANsat proper, in which case, hopefully, it's configuration options will not change.
+This background handler will access the maps collected by the [SCANsat mapping plugin](https://github.com/S-C-A-N/SCANsat) and display them, marking them up with icons denoting things of interest. It lives within SCANsat.dll and is not available without it. If you set up a monitor page to use it, and SCANsat is not installed, the monitor will still work, you just won't have anything on the background on the particular page that calls it.
 
 Caveats:
-* This is a separate plugin which needs to be loaded at a specific point in plugin loading order to work -- after SCANsat has been loaded *and* after RasterPropMonitor proper has been loaded. Since KSP loads plugins in alphabetical order of GameData directories, it needs to be in **GameData\SCANsatRPM** -- please keep it there. Despite rumours that this problem will be resolved in 0.23, nothing of the sort happened, to my continued annoyance.
 * SCANsat map drawing routine assumes that pixels are square, i.e. that if your monitor texture is 512x256, the monitor is twice as wide as it is tall when in the IVA itself. Plan accordingly. While it is possible to correct for this during rendering in theory, it turned out to be easier to adjust the screen texture size instead.
-* Map zoom, drawing mode and color will persist, however, due to peculiarities of SCANsat internals, color/grayscale will affect every map drawn with SCANsat anywhere while the vessel with this module is active, i.e. on the GUI, or on any *other* monitor.
 * This module makes use of globalButtons functionality, and is not particularly fun without it, so it is recommended to put it in a monitor that has at least four such buttons.
 
 				BACKGROUNDHANDLER
