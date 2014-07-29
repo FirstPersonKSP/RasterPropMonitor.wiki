@@ -69,7 +69,7 @@ In both cases, the 'AG0='...'AG9=' action group markings will be deleted from th
 
 ### JSIFlightLog
 
-This page handler will print the flight log -- the one you see when you press F3 in flight -- to a screen in real time. There are no options to scroll up, and it's pretty basic, but it might spice up your IVA. Configuration options:
+This page handler will print the flight log -- the one you see when you press F3 in flight -- to a screen in real time. There are no options to scroll up, and it's pretty basic, but it might spice up your IVA. It is also sort of a tutorial for writing RPM plugins, as it's code is commented extensively to explain what it does and why. Configuration options:
 
 * **pageTitle** -- If this option is present, this line will become the page title of the screen, i.e. will be printed on top. Variable processing still applies to it, although if you wish to use curly brackets, *(which you will need to do if you want to use variables)* you need to replace them just like you would replace them when writing a page definition in a prop config file.
 
