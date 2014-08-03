@@ -5,7 +5,7 @@ This is a bugfix point release to take care of problems that cropped up after al
 #### Some warnings for the users:
 
 * ModuleManager 2.2.0 appears to work incorrectly in situations where multiple copies and multiple versions are present on the system. It didn't before, but now it's pretty clear that is the case.
-* Over half the problems reported result from stray files left over from previous installations, including in particular multiple copies of MechJebRPM.dll *(there should only be one, in JSI/RasterPropMonitor/Plugins)* and stray copies of SCANsatRPM.dll *(these shouldn't exist at all)*
+* At least half the problems reported result from stray files left over from previous installations, including in particular multiple copies of MechJebRPM.dll *(there should only be one, in JSI/RasterPropMonitor/Plugins)* and stray copies of SCANsatRPM.dll *(these shouldn't exist at all)*
 
 #### Bugs fixed:
 
