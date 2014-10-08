@@ -1,3 +1,10 @@
+### RasterPropMonitor v0.18.3
+
+This is a maintenance release to make RPM work with KSP 0.25 again.
+
+* Bundled ModuleManager version updated to 2.5.1.
+* Bug where transparent pods would cause spurious configuration error warnings has been fixed. 
+
 ### RasterPropMonitor v0.18.2
 
 This is a bugfix point release to take care of problems that cropped up after all the changes introduced by KSP 0.24+
