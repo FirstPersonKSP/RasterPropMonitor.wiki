@@ -3,9 +3,10 @@
 New Features:
 * New variables SASMODESTABILITY, SASMODEPROGRADE, SASMODENORMAL, SASMODERADIAL, SASMODETARGET, SASMODEMANEUVER to report the new 0.90 SAS modes.
 * New variables TARGETDISTANCESCALEDX and TARGETDISTANCESCALEDY that provide a value between -100 and +100 for each axis courtesy artwhaley.
+* New crew member suffixes TITLE, LEVEL, and EXPERIENCE (eg. CREW_0_TITLE).
 
 Bug Fixes:
 * TGTRELX, TGTRELY, TGTRELZ fixed courtesy artwhaley.
-* 0.90 fixes.
+* 0.90 compatibility fixes.
 
 For prior changes, see [[Changes in previous versions]].
