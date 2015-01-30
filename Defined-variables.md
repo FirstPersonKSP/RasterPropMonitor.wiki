@@ -79,6 +79,15 @@ Other control inputs range from -1 to 1:
 * **STICKPITCHTRIM**, **STICKROLLTRIM**, **STICKYAWTRIM** -- Current state of orientation trimmers -
 * **STICKRCSX**, **STICKRCSY**, **STICKRCSZ** -- Current state of RCS input.
 
+In addition, the SAS mode is reported through the following variables:
+
+* **SASMODESTABILITY**: Returns 1 if SAS is currently configured for stability assist, 0 otherwise.
+* **SASMODEPROGRADE**: Returns 1 if SAS is holding prograde, -1 if SAS is holding retrograde, or 0 otherwise.
+* **SASMODENORMAL**: Returns 1 if SAS is pointing towards orbital normal, -1 if SAS is pointing anti-normal, or 0 otherwise.
+* **SASMODERADIAL**: Returns 1 if SAS is pointing towards orbital radial +, -1 if SAS is pointing radial -, or 0 otherwise.
+* **SASMODETARGET**: Returns 1 if SAS is pointing towards the target, -1 if SAS is pointing away from the target, or 0 otherwise.
+* **SASMODEMANEUVER**: Returns 1 is SAS is pointing towards the maneuver node, or 0 otherwise.
+
 ## Maneuver node
 
 * **MNODEEXISTS** -- Returns 1 if a maneuver node exists. -1 otherwise.
@@ -165,6 +174,7 @@ These variables produce numeric output. If you wish to format it into degrees, m
 * **TARGETSEMIMAJORAXIS** -- The semimajor axis of the target's orbit.
 * **TARGETDISTANCEX**, **TARGETDISTANCEY**, **TARGETDISTANCEZ** -- Distance
   to the target separated by axis.
+* **TARGETDISTANCESCALEDX**, **TARGETDISTANCESCALEDY** -- The X and Y distance scaled based on Z distance, and clamped to the range -100 to +100 inclusive, which makes them useful for animating a docking alignment reticle.
 * **RELATIVEINCLINATION** -- Relative inclination of the target orbit. Returns
   -1 if there's no target or if the target orbits a different reference body.
 * **TARGETANGLEX**, **TARGETANGLEY**, **TARGETANGLEZ** -- Angles between axes
