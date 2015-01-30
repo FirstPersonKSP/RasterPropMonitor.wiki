@@ -134,13 +134,16 @@ In addition, the SAS mode is reported through the following variables:
 
 ## Crew
 
-* **CREW_**<*id*>**_**<*suffix*> -- Names of crewmembers. IDs start with 0, the list is vessel-global. Valid suffixes are `FULL`, `FIRST`, `LAST`, `PRESENT`, `EXISTS`, `STUPIDITY`, `COURAGE`, `BADASS`, `WHEE`, `PANIC`. For example, with Jebediah Kerman being the only occupant of the only capsule on the ship, depending on the suffix: 
+* **CREW_**<*id*>**_**<*suffix*> -- Names of crewmembers. IDs start with 0, the list is vessel-global. Valid suffixes are `FULL`, `FIRST`, `LAST`, `PRESENT`, `EXISTS`, `STUPIDITY`, `COURAGE`, `BADASS`, `WHEE`, `PANIC`, `TITLE`, `LEVEL`, `EXPERIENCE`. For example, with Jebediah Kerman being the only occupant of the only capsule on the ship, depending on the suffix: 
   * `FIRST` will produce "Jebediah", `LAST` will produce "Kerman" and `FULL` will produce "Jebediah Kerman". An empty string if the seat is unoccupied.
   * `PRESENT` qualifier is a number, -1 if the seat is empty and 1 if it is occupied.
   * `EXISTS` does the same depending on whether a seat with that number exists, regardless of whether it's occupied or not.
   * `STUPIDITY`, `COURAGE` are values between 0 and 1.
   * `BADASS` is either 0 or 1.
   * `WHEE` and `PANIC` change over time, and are the two basic numbers that go into Kerbal expressions, which range from 0 to 1 and can be used to construct biomonitors.
+  * `TITLE` is the crewmember's job title, as listed in his experience trait.  For 0.90, this can be "Pilot", "Engineer", or "Scientist".
+  * `LEVEL` is the crewmember's level at his title.
+  * `EXPERIENCE` is the amount of experience the crewmember has in his job.
 * **CREWLOCAL_**<*id*>**_**<...> -- Same, but for the seats in the local pod only, rather than global for the entire vessel.
 
 ## Coordinates
