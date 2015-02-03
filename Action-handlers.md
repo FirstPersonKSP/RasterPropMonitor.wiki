@@ -37,6 +37,16 @@ This module is part of the core RPM DLL.  It provides access to some functionali
 * **ButtonEnableEngines**/**ButtonEnableEnginesState** -- Turns on all engines on the current stage, the same as right-clicking each engine and selecting "Activate".  When engines are on, the button turns off all engines on any stage that have been activated and can be turned off (SRBs, for instance, are not affected).
 * **ButtonSpeedMode**/**ButtonSpeedModeState** -- Toggles the speed mode between orbital, surface, and target.  The button is 'on' at all times.
 * **ButtonStageLock**/**ButtonStageLockState** -- Toggles stage locking (preventing staging), the same as alt-L.  The button is 'on' when staging is locked, and off otherwise.
+* **ButtonSASModeStabilityAssist**/**ButtonSASModeStabilityAssistState** -- Enables SAS Stability Assist mode.
+* **ButtonSASModePrograde**/**ButtonSASModeProgradeState** -- Enables SAS Prograde mode.
+* **ButtonSASModeRetrograde**/**ButtonSASModeRetrogradeState** -- Enables SAS Retrograde mode.
+* **ButtonSASModeNormal**/**ButtonSASModeNormalState** -- Enables SAS Normal mode.
+* **ButtonSASModeAntiNormal**/**ButtonSASModeAntiNormalState** -- Enables SAS AntiNormal mode.
+* **ButtonSASModeRadialIn**/**ButtonSASModeRadialInState** -- Enables SAS RadialIn mode.
+* **ButtonSASModeRadialOut**/**ButtonSASModeRadialOutState** -- Enables SAS RadialOut mode.
+* **ButtonSASModeTarget**/**ButtonSASModeTargetState** -- Enables SAS Target mode.
+* **ButtonSASModeAntiTarget**/**ButtonSASModeAntiTargetState** -- Enables SAS AntiTarget mode.
+* **ButtonSASModeManeuver**/**ButtonSASModeManeuverState** -- Enables SAS Maneuver mode.
 
 #### MechJebRPMButtons
 
