@@ -289,6 +289,9 @@ That is, variables relating to the state of KSP itself.
 
 Mostly, these variables exist to express reasonable compounds of variables which are commonly requested, and prevent the need for making an actual logical/arithmetic expression parser. Most of them are devised to be used for alarms using JSIVariableAnimator.
 
+To make it easier for IVA developers to customize their indicators, one can now create [[Custom Variables]].  These variables are composed of Boolean operators, like the alarms below.  Please refer to their documentation page for more detail.
+
+* **CUSTOM_** -- A prefix for user defined [[Custom Variables]].
 * **GEARALARM** -- Returns 1 if radar altitude is less than 100m, vertical speed is negative, and gear is not extended.
 * **GROUNDPROXIMITYALARM** -- Returns 1 if, in the time remaining until ground impact, at maximum possible current acceleration, it is impossible to produce a ground impact speed lower than 10m/s.
 * **ALTITUDEALARM** -- Returns 1 if vertical speed is negative and radar altitude is less than 150m.
