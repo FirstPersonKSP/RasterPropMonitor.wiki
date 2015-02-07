@@ -191,6 +191,11 @@ These variables produce numeric output. If you wish to format it into degrees, m
 * **TARGETANGLEDEV** -- Angle between the vector pointing directly at target and the vessel's heading, from 0 to 180. Equals to 180 when there's no target.
 * **TARGETCLOSESTAPPROACHTIME** -- Time until the closest approach to an orbiting target, in seconds.
 * **TARGETCLOSESTAPPROACHDISTANCE** -- Distance at such a closest approach.
+* **TARGETSIGNALSTRENGTH** -- The signal strength (as a number 0 or higher) of a tracked asteroid, or -1 if the target isn't an asteroid.
+* **TARGETSIGNALSTRENGTHCAPTION** -- The caption KSP applies to the signal strength (such as "Weak" or "Very Weak"), returned as a string, or an empty string if the target is not an asteroid.
+* **TARGETLASTOBSERVEDTIMEUT** -- The absolute UT that the asteroid was last observed, or -1 if the target is not an asteroid.
+* **TARGETLASTOBSERVEDTIMESECS** -- The time before the present when the asteroid was last observed, in seconds (a positive value), or -1 if the target is not an asteroid.
+* **TARGETSIZECLASS** -- The size class of the target, as a string ("A", "B", etc), or an empty string if the target is not an asteroid.
 
 ## Resources
 
