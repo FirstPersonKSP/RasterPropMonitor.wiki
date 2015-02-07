@@ -7,6 +7,7 @@ New Features:
 * A page for NavyFish's Docking Port Alignment Indicator in the included RPM MFD.
 * Add JSIInternalRPMButtons for all of the SAS modes added in 0.90, so IVA builders can add SAS control switches.
 * Add [[Custom Variables]] (prefixed by CUSTOM_) that allow IVA developers to create their own custom compound alerts.
+* Variables for asteroids: TARGETSIGNALSTRENGTH, TARGETSIGNALSTRENGTHCAPTION, TARGETLASTOBSERVEDTIMEUT, TARGETLASTOBSERVEDTIMESECS, and TARGETSIZECLASS.
 
 Bug Fixes:
 * TGTRELX, TGTRELY, TGTRELZ fixed courtesy artwhaley.
