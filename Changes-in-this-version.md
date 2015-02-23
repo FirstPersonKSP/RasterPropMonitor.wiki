@@ -1,5 +1,8 @@
 ### RasterPropMonitor v0.19-dev
 
+Significant Changes:
+* The formatting string KDT (previously used for displaying UT and MET) now adds one to the day field (lower-case 'ddd').  This change will allow UTSECS displayed with `yyy:ddd` to match the UT displayed by the KSP UI.  A new formatting string MET can be used for situations where that feature is undesirable (such as for METSECS).  The whole days field `DDD` is unchanged, so displays using `KDT+DDDD:hh:mm:ss` for METSECS are unaffected by this change.
+
 New Features:
 * New variables SASMODESTABILITY, SASMODEPROGRADE, SASMODENORMAL, SASMODERADIAL, SASMODETARGET, SASMODEMANEUVER to report the new 0.90 SAS modes.
 * New variables TARGETDISTANCESCALEDX and TARGETDISTANCESCALEDY that provide a value between -100 and +100 for each axis courtesy artwhaley.
