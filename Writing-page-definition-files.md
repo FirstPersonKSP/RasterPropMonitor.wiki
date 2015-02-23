@@ -81,11 +81,12 @@ Kerbals have some special needs regarding the display of time -- for example, it
 
 The length of the year and day observes game settings -- If your game settings are set to observe true Kerbin rotational time, a 'day' is 6 hours long and a 'year' is 426 days long. If they aren't, a 'year' is 365 days long and a 'day' is 24 hours long.
 
-* **KDT** -- format prefix
+* **KDT** -- format prefix for displaying UT
+* **MET** -- Alternate format prefix for MET
 * **+** -- Replaced by a plus sign if the time span is positive and a minus sign if the time span is negative.
 * **-** -- Replaced by a space if the time span is positive, and a minus sign if the time span is negative.
 * **y** -- Number of years.
-* **d** -- Number of days.
+* **d** -- Number of days.  When using the `KDT` prefix, one is added to this number so the display matches the KSP UT day (so Year 1 Day 1 appears as 01:001, instead of 01:000).  When using `MET`, the day number is unchanged.
 * **D** -- Number of whole days, i.e. assuming that there will be no years in the output.
 * **h** -- Number of hours.
 * **H** -- Number of whole hours, i.e. assuming that there will be no days or years in the output.
