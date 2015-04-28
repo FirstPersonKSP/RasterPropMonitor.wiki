@@ -1,4 +1,4 @@
-### RasterPropMonitor v0.19-dev
+### RasterPropMonitor v0.19
 
 Significant Changes:
 * The formatting string KDT (previously used for displaying UT and MET) now adds one to the day field (lower-case 'ddd').  This change will allow UTSECS displayed with `yyy:ddd` to match the UT displayed by the KSP UI.  A new formatting string MET can be used for situations where that feature is undesirable (such as for METSECS).  The whole days field `DDD` is unchanged, so displays using `KDT+DDDD:hh:mm:ss` for METSECS are unaffected by this change.
@@ -15,6 +15,6 @@ New Features:
 
 Bug Fixes:
 * TGTRELX, TGTRELY, TGTRELZ fixed courtesy artwhaley.
-* 0.90 compatibility fixes.
+* KSP 1.0 compatibility fixes.
 
 For prior changes, see [[Changes in previous versions]].
