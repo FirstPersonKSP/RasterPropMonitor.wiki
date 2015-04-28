@@ -17,4 +17,8 @@ Bug Fixes:
 * TGTRELX, TGTRELY, TGTRELZ fixed courtesy artwhaley.
 * KSP 1.0 compatibility fixes.
 
+Miscellany:
+* Bundled Module Manager updated to version 2.6.1.
+* MechJebRPM compiled against MechJeb 2.5.
+
 For prior changes, see [[Changes in previous versions]].
