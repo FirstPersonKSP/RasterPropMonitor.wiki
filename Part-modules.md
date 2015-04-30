@@ -30,12 +30,13 @@ The biggest disadvantage this version has is that when looking from inside of an
         name = JSITransparentPod
     }
 
-There are four optional parameters to control it's auxiliary function -- changing shaders on transforms of the pod:
+There are four optional parameters to control it's auxiliary function -- changing shaders on transforms of the pod and one parameter to help lower-performance computers:
 
 * **transparentTransforms** -- A '|'-separated list of transforms that need to have their shader changed. This list is empty by default, if you give no transform names, no shader flipping will be performed.
 * **transparentShaderName** -- The shader to substitute. Defaults to `"Transparent/Specular"`.
 * **opaqueShaderName** -- Empty by default. If this is given, instead of restoring the original shaders when the pod needs to go to a non-transparent shader, the given named shader will be used.
 * **restoreShadersOnIVA** -- Defaults to true. If true, shaders changed by transparentTransforms will be returned to original state when the user goes IVA.
+* **disableLoadingInEditor** -- Defaults to false.  If true, pod transparency is disabled in the VAB and SPH.  Note that this can lead to odd looking parts in the editor, so it should not be used unless it provides a significant performance improvement.
 
 The reason for the whole changing-shaders-around circus is the fact that it is impossible *(unless someone can figure out a workaround and I have established this someone is probably not me)* to show transparent pods while the user is in IVA without unavoidable display artifacts due to inherent KSP limitations. The shader swapping trick allows you to conceal this fact by displaying non-transparent windows while in IVA and transparent windows while out of IVA.
 
