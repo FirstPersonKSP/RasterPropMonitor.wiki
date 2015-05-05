@@ -278,7 +278,8 @@ That is, variables relating to the state of KSP itself.
 * **TIMETOIMPACTSECS** -- A very, very rough estimate of the time of contact with the ground, provided no further thrust is applied. Does not take atmosphere or slamming into the side of a mountain into consideration, nor does it account for the fact planets are round. Should still be useful. Returns -1 if you aren't falling down yet.
 * **SITUATION** -- Current vessel situation, i.e "flying", "orbiting", etc. A predefined string.
 * **RANDOM** -- A random number between 0 and 1. Useless on itself but may be interesting when used as an input to JSIVariableAnimator.
-* **PODTEMPERATURE** -- The temperature of the exterior of the pod in some arbitrary units. Units become less arbitrary when using Deadly Reentry.
+* **PODTEMPERATURE**, **PODTEMPERATUREKELVIN** -- The temperature of the exterior of the pod in Celsius and Kelvin, respectively.
+* **EXTERNALTEMPERATURE**, **EXTERNALTEMPERATUREKELVIN** -- The temperature outside of the craft, again in Celsius and Kelvin.
 * **SLOPEANGLE** -- The angle between the normal vector of the surface and vertical, i.e. how high would your pitch be if your vertically-oriented ship landed there. Always positive when it's known. Returns -1 if it isn't, so you can hide the output.
 * **BIOMENAME** -- The name of the biome the ship is currently in as per science experiment description -- exactly the way MechJeb returns it, because that is where the method originally comes from.
 * **BIOMEID** -- The same, but reduced to the name of the biome itself, without distinguishing between altitudes and other conditions.
