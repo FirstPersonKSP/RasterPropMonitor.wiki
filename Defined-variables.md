@@ -277,6 +277,7 @@ That is, variables relating to the state of KSP itself.
 * **SCIENCEDATA** -- Amount of science data in Mits stored in the entire vessel.
 * **GEAR**, **BRAKES**, **SAS**, **LIGHTS**, **RCS** -- Status of the said systems returned as 1 if they are turned on and 0 if they are turned off. To format it in a smooth fashion, use a variation on `{0:on;;OFF}` format string.
 * **TIMETOIMPACTSECS** -- A very, very rough estimate of the time of contact with the ground, provided no further thrust is applied. Does not take atmosphere or slamming into the side of a mountain into consideration, nor does it account for the fact planets are round. Should still be useful. Returns -1 if you aren't falling down yet.
+* **SUICIDEBURNSTARTSECS** -- An estimate of how many seconds remain before you need to burn retrograde at full thrust to avoid lithobraking.  Returns -1 if your periapsis is positive, or if it's too late.
 * **SITUATION** -- Current vessel situation, i.e "flying", "orbiting", etc. A predefined string.
 * **RANDOM** -- A random number between 0 and 1. Useless on itself but may be interesting when used as an input to JSIVariableAnimator.
 * **PODTEMPERATURE**, **PODTEMPERATUREKELVIN** -- The temperature of the exterior of the pod in Celsius and Kelvin, respectively.
