@@ -174,6 +174,7 @@ These variables produce numeric output. If you wish to format it into degrees, m
   there's no target.
 * **TARGETDISTANCE** -- Distance to the target in meters. -1 if there's
   no target.
+* **TARGETGROUNDDISTANCE** -- Distance to the target in meters, as measured from the ground.  This makes sense to measure ground distance from the vessel to the target, since it measures the distance from the ground directly below the vessel to the ground directly below the target.  -1 if there's no target or if the target is a planet or moon.
 * **TARGETSEMIMAJORAXIS** -- The semimajor axis of the target's orbit.
 * **TARGETDISTANCEX**, **TARGETDISTANCEY**, **TARGETDISTANCEZ** -- Distance
   to the target separated by axis.
