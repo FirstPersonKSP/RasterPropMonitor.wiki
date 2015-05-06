@@ -291,7 +291,7 @@ That is, variables relating to the state of KSP itself.
 * **SPEEDDISPLAYMODE** -- Current state of the global FlightUI speed display mode (the surface/orbit/target switch in GUI and in IVA). Affects what the prograde/retrograde markers on the navball actually mean. Returns 1 if the mode is Orbit, 0 if the mode is Surface, and -1 if the mode is Target, i.e. to display it, you can use `{0:ORB;TGT;SRF}` or something to that effect.
 * **STAGE** -- Number of current stage.
 * **STAGEREADY** -- 1 when the next stage can be separated right now, 0 otherwise.
-* **SUICIDEBURNSTARTSECS** -- An estimate of how many seconds remain before you need to burn retrograde at full thrust to avoid lithobraking.  Returns -1 if your periapsis is positive, or if it's too late.
+* **SUICIDEBURNSTARTSECS** -- An estimate of how many seconds remain before you need to burn retrograde at full thrust to avoid lithobraking.  Returns NaN if your periapsis is positive or the equation otherwise can't be solved.
 * **TIMETOIMPACTSECS** -- A very, very rough estimate of the time of contact with the ground, provided no further thrust is applied. Does not take atmosphere or slamming into the side of a mountain into consideration, nor does it account for the fact planets are round. Should still be useful. Returns -1 if you aren't falling down yet.
 
 ## Compound conditions
