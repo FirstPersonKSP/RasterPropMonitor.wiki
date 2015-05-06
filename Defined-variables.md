@@ -272,26 +272,27 @@ That is, variables relating to the state of KSP itself.
 
 ## Miscellanneous
 
-* **STAGE** -- Number of current stage.
-* **STAGEREADY** -- 1 when the next stage can be separated right now, 0 otherwise.
-* **SCIENCEDATA** -- Amount of science data in Mits stored in the entire vessel.
-* **GEAR**, **BRAKES**, **SAS**, **LIGHTS**, **RCS** -- Status of the said systems returned as 1 if they are turned on and 0 if they are turned off. To format it in a smooth fashion, use a variation on `{0:on;;OFF}` format string.
-* **TIMETOIMPACTSECS** -- A very, very rough estimate of the time of contact with the ground, provided no further thrust is applied. Does not take atmosphere or slamming into the side of a mountain into consideration, nor does it account for the fact planets are round. Should still be useful. Returns -1 if you aren't falling down yet.
-* **SUICIDEBURNSTARTSECS** -- An estimate of how many seconds remain before you need to burn retrograde at full thrust to avoid lithobraking.  Returns -1 if your periapsis is positive, or if it's too late.
-* **SITUATION** -- Current vessel situation, i.e "flying", "orbiting", etc. A predefined string.
-* **RANDOM** -- A random number between 0 and 1. Useless on itself but may be interesting when used as an input to JSIVariableAnimator.
-* **PODTEMPERATURE**, **PODTEMPERATUREKELVIN** -- The temperature of the exterior of the pod in Celsius and Kelvin, respectively.
-* **EXTERNALTEMPERATURE**, **EXTERNALTEMPERATUREKELVIN** -- The temperature outside of the craft, again in Celsius and Kelvin.
-* **SLOPEANGLE** -- The angle between the normal vector of the surface and vertical, i.e. how high would your pitch be if your vertically-oriented ship landed there. Always positive when it's known. Returns -1 if it isn't, so you can hide the output.
+* **AGMEMO0**..**AGMEMO9** -- The ten Action Group label variables are parsed out of the vessel description that you can edit while in VAB/SPH. Any line that starts with `AG0=`,`AG1=`...`AG9=` will be parsed and returned as a string to enable you to let the user mark action group switches. If the line contains a `|` character, the portion of the line before this character will be returned if the action group is active, while the portion of the line after this character will be returned if it is not.
+* **AGSTATE0**..**AGSTATE9** -- Ten Action Group state variables return 1 if the specified action group is 'on' and 0 if it's 'off'. *(They actually are 'on' and 'off' even though they often aren't used that way.)*
 * **BIOMENAME** -- The name of the biome the ship is currently in as per science experiment description -- exactly the way MechJeb returns it, because that is where the method originally comes from.
 * **BIOMEID** -- The same, but reduced to the name of the biome itself, without distinguishing between altitudes and other conditions.
-* **SPEEDDISPLAYMODE** -- Current state of the global FlightUI speed display mode (the surface/orbit/target switch in GUI and in IVA). Affects what the prograde/retrograde markers on the navball actually mean. Returns 1 if the mode is Orbit, 0 if the mode is Surface, and -1 if the mode is Target, i.e. to display it, you can use `{0:ORB;TGT;SRF}` or something to that effect.
+* **EXTERNALTEMPERATURE**, **EXTERNALTEMPERATUREKELVIN** -- The temperature outside of the craft, again in Celsius and Kelvin.
+* **FLIGHTUIMODE** -- Returns 1 if the UI is in the Docking mode, -1 if it's in the Staging mode, 0 if it's in the Orbital mode, i.e. in the map view.
+* **GEAR**, **BRAKES**, **SAS**, **LIGHTS**, **RCS** -- Status of the said systems returned as 1 if they are turned on and 0 if they are turned off. To format it in a smooth fashion, use a variation on `{0:on;;OFF}` format string.
 * **ISDOCKINGPORTREFERENCE** -- Returns 1 if the current reference transform ('control from here') part is a docking port, 0 otherwise. It cannot normally be 1 unless the user changes it with JSITargetMenu page handler.
 * **ISCLAWREFERENCE** -- Does the same as above for grappling claws, which also can be reference parts.
 * **ISREMOTEREFERENCE** -- Returns 1 if the reference part is something other than *a* pod, like a docking port or a claw. Will still return 0 if it's not the same pod the player is in.
-* **AGMEMO0**..**AGMEMO9** -- The ten Action Group label variables are parsed out of the vessel description that you can edit while in VAB/SPH. Any line that starts with `AG0=`,`AG1=`...`AG9=` will be parsed and returned as a string to enable you to let the user mark action group switches. If the line contains a `|` character, the portion of the line before this character will be returned if the action group is active, while the portion of the line after this character will be returned if it is not.
-* **AGSTATE0**..**AGSTATE9** -- Ten Action Group state variables return 1 if the specified action group is 'on' and 0 if it's 'off'. *(They actually are 'on' and 'off' even though they often aren't used that way.)*
-* **FLIGHTUIMODE** -- Returns 1 if the UI is in the Docking mode, -1 if it's in the Staging mode, 0 if it's in the Orbital mode, i.e. in the map view.
+* **LATERALBRAKEDISTANCE** -- Returns an estimate of the shortest distance that would be required to shed all lateral speed.  This could be useful when trying to make a precision landing.  Returns -1 if the estimate can't be made (for instance, if there's 0 thrust available).
+* **PODTEMPERATURE**, **PODTEMPERATUREKELVIN** -- The temperature of the exterior of the pod in Celsius and Kelvin, respectively.
+* **RANDOM** -- A random number between 0 and 1. Useless on itself but may be interesting when used as an input to JSIVariableAnimator.
+* **SCIENCEDATA** -- Amount of science data in Mits stored in the entire vessel.
+* **SITUATION** -- Current vessel situation, i.e "flying", "orbiting", etc. A predefined string.
+* **SLOPEANGLE** -- The angle between the normal vector of the surface and vertical, i.e. how high would your pitch be if your vertically-oriented ship landed there. Always positive when it's known. Returns -1 if it isn't, so you can hide the output.
+* **SPEEDDISPLAYMODE** -- Current state of the global FlightUI speed display mode (the surface/orbit/target switch in GUI and in IVA). Affects what the prograde/retrograde markers on the navball actually mean. Returns 1 if the mode is Orbit, 0 if the mode is Surface, and -1 if the mode is Target, i.e. to display it, you can use `{0:ORB;TGT;SRF}` or something to that effect.
+* **STAGE** -- Number of current stage.
+* **STAGEREADY** -- 1 when the next stage can be separated right now, 0 otherwise.
+* **SUICIDEBURNSTARTSECS** -- An estimate of how many seconds remain before you need to burn retrograde at full thrust to avoid lithobraking.  Returns -1 if your periapsis is positive, or if it's too late.
+* **TIMETOIMPACTSECS** -- A very, very rough estimate of the time of contact with the ground, provided no further thrust is applied. Does not take atmosphere or slamming into the side of a mountain into consideration, nor does it account for the fact planets are round. Should still be useful. Returns -1 if you aren't falling down yet.
 
 ## Compound conditions
 
