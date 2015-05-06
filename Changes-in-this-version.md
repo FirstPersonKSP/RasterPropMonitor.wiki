@@ -11,6 +11,7 @@ For KSP 1.0.2.  MechJebRPM built against MechJeb 2.5.
 
 ####Fixes:
 * VesselView flicker has been resolved.  Issue #178.
+* Can no longer EVA when the Astronaut Complex is level 1.  Issue #183.
 
 
 For prior changes, see [[Changes in previous versions]].
