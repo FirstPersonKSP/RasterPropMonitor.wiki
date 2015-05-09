@@ -9,10 +9,16 @@ For KSP 1.0.2.  MechJebRPM built against MechJeb 2.5.
 * SUICIDEBURNSTARTSECS - estimates how soon a full-thrust retrograde burn needs to start in order to land.  Issue #162.
 * TARGETGROUNDDISTANCE - the distance between the vessel and the target, as measured on the ground.  Issue #162.
 
+####New Features:
+* Contract nav waypoints appear on the PFD.  Issue #152.
+* HullCam VDS wide-angle camera is now supported.  Issue #189.
 
 ####Fixes:
 * VesselView flicker has been resolved.  Issue #178.
 * Can no longer EVA when the Astronaut Complex is level 1.  Issue #183.
+* Max Thrust computation is correct when in atmosphere.  Issue #186.
 
+####Known Issues:
+* The new IVAs introduced in KSP 1.0 do not have RPM patches.  Community contributions would be appreciated.  Issue #174.
 
 For prior changes, see [[Changes in previous versions]].
