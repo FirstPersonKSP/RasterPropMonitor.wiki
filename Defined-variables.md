@@ -12,6 +12,7 @@ There are currently no provisions to use any kind of mathematical or logical exp
 * **VERTSPEEDLOG10** -- Vertical speed in a pseudo-log10 format, where speeds between -1 and 1 are unchanged, and values outside that range are converted using (log10(abs(vertical speed))+1) * sign(vertical speed). For instance, -100m/s becomes -3.  This format is useful for scaled vertical speed indicators.
 * **VERTSPEEDROUNDED** -- Vertical speed rounded to 0.05, for use in indicators rather than straight display.
 * **SURFSPEED** -- Surface speed in m/s.
+* **SURFSPEEDMACH** -- Surface speed as a Mach number (Mach 1 is the speed of sound).
 * **ORBTSPEED** -- Orbital speed in m/s.
 * **TRGTSPEED** -- Speed relative to target in m/s.
 * **APPROACHSPEED** -- Speed of approach to target rather than just relative to target. Positive if you're closing in, negative if you're gaining distance.
@@ -284,6 +285,8 @@ That is, variables relating to the state of KSP itself.
 * **ISREMOTEREFERENCE** -- Returns 1 if the reference part is something other than *a* pod, like a docking port or a claw. Will still return 0 if it's not the same pod the player is in.
 * **LATERALBRAKEDISTANCE** -- Returns an estimate of the shortest distance that would be required to shed all lateral speed.  This could be useful when trying to make a precision landing.  Returns -1 if the estimate can't be made (for instance, if there's 0 thrust available).
 * **PODTEMPERATURE**, **PODTEMPERATUREKELVIN** -- The temperature of the exterior of the pod in Celsius and Kelvin, respectively.
+* **PODMAXTEMPERATURE**, **PODMAXTEMPERATUREKELVIN** -- The maximum temperature of the pod in Celsius and Kelvin.
+* **PODNETFLUX** -- The net flux affecting the pod.  If this value is negative, the pod is cooling; if it's positive, the pod is warming.
 * **RANDOM** -- A random number between 0 and 1. Useless on itself but may be interesting when used as an input to JSIVariableAnimator.
 * **SCIENCEDATA** -- Amount of science data in Mits stored in the entire vessel.
 * **SITUATION** -- Current vessel situation, i.e "flying", "orbiting", etc. A predefined string.
