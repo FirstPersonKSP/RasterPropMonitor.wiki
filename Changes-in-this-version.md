@@ -13,7 +13,6 @@ For KSP 1.0.2.  MechJebRPM built against MechJeb 2.5.
 * TARGETGROUNDDISTANCE - the distance between the vessel and the target, as measured on the ground.  Issue #162.
 
 ####New Features:
-* Contract nav waypoints appear on the PFD.  Issue #152.
 * HullCam VDS wide-angle camera is now supported.  Issue #189.
 * New props in the library using stock models.
 * A mechanical switch model in the prop library created by Alexustas, available under the terms of CC 3.0 BY-NC-SA, plus some props using them.
