@@ -98,6 +98,8 @@ Once the scale is defined, you have a choice of four actuation modes. Only one o
 #### Animation mode
 * **animationName** -- Name of the animation to run.
 * **animateExterior** -- If this variable is present, the animation is located on the exterior of the pod, otherwise, it is searched for on the prop itself.
+* **loopingAnimation** -- If this variable is present, the animation loops (plays continuously) when the variable animator is in threshold mode (see below) and the threshold conditions are met.  If the variable goes out of the threshold range, the animation stops, and it is reset to the beginning of the animation loop (or the end if `reverse` is set).
+* **animationSpeed** -- How quickly a looping animation plays.
 
 Animation mode is actually the easiest to use, since you define everything else in the Unity editor when defining the animation -- the beginning and end of the scale will correspond to the first and last frame respectively.
 
@@ -150,6 +152,7 @@ Threshold mode works regardless of which actuation method you choose, and is ini
 * **alarmMustPlayOnce** -- A boolean, defaults to false. If true, the alarm sound must finish playing and cannot be interrupted by the threshold condition disappearing.
 * **alarmSoundLooping** -- A boolean. True if the alarm should loop when it's triggered. Defaults to false.
 * **alarmShutdownButton** -- The name of a collider clicking which with a mouse will stop the sound alarm. Stopping the sound will have no effect on the state of the animation. If the variable isn't present, there will be no way to stop the alarm.
+* **resourceAmount** -- The amount of electrical charge consumed per second when the threshold is true.  If there is not enough power to meet this demand, the animator switches off.  The default is 0.0.
 
 For example, this will create an animated "low fuel" alarm light that will engage when you drop to 10% of total fuel capacity and play a looping alarm sound, which will be stopped when the user clicks it:
 
