@@ -23,6 +23,7 @@ For KSP 1.0.2.  MechJebRPM built against MechJeb 2.5.
 * VesselView flicker has been resolved.  Issue #178.
 * Can no longer EVA when the Astronaut Complex is level 1.  Issue #183.
 * Max Thrust computation is correct when in atmosphere.  Issue #186.
+* JSITransparentPod problem in the ASET ERS command pod is fixed.  Issue #201.
 
 ####Known Issues:
 * The new IVAs introduced in KSP 1.0 do not have RPM patches.  Community contributions would be appreciated.  Issue #174.
