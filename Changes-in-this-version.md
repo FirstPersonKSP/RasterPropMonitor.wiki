@@ -16,6 +16,8 @@ For KSP 1.0.2.  MechJebRPM built against MechJeb 2.5.
 * HullCam VDS wide-angle camera is now supported.  Issue #189.
 * New props in the library using stock models.
 * A mechanical switch model in the prop library created by Alexustas, available under the terms of CC 3.0 BY-NC-SA, plus some props using them.
+* Custom mapped variables, allowing IVA makers to rescale values.  Issue #202.
+* Looping animation support in JSIVariableAnimator, as well as optional electrical charge consumption.  Currently only available for threshold variables.  Issue #197.
 
 ####Fixes:
 * VesselView flicker has been resolved.  Issue #178.
