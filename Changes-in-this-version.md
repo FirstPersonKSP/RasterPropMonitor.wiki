@@ -28,4 +28,9 @@ For KSP 1.0.2.  MechJebRPM built against MechJeb 2.5.
 ####Known Issues:
 * The new IVAs introduced in KSP 1.0 do not have RPM patches.  Community contributions would be appreciated.  Issue #174.
 
+### Upcoming changes
+
+####New Variables
+* ENGINEFLAMEOUTALARM - triggered when any active engine flames out (out of fuel, out of oxygen, etc).
+
 For prior changes, see [[Changes in previous versions]].
