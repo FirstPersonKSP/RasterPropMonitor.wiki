@@ -312,4 +312,5 @@ To make it easier for IVA developers to customize their indicators, one can now 
 * **DOCKINGANGLEALARM** -- Returns 1 if the target is a docking node, it's 10m away or closer, you're approaching the target, and it's X and Y deviation angles are higher than 1.5 degrees.
 * **DOCKINGSPEEDALARM** -- Returns 1 if the target is a docking node, it's 15m away or closer and you're approaching the target faster than at 2.5m/s.
 * **ENGINEOVERHEATALARM** -- Returns 1 if any of the currently enabled engines has a temperature that is 0.9 of it's explosion temperature or higher. *(For reference, MechJeb limits the thrust when engines heat up to 0.95)*
+* **ENGINEFLAMEOUTALARM** -- Returns 1 if any of the current enabled engines have flamed out (either an air-breather that has no air, or an engine that's out of fuel).
 * **PODTEMPERATUREALARM** -- Returns 1 if the temperature of the pod itself is over 85% of it's maximum temperature, 0 if it's over 75%, and -1 otherwise.
