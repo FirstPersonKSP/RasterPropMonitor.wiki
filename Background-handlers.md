@@ -23,6 +23,8 @@ There is one extra optional parameter that only makes sense for background handl
 
 ### JSIGraphingBackground
 
+<p align="center"><img src="http://imagizer.imageshack.us/v2/640x480q90/910/z0fYVd.png" border="0"></p>
+
 This background handler provides a way to display multiple bar-graph styled information displays on a page.  These graphs can be used to provide visual information based on any defined variable in RPM.  Setting up a graphing background in the page handler is simple:
 
      BACKGROUNDHANDLER
