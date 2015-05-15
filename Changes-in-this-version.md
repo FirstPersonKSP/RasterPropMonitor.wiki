@@ -33,4 +33,10 @@ For KSP 1.0.2.  MechJebRPM built against MechJeb 2.5.
 ####New Variables
 * ENGINEFLAMEOUTALARM - triggered when any active engine flames out (out of fuel, out of oxygen, etc).
 
+####New Features
+* JSIGraphingBackground - allows multiple highly-configurable bar graphs and "indicator lamps" to be drawn on the background of a page.  Issue #203.
+
+####Fixes:
+* NREs initializing JSISwitchableVariableLabel have been eliminated (didn't affect game play, but did show up in the log).  Issue #209.
+
 For prior changes, see [[Changes in previous versions]].
