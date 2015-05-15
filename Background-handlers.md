@@ -21,6 +21,75 @@ There is one extra optional parameter that only makes sense for background handl
 
 ## Included background handlers
 
+### JSIGraphingBackground
+
+This background handler provides a way to display multiple bar-graph styled information displays on a page.  These graphs can be used to provide visual information based on any defined variable in RPM.  Setting up a graphing background in the page handler is simple:
+
+     BACKGROUNDHANDLER
+     {
+        name = JSIGraphingBackground
+        method = RenderBackground
+        layout = ascentGraph
+     }
+
+* **layout** - The name of the RPM_GRAPHING_BACKGROUND node that describes the page's layout.
+
+Due to the potential complexity of the graphs, most of the configuration is done separately from the MFD's page setup:
+
+    RPM_GRAPHING_BACKGROUND
+    {
+       layout = ascentGraph
+       backgroundColor = 0,0,8,255
+    
+       DATA_SET
+       {
+          borderPosition = 32,64,48,256
+          borderWidth = 3
+          borderColor = 228,228,255,255
+    
+          graphType = VerticalUp
+          variableName = ALTITUDE
+          scale = 0,ORBITBODYATMOSPHERETOP
+          passiveColor = 0,192,255,255
+          activeColor = 0,0,128,255
+       }
+    }
+
+####Layout Options:
+There are only two configuration options in the RPM_GRAPHING_BACKGROUND.
+
+* **layout** -- The name of this layout node.
+* **backgroundColor** -- The background color of this node.  The page is cleared to this color before drawing anything.
+
+####Data Set Options:
+The Data Set contains the information needed to display one graph.  There can be any number of `DATA_SET` entries in a single layout.  Many of the descriptions are similar to the JSIVariableAnimator's use for color shifting.
+
+* **borderPosition** -- (Required) Describes the top-left corner and the width of a graph in pixels, measured from the top-left corner of the display.  Even if there is no border drawn, these values are required.
+* **borderWidth** -- (Optional) An integer that tells RPM how many pixels wide the border will be.  If omitted or set to zero, no border is drawn.
+* **borderColor** -- (Optional) The RGBA color of the border.  If omitted, no border is drawn.
+* **graphType** -- (Required) The style of graph.  See below for the complete listing and descriptions.
+* **variableName** -- (Required) The defined or custom variable that controls drawing this graph.
+* **scale** -- (Required) The range of values to be considered when graphing.  Can be numeric or variables.
+* **passiveColor** -- The fill color of the graph when the variable is below the bottom of the scale.  Defaults to clear if omitted.
+* **activeColor** -- The fill color of the graph when the variable is above the top of the scale.  Defaults to clear if omitted.
+* **threshold** -- (Optional) Can be used to put the graph in threshold mode, where the passive color is used if the variable is outside of the threshold's range, and the active color is used otherwise.  Particularly useful for a `Lamp` graphType.
+* **reverse** -- (Optional) When set to `true`, it inverts the results (for instance, to report values outside of a threshold's range instead of within the threshold range).
+
+####Graph Types
+There are seven graph types available for a JSIGraphingBackground:
+* `HorizontalLeft` -- A graph that fills in from the right side, growing to the left.
+* `HorizontalRight` -- A graph that fills in from the left side, growing to the right.
+* `HorizontalSplit` -- A graph that grows from the middle, expanding either left or right, depending on whether the variable is less than or greater than the mean of the scale's two ends.
+* `Lamp` -- A solid block that fills the defined region.  This can be used to simulate the backlight of an indicator lamp, for instance.
+* `VerticalDown` -- A graph that fills in from the top side, growing down.
+* `VerticalSplit` -- A graph that grows from the middle, expanding either down or up, depending on whether the variable is less than or greater than the mean of the scale's two ends.
+* `VerticalUp` -- A graph that fills in from the bottom side, growing up.
+
+#### Details and Notes
+The defined variable is evaluated based on the scale, and a normalized value (in the range of 0.0 - 1.0) results.  This value is used to blend between the passiveColor and activeColor, and it's used to control the proportion of the bar graph that's drawn.  In the case of a split graph, a normalized value of 0.5 will draw a single line right in the middle of the graph, while values less than 0.5 will fill to the left or bottom of the graph, and values greater than 0.5 will fill the other sides.  If `reverse` is set to true, the normalized value is subtracted from 1.0.
+
+Data Sets are drawn in the order they are listed, and multiple data sets can draw to the same location.  One way to make use of this feature is to have multiple colored lamps that draw in the same location with different criteria (for instance, an amber lamp when fuel is between 10% and 25%, and a red lamp when fuel is below 10%).
+
 ### JSIHeadsUpDisplay
 
 This background handler is intended to represent a 2D type flight display, such as what one might use for a heads-up display in an aircraft, as opposed to the more space-oriented navball. It includes a number of configurable features that can make it useful for far more than just a HUD / PFD.
