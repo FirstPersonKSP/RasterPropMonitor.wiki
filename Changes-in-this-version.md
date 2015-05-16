@@ -26,6 +26,7 @@ For KSP 1.0.2.  MechJebRPM built against MechJeb 2.5.
 * JSITransparentPod problem in the ASET ERS command pod is fixed.  Issue #201.
 
 ####Known Issues:
+* The HUD looks bad in OpenGL.  Issue #155.
 * The new IVAs introduced in KSP 1.0 do not have RPM patches.  Community contributions would be appreciated.  Issue #174.
 
 ### Upcoming changes
