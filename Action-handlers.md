@@ -59,6 +59,8 @@ This module is part of MechJebRPM.dll and provides access to SmartASS and other 
 * **ButtonForceRoll90**/**ButtonForceRoll90State** -- Enables Force Roll, and sets the orientation to +90.  The button state is on when Force Roll is engaged, and the roll is set to +90.
 * **ButtonForceRoll180**/**ButtonForceRoll180State** -- Enables Force Roll, and sets the orientation to 180.  The button state is on when Force Roll is engaged, and the roll is set to 180.
 * **ButtonForceRoll270**/**ButtonForceRoll270State** -- Enables Force Roll, and sets the orientation to -90.  The button state is on when Force Roll is engaged, and the roll is set to -90.
+* **ButtonHorizontalPlus**/**ButtonHorizontalPlusState** -- HVEL+
+* **ButtonHorizontalMinus**/**ButtonHorizontalMinusState** -- HVEL-
 * **ButtonKillRot**/**ButtonKillRotState** -- KILL ROT
 * **ButtonLandingGuidance**/**ButtonLandingGuidanceState** -- Engage the MechJeb Landing Guidance pilot.  If a valid ground target is targeted, this button acts as "Land at Target".  Otherwise, this button acts as "Land Somewhere".  The button is in the 'on' state when the landing pilot is enabled.
 * **ButtonNode**/**ButtonNodeState** --  NODE
@@ -76,5 +78,8 @@ This module is part of MechJebRPM.dll and provides access to SmartASS and other 
 * **ButtonRetrograde**/**ButtonRetrogradeState** -- RETROGRADE
 * **ButtonRvelMinus**/**ButtonRvelMinusState** -- RVEL-
 * **ButtonRvelPlus**/**ButtonRvelPlusState** -- RVEL+
+* **ButtonSurfacePrograde**/**ButtonSurfaceProgradeState** -- Surface velocity prograde
+* **ButtonSurfaceRetrograde**/**ButtonSurfaceRetrogradeState** -- Surface velocity retrograde
 * **ButtonTargetMinus**/**ButtonTargetMinusState** -- TGT-
 * **ButtonTargetPlus**/**ButtonTargetPlusState** -- TGT+
+* **ButtonVerticalPlus**/**ButtonVerticalPlus** -- UP
