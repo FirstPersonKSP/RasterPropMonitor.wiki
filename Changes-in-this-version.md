@@ -29,15 +29,20 @@ For KSP 1.0.2.  MechJebRPM built against MechJeb 2.5.
 * The HUD looks bad in OpenGL.  Issue #155.
 * The new IVAs introduced in KSP 1.0 do not have RPM patches.  Community contributions would be appreciated.  Issue #174.
 
-### Upcoming changes
+### Upcoming changes in 0.19.4
 
 ####New Variables
 * ENGINEFLAMEOUTALARM - triggered when any active engine flames out (out of fuel, out of oxygen, etc).
 
 ####New Features
 * JSIGraphingBackground - allows multiple highly-configurable bar graphs and "indicator lamps" to be drawn on the background of a page.  Issue #203.
+* JSIActionGroupSwitch can be configured to be disabled unless a separate switch identified by `perPodMasterSwitchName` is switched on.  Issue #169.
+* New SURF MechJebRPM options (in the MJ menu and through RPMButtons callbacks) for surface prograde, retrograde, horizontal +, horizontal -, and Up (Vertical +).  Issue #206.
 
 ####Fixes:
 * NREs initializing JSISwitchableVariableLabel have been eliminated (didn't affect game play, but did show up in the log).  Issue #209.
+* Fixed JSITransparentPod (for real, this time).  Issue #205.
+* MFD pages now "remember" which page was showing when they were switched away, and they restore that page when they're switched back.  Issue #207.
+* A bug that caused the HUD ladder to flicker when on the launch pad (for rockets) has been fixed.  Issue #213.
 
 For prior changes, see [[Changes in previous versions]].
