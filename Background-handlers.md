@@ -75,6 +75,7 @@ The Data Set contains the information needed to display one graph.  There can be
 * **passiveColor** -- The fill color of the graph when the variable is below the bottom of the scale.  Defaults to clear if omitted.
 * **activeColor** -- The fill color of the graph when the variable is above the top of the scale.  Defaults to clear if omitted.
 * **threshold** -- (Optional) Can be used to put the graph in threshold mode, where the passive color is used if the variable is outside of the threshold's range, and the active color is used otherwise.  Particularly useful for a `Lamp` graphType.
+* **flashingDelay** -- (Optional) This value can be used to cause a threshold variable to flash, with the delay indicating how long the lamp will be on (or off) in seconds.
 * **reverse** -- (Optional) When set to `true`, it inverts the results (for instance, to report values outside of a threshold's range instead of within the threshold range).
 
 ####Graph Types
