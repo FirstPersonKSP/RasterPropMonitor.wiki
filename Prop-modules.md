@@ -90,7 +90,7 @@ Everything else is done in VARIABLESET blocks, and you can have as many as you l
 * **scale** -- `<variable or float value>,<variable or float value>` -- the first variable or value corresponds to the beginning of the scale, second variable or value corresponds to the end of the scale. 
 * **reverse** -- A boolean. If true, the actuation of the scale will be reversed.
 * **variableName** -- Name of the driving variable. This is actually something of a misnomer, in that it can also be a floating point number, i.e. you can drive a scale around a static number if you want to.
-
+* **stateMethod** -- Name of a RPM Buttons module and state method separated by a colon (eg `JSIInternalRPMButtons:ButtonClearTargetState`).  This value will return a 1 or 0 depending on whether the method is true or false.  Ignored if variableName is present in the VARIABLESET.
 For example, to drive a fuel gauge, you give it `scale = 0,SYSR_LIQUIDFUELMAX` and
 `variableName = SYSR_LIQUIDFUEL`.
 
