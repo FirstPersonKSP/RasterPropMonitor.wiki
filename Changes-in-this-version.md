@@ -12,6 +12,7 @@ For KSP 1.0.2. MechJebRPM built against MechJeb 2.5.1.
 * JSIVariableAnimator can query an RPM button state (or any method in a module that takes no parameters and returns a bool) using `stateMethod`.
 * MFD pages now "remember" which page was showing when they were switched away, and they restore that page when they're switched back.  Issue #207.
 * Mk1 inline and M3 cockpit RPM treatments courtesy Enceos on the forum.  Issue #174.
+* Some textures converted to DDS courtesy Enceos.
 
 ####Fixes:
 * NREs initializing JSISwitchableVariableLabel have been eliminated (didn't affect game play, but did show up in the log).  Issue #209.
