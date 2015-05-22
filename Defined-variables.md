@@ -1,8 +1,8 @@
 These are variables known to RasterPropMonitorComputer that powers much of the internals of this kit, which the components need to have on the pod that houses their IVA -- there is always exactly one per pod. Whenever this manual refers to variables, these are the ones it means. Over time, the list got very long and now contains something over 150 different values you can display or use to drive a prop.
 
-I am warning you that my understanding of the mathematics involved is practically nonexistent. If any variable isn't what you expect it should be, please detail in what way and if possible, what should I do to fix it. *(This particularly concerns TARGETANGLE variables, which people keep randomly saying are incorrect but never saying just how to compute correct ones)* If you feel a useful variable is missing, I'm ready to add it in, provided I don't need to write more than a page of code to acquire it. If I do need to write more than a page of code to acquire it, you always have the option of sending in a pull request, or failing that -- i.e. when the variables can only be acquired by interfacing to a third party plugin -- making your own [[Variable handlers]] to provide them.
+If you feel a useful variable is missing, I'm ready to add it in, provided I don't need to write more than a page of code to acquire it. If I do need to write more than a page of code to acquire it, you always have the option of sending in a pull request, or failing that -- i.e. when the variables can only be acquired by interfacing to a third party plugin -- making your own [[Variable handlers]] to provide them.
 
-There are currently no provisions to use any kind of mathematical or logical expressions as variables, and certain very good reasons not to do this. If you need a specific expression not covered in this list as it is, it's always possible to add one more variable, and currently this is preferred -- please poke me.
+There are currently no provisions to use any kind of mathematical or logical expressions as variables (with the exception of [[Custom Variables]]. If you need a specific expression not covered in this list as it is, it's always possible to add one more variable, and currently this is preferred -- please poke me.
 
 **See also** [[Variable handlers]].
 
@@ -17,8 +17,8 @@ There are currently no provisions to use any kind of mathematical or logical exp
 * **TRGTSPEED** -- Speed relative to target in m/s.
 * **APPROACHSPEED** -- Speed of approach to target rather than just relative to target. Positive if you're closing in, negative if you're gaining distance.
 * **HORZVELOCITY** -- Horizontal component of surface velocity in m/s.
-* **HORZVELOCITYFORWARD** -- Horizontal component of the surface velocity along the forward-back axis of the vessel. *(In KSP, 'up' is where the capsule is pointing on the navball, so typically the direction you're thrusting into is 'down' rather than 'back')*
-* **HORZVELOCITYRIGHT** -- Horizontal component of the surface velocity along the left-right axis of the vessel.
+* **HORZVELOCITYFORWARD** -- The forward/back component of the surface velocity.  For aircraft and rovers, "forward" is the front of the craft.  For landers, "forward" is the vector perpendicular to local surface "up" and craft "right".
+* **HORZVELOCITYRIGHT** -- Left/right component of the surface velocity.
 * **TGTRELX**, **TGTRELY**, **TGTRELZ**, -- Components of speed relative to target, in m/s.
 * **SELECTEDSPEED** -- Speed value that depends on which speed display mode (orbit, surface, target) is currently globally selected.
 * **BESTSPEEDATIMPACT** -- The highest speed you can be expected to have assuming that your current trajectory will result in a ground impact, and you maintain the highest possible thrust. 0 if you can't impact the ground anytime soon. A rough estimate.
@@ -37,6 +37,7 @@ There are currently no provisions to use any kind of mathematical or logical exp
 * **RADARALT** -- Altitude above the ground in meters.
 * **RADARALTOCEAN** -- Altitude above the ground OR above the sea level -- depending on whether you're flying over an ocean or not.
 * **ALTITUDEBOTTOM** -- Altitude above the ground from the currently lowest point of the ship, i.e. landing legs. Considered equal to RADARALT for all altitudes above 500 meters to save on processing, so direct display of this value is not recommended -- a VariableAnimator toggle light is a better idea.
+* **DISTTOATMOSPHERETOP** -- The distance in meters from the vessel to the top of the atmosphere, or 0 if the craft is above the atmosphere, or if there is no atmosphere.
 * **TERRAINHEIGHT** -- Height of the terrain itself, that is, altitude above the sea level minus radar altitude.
 * **TERRAINDELTA** -- How much the said height of terrain changed in the last second, in meters.
 * **ALTITUDELOG10**, **RADARALTLOG10**, **RADARALTOCEANLOG10**, **ALTITUDEBOTTOMLOG10**, **TERRAINHEIGHTLOG10** -- Each of these values returned in a pseudo-log10 format: For values between -1 and 1, the altitude is unchanged.  Values outside that range are converted using (log10(abs(vertical speed))+1) * sign(vertical speed). For instance, -100m becomes -3.  This format is useful for scaled altimeters.
@@ -272,6 +273,8 @@ That is, variables relating to the state of KSP itself.
 * **STOREDSTRING_**<*number*> -- Strings recovered from the MODULE definition block of RasterPropMonitorComputer, in order of appearance in the `storedStrings` configuration parameter, i.e. `STOREDSTRING_0`, `STOREDSTRING_1`, etc.
 
 ## Miscellanneous
+
+Per-pod persistent variables may be queried by prefixing the variable's name with `PERSISTENT_`.  Note that names are case-sensitive, so if the persistent variable has lower-case characters, you will need to use lower-case characters in the persistent variable.
 
 * **AGMEMO0**..**AGMEMO9** -- The ten Action Group label variables are parsed out of the vessel description that you can edit while in VAB/SPH. Any line that starts with `AG0=`,`AG1=`...`AG9=` will be parsed and returned as a string to enable you to let the user mark action group switches. If the line contains a `|` character, the portion of the line before this character will be returned if the action group is active, while the portion of the line after this character will be returned if it is not.
 * **AGSTATE0**..**AGSTATE9** -- Ten Action Group state variables return 1 if the specified action group is 'on' and 0 if it's 'off'. *(They actually are 'on' and 'off' even though they often aren't used that way.)*
