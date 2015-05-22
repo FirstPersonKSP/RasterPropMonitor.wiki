@@ -26,6 +26,14 @@ For KSP 1.0.2. MechJebRPM built against MechJeb 2.5.1.
 * Transparent Pods functionality doesn't work right in the VAB.  Issue #220.
 
 ### Upcoming changes in RasterPropMonitor v0.19.5
-* none yet
+
+#### New Variables:
+* DISTTOATMOSPHERETOP returns the vertical distance from the vessel to the top of the atmosphere (or 0 if the craft is above the atmosphere, or there is no atmosphere).  Issue #221.
+* Per-pod persistent variables can be queried with PERSISTENT_(variable name).  Keep in mind that persistent variables are case-sensitive, so this variable is, as well.  Issue #168.
+
+#### Fixes:
+* HORZVELOCITYRIGHT and HORZVELOCITYFORWARD both report surface-relative values.  HORZVELOCITYRIGHT is defined as the left-right component of the surface velocity vector, while HORZVELOCITYFORWARD is defined as the forward-back component of the surface velocity vector (where forward-back is derived from the cross product of local "up" and craft "right").  Issue #225.
+* Tourists can no longer EVA, or use any RPM controls, for that matter.  Issue #219.
+
 
 For prior changes, see [[Changes in previous versions]].
