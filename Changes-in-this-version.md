@@ -31,6 +31,7 @@ For KSP 1.0.2. MechJebRPM built against MechJeb 2.5.1.
 * DISTTOATMOSPHERETOP returns the vertical distance from the vessel to the top of the atmosphere (or 0 if the craft is above the atmosphere, or there is no atmosphere).  Issue #221.
 * IMPACTALARM returns 1 any time the surface velocity of the craft exceeds the `crashTolerance` rating of the pod.  This variable is intended for IVA makers in creating custom variables.
 * Per-pod persistent variables can be queried with PERSISTENT_(variable name).  Keep in mind that persistent variables are case-sensitive, so this variable is, as well.  Issue #168.
+* HEATSHIELDTEMPERATURE, HEATSHIELDTEMPERATUREKELVIN, HEATSHIELDTEMPERATUREFLUX - reports the temperature of the hottest heat shield on the craft (in Celsius and Kelvin), as well as the net flux on the part (to track whether it is heating or cooling).
 
 #### Fixes:
 * HORZVELOCITYRIGHT and HORZVELOCITYFORWARD both report surface-relative values.  HORZVELOCITYRIGHT is defined as the left-right component of the surface velocity vector, while HORZVELOCITYFORWARD is defined as the forward-back component of the surface velocity vector (where forward-back is derived from the cross product of local "up" and craft "right").  Issue #225.
