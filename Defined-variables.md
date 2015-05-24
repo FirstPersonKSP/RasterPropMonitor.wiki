@@ -317,3 +317,4 @@ To make it easier for IVA developers to customize their indicators, one can now 
 * **ENGINEOVERHEATALARM** -- Returns 1 if any of the currently enabled engines has a temperature that is 0.9 of it's explosion temperature or higher. *(For reference, MechJeb limits the thrust when engines heat up to 0.95)*
 * **ENGINEFLAMEOUTALARM** -- Returns 1 if any of the current enabled engines have flamed out (either an air-breather that has no air, or an engine that's out of fuel).
 * **PODTEMPERATUREALARM** -- Returns 1 if the temperature of the pod itself is over 85% of it's maximum temperature, 0 if it's over 75%, and -1 otherwise.
+* **IMPACTALARM** -- Returns 1 if the current surface velocity exceeds the pod's `crashTolerance` rating.  By itself, it's not useful (it'll be true in orbit, for instance) - this alarm value is intended to be used in a `CUSTOM_` compound variable.
