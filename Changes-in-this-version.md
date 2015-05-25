@@ -33,9 +33,13 @@ For KSP 1.0.2. MechJebRPM built against MechJeb 2.5.1.
 * Per-pod persistent variables can be queried with PERSISTENT_(variable name).  Keep in mind that persistent variables are case-sensitive, so this variable is, as well.  Issue #168.
 * HEATSHIELDTEMPERATURE, HEATSHIELDTEMPERATUREKELVIN, HEATSHIELDTEMPERATUREFLUX - reports the temperature of the hottest heat shield on the craft (in Celsius and Kelvin), as well as the net flux on the part (to track whether it is heating or cooling).
 
+#### New Features:
+* JSISteerableCameras now has a parameter `skipMissingCameras` that will skip over missing cameras when the user changes cameras (next camera / previous camera).
+
 #### Fixes:
 * HORZVELOCITYRIGHT and HORZVELOCITYFORWARD both report surface-relative values.  HORZVELOCITYRIGHT is defined as the left-right component of the surface velocity vector, while HORZVELOCITYFORWARD is defined as the forward-back component of the surface velocity vector (where forward-back is derived from the cross product of local "up" and craft "right").  Issue #225.
 * Tourists can no longer EVA, or use any RPM controls, for that matter.  Issue #219.
+* Internal code refactoring (compute fewer variables per update to reduce computation costs of the update).
 
 
 For prior changes, see [[Changes in previous versions]].
