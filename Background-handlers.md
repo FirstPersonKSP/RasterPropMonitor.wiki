@@ -221,6 +221,7 @@ Ooof, I'm not touching quaternions for at least a month after this one.
 
 ### JSISCANsatRPM
 
+**NOTE: SCANsat RPM is part of the SCANsat mapping plugin.  This documentation may be outdated.**
 This is a case of a background handler that interoperates with an alien plugin that I neither wrote nor include in the package -- it started out as a separate DLL, and went on to become part of it, so technically, it should be documented with it, but for the moment this section of the documentation will remain.
 
 This background handler will access the maps collected by the [SCANsat mapping plugin](https://github.com/S-C-A-N/SCANsat) and display them, marking them up with icons denoting things of interest. It lives within SCANsat.dll and is not available without it. If you set up a monitor page to use it, and SCANsat is not installed, the monitor will still work, you just won't have anything on the background on the particular page that calls it.
@@ -318,6 +319,8 @@ In this example, the handler will use ExtCam1 and ExtCam2.  ExtCam1 will have fo
 
 When the homeCrosshairColor parameter is set with a non-zero alpha value, a crosshair is drawn on the screen to indicate where the "home" position of the camera is.  The home position represents the location where yaw and pitch are both zero.  This crosshair also changes in size to represent the zoom level of the camera.  The size of the crosshair is controlled by iconPixelSize.  If the seekHome button is hooked up, pressing it will cause the camera to automatically center the crosshair.
 
+The parameter skipMissingCameras can be used to have JSISteerableCamera automatically skip over missing cameras.  This way, the user doesn't have to cycle over a bunch of blank screens to find functional cameras.  If the missing camera later is found, it will show up again when the user selects next / previous camera.  One application of this would be to have space station cameras listed on a ship's IVA, so the crew can use those station cameras when the ship's docked.
+
 Caveats:
 
 * Cameras mounted on a ship can clip through the surface of the ship, which looks pretty bad.  This is especially easy to see when using negative pitch values, so remember to check how things look at all of the pan extents.
@@ -337,26 +340,27 @@ Caveats:
 Configuration options:
 
 * **cameraTransform** -- Name of the camera transform that will be used to draw the background for the page. The reserved name `CurrentReferenceDockingPortCamera` also applies.
+* **flickerChance**, **flickerRange** -- Chance the camera has to randomly lose signal, defaults to zero. The syntax and rules are the same as for normal cameras.
 * **fovLimits** -- `<maximum>,<minimum>` the maximum and minimum field-of-view for the camera, in degrees.  The default is (60, 60).
-* **zoomRate** -- controls how quickly the zoom transitions, in degrees-per-second.  The default is 0.
-* **yawLimits** -- `<left>,<right>` the maximum amount the camera can pan to the left and right.  Negative values are to the left.  The left limit must be zero or less, while the right limit must be zero or more.  The default is (0, 0).
-* **yawRate** -- controls how quickly the camera pans from side-to-side, in degrees-per-second.  The default is 0.
+* **homeCrosshairColor** -- The color of a crosshair that is drawn to mark the "home" position of the camera (where yaw and pitch are both zero).
+* **iconPixelSize** -- The size of the target icon.
+* **nextCamera**, **prevCamera** -- The globalButtons that will select the next camera or previous camera connected to this background handler.
+* **pitchDown** -- Number of the globalButton that will pan the camera down.
 * **pitchLimits** -- `<up>,<down>` the maximum amount the camera can pan up and down.  Negative values are down.  The down limit must be zero or less, while the up limit must be zero or more.  The default is (0, 0).
 * **pitchRate** -- controls how quickly the camera pans up and down, in degrees-per-second.  The default is 0.
-* **zoomIn** -- Number of the globalButton that will zoom the camera in.
-* **zoomOut** -- Number of the globalButton that will zoom the camera out.
-* **yawLeft** -- Number of the globalButton that will pan the camera left.
-* **yawRight** -- Number of the globalButton that will pan the camera right.
 * **pitchUp** -- Number of the globalButton that will pan the camera up.
-* **pitchDown** -- Number of the globalButton that will pan the camera down.
+* **seekHome** -- The globalButtons ID that will cause the current camera to seek "home" (return the yaw and pitch to the default 0 setting).  It does not affect zoom (unless there's enough demand for that to reset, too).
 * **showTargetIcon** -- A Boolean (true/false) that controls whether an icon is drawn on the screen in the direction of the currently targeted item.  Defaults to false.
-* **iconPixelSize** -- The size of the target icon.
+* **skipMissingCameras** -- A Boolean that controls whether this module will skip over missing cameras when selecting next/previous camera.  When true, JSISteerable camera will automatically display the next/previous active camera, instead of a blank screen.  If the camera later becomes available, it will be visible the next time it is selected.
 * **targetIconColor** -- The color of the target icon.  Defaults to (255, 0, 255, 255) magenta.
 * **toggleTargetIcon** -- The number of the globalButton that toggles drawing the target icon.
-* **homeCrosshairColor** -- The color of a crosshair that is drawn to mark the "home" position of the camera (where yaw and pitch are both zero).
-* **flickerChance**, **flickerRange** -- Chance the camera has to randomly lose signal, defaults to zero. The syntax and rules are the same as for normal cameras.
-* **nextCamera**, **prevCamera** -- The globalButtons that will select the next camera or previous camera connected to this background handler.
-* **seekHome** -- The globalButtons ID that will cause the current camera to seek "home" (return the yaw and pitch to the default 0 setting).  It does not affect zoom (unless there's enough demand for that to reset, too).
+* **yawLimits** -- `<left>,<right>` the maximum amount the camera can pan to the left and right.  Negative values are to the left.  The left limit must be zero or less, while the right limit must be zero or more.  The default is (0, 0).
+* **yawLeft** -- Number of the globalButton that will pan the camera left.
+* **yawRate** -- controls how quickly the camera pans from side-to-side, in degrees-per-second.  The default is 0.
+* **yawRight** -- Number of the globalButton that will pan the camera right.
+* **zoomIn** -- Number of the globalButton that will zoom the camera in.
+* **zoomOut** -- Number of the globalButton that will zoom the camera out.
+* **zoomRate** -- controls how quickly the zoom transitions, in degrees-per-second.  The default is 0.
 
 ### JSIVariableGraph
 
