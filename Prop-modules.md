@@ -15,24 +15,25 @@ A function is included to enable and disable a light on the internal model, so y
 		switchSound = path/to/buttonbeep
 	}
 
-* **switchTransform** -- name of the collider transform on the switch that the user will be clicking. It is by default empty. It is perfectly legal for this module to have no switchTransform at all, in which case it is a 'slave' module existing purely for it's animation capabilities, for more on the usage of that see below.
+* **actionName** -- name of the action group or custom action. Valid names are: *gear*, *brakes*, *lights*, *rcs*, *sas*, *abort*, *stage*, *custom01*..*custom10*, *intlight*, *dummy*, *plugin*. The dummy action will produce a switch that animates but doesn't do anything, which can be used purely for effect or when the animation is the intended effect. "intlight" action will toggle an internal light source. The plugin action and its use is detailed in the page on [[Action handlers]].
 * **animationName** -- name of the animation to run. First frame of the animation is the 'off' position and last frame is the 'on' position. This is not a mandatory variable -- the switch doesn't have to be animated if, for example, you want it to use this module only for the sound effect instead.
 * **animateExterior** -- Boolean, defaults to false. If this is false, the module looks for the animation on the prop it lives in, if it is true, it searches for the animation on the part exterior -- this way, you can use an IVA switch to animate external elements of the pod.
-* **perPodPersistenceName** -- The state of switches which are not part of KSP standard action list (most importantly, 'dummy') is stored in the persistence file with a name unique to the prop the module lives in. It is possible to have a per-pod global name for a specific switch instead, which permits you to synchronise multiple switches or set up master-slave relationships between ActionGroupSwitch modules.
-* **perPodMasterSwitchName** -- The per-pod global name that can be used to disable this switch.  If a 'dummy' switch using this same name as its perPodPersistenceName is set to 'off', then this switch is disabled (and switched to off).  The other switch must be switched on before this switch will work.
-* **coloredObject** -- Name of the gameObject to change the material color on. Animation takes precedence.
-* **disabledColor** -- Color of that object when the switch is in the disabled state.
-* **enabledColor** -- Color of the object in an enabled state.
 * **colorName** -- Name of the color property to work with, `_EmissiveColor` by default.
-* **reverse** -- true if the animation (or color change) is to be played backwards, i.e. the "on" position is the first frame.
-* **customSpeed** -- A speed multiplier, permitting you to play the animation faster or slower than it normally is. 1 is normal speed and default.
-* **actionName** -- name of the action group or custom action. Valid names are: *gear*, *brakes*, *lights*, *rcs*, *sas*, *abort*, *stage*, *custom01*..*custom10*, *intlight*, *dummy*, *plugin*. The dummy action will produce a switch that animates but doesn't do anything, which can be used purely for effect or when the animation is the intended effect. "intlight" action will toggle an internal light source. The plugin action and it's use is detailed in the page on [[Action handlers]].
-* **internalLightName** -- name of the internal light to toggle, if needed. All lights sharing the same name will toggle at once.
-* **switchSound** -- An URL (in the KSP sense) of a sound file that will be played whenever the user flicks the switch or presses a button. By default uses a Squad-supplied switch sound (in Squad/Sounds) -- if you wish to disable it, put this variable into the config and keep it empty.
-* **switchSoundVolume** -- Volume of the switch sound, defaults to 0.5. 
-* **needsElectricCharge** -- Boolean, defaults to true. If the switch toggles an internal light source, it will check for the presence of electric charge on the vessel *(but not consume any)*. If there's no electric charge, internal lights will go out. No such checks will be performed if this variable is false.
+* **coloredObject** -- Name of the gameObject to change the material color on. Animation takes precedence.
 * **consumeOnToggle** -- The switch will consume a given resource when being toggled if this parameter is given. The format is `<Resource name as per resource.cfg>,<Amount to consume per switching>,<on|off|both>`. 'on' means 'while turning on', 'off' means 'while turning off'. Beware of master-slave switching consuming resources, as it may produce more complicated effects than you expect.
 * **consumeWhileActive** -- The switch will consume a given resource while in the 'on' position. The format is `<Resource name as per resource.cfg>,<consumption rate>`. A master-slave pair where the master consumes a resource while a slave consumes a negative amount of another resource can be used to produce a primitive resource converter.
+* **customSpeed** -- A speed multiplier, permitting you to play the animation faster or slower than it normally is. 1 is normal speed and default.
+* **disabledColor** -- Color of that object when the switch is in the disabled state.
+* **enabledColor** -- Color of the object in an enabled state.
+* **initialState** -- Valid only for switches using `dummy` or `intlight` that also define a `perPodPersistenceName`.  The initial state of the switch (so some switches can be set to 'on' at startup).
+* **internalLightName** -- name of the internal light to toggle, if needed. All lights sharing the same name will toggle at once.
+* **needsElectricCharge** -- Boolean, defaults to true. If the switch toggles an internal light source, it will check for the presence of electric charge on the vessel *(but not consume any)*. If there's no electric charge, internal lights will go out. No such checks will be performed if this variable is false.
+* **perPodMasterSwitchName** -- The per-pod global name that can be used to disable this switch.  If a 'dummy' switch using this same name as its perPodPersistenceName is set to 'off', then this switch is disabled (and switched to off).  The other switch must be switched on before this switch will work.
+* **perPodPersistenceName** -- The state of switches which are not part of KSP standard action list (most importantly, 'dummy') is stored in the persistence file with a name unique to the prop the module lives in. It is possible to have a per-pod global name for a specific switch instead, which permits you to synchronise multiple switches or set up master-slave relationships between ActionGroupSwitch modules.
+* **reverse** -- true if the animation (or color change) is to be played backwards, i.e. the "on" position is the first frame.
+* **switchSound** -- An URL (in the KSP sense) of a sound file that will be played whenever the user flicks the switch or presses a button. By default uses a Squad-supplied switch sound (in Squad/Sounds) -- if you wish to disable it, put this variable into the config and keep it empty.
+* **switchSoundVolume** -- Volume of the switch sound, defaults to 0.5. 
+* **switchTransform** -- name of the collider transform on the switch that the user will be clicking. It is by default empty. It is perfectly legal for this module to have no switchTransform at all, in which case it is a 'slave' module existing purely for it's animation capabilities, for more on the usage of that see below.
 
 #### Master-slave usage of JSIActionGroupSwitch
 
