@@ -37,7 +37,7 @@ There are currently no provisions to use any kind of mathematical or logical exp
 * **RADARALT** -- Altitude above the ground in meters.
 * **RADARALTOCEAN** -- Altitude above the ground OR above the sea level -- depending on whether you're flying over an ocean or not.
 * **ALTITUDEBOTTOM** -- Altitude above the ground from the currently lowest point of the ship, i.e. landing legs. Considered equal to RADARALT for all altitudes above 500 meters to save on processing, so direct display of this value is not recommended -- a VariableAnimator toggle light is a better idea.
-* **DISTTOATMOSPHERETOP** -- The distance in meters from the vessel to the top of the atmosphere, or 0 if the craft is above the atmosphere, or if there is no atmosphere.
+* **DISTTOATMOSPHERETOP** -- The distance in meters from the vessel to the top of the atmosphere, or to the 0 ASL datum if there is no atmosphere.  If the vessel is above the atmosphere / datum, the value is negative.
 * **TERRAINHEIGHT** -- Height of the terrain itself, that is, altitude above the sea level minus radar altitude.
 * **TERRAINDELTA** -- How much the said height of terrain changed in the last second, in meters.
 * **ALTITUDELOG10**, **RADARALTLOG10**, **RADARALTOCEANLOG10**, **ALTITUDEBOTTOMLOG10**, **TERRAINHEIGHTLOG10** -- Each of these values returned in a pseudo-log10 format: For values between -1 and 1, the altitude is unchanged.  Values outside that range are converted using (log10(abs(vertical speed))+1) * sign(vertical speed). For instance, -100m becomes -3.  This format is useful for scaled altimeters.
