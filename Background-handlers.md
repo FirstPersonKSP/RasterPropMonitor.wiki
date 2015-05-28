@@ -339,6 +339,7 @@ Caveats:
 
 Configuration options:
 
+* **cameraInfoVarName** -- An optional string naming a custom variable that will be used to contain information about which camera is active.  See below for details.
 * **cameraTransform** -- Name of the camera transform that will be used to draw the background for the page. The reserved name `CurrentReferenceDockingPortCamera` also applies.
 * **flickerChance**, **flickerRange** -- Chance the camera has to randomly lose signal, defaults to zero. The syntax and rules are the same as for normal cameras.
 * **fovLimits** -- `<maximum>,<minimum>` the maximum and minimum field-of-view for the camera, in degrees.  The default is (60, 60).
@@ -361,6 +362,9 @@ Configuration options:
 * **zoomIn** -- Number of the globalButton that will zoom the camera in.
 * **zoomOut** -- Number of the globalButton that will zoom the camera out.
 * **zoomRate** -- controls how quickly the zoom transitions, in degrees-per-second.  The default is 0.
+
+#### Reading Camera Information Variables
+When `cameraInfoVarName` is defined, the current JSISteerableCamera will record which camera is active each time the player changes active cameras.  The index of the active camera is stored in a per-prop persistent variable, with the first camera identified as '1'.  To access the value on the same prop (for instance, as a text overlay on top of the camera display), use the variable PROP_(cameraInfoVarName)_ID (eg, if `cameraInfoVarName` is "MyCamera", the variable would be "PROP_MyCamera_ID").  Note that this value applies only to the prop JSISteerableCamera is installed on.  You are strongly encouraged not to use the same cameraInfoVarName on multiple pages on the same prop.
 
 ### JSIVariableGraph
 
@@ -407,8 +411,8 @@ Due to limitations of KSP's configuration reading system, graph sets need to be 
 		}
 	}
 
-* **variableName** -- Name of a defined variable. You can obviously only use variables that return numbers. You can use a number in place of a variable, which will result in a straight horizontal line, although you probably don't want to.
 * **color** -- Color the graph line will be drawn with.
 * **floatingMaximum**,**floatingMinimum** -- If either of these parameters is present, the graph of this particular variable will ignore the `ySpan` settings regarding the minimum and maximum vertical span values -- instead, they will be computed to make the minimum of the graph correspond to the smallest recorded and maximum to the highest recorded value respectively.
+* **variableName** -- Name of a defined variable. You can obviously only use variables that return numbers. You can use a number in place of a variable, which will result in a straight horizontal line, although you probably don't want to.
 
 You can have any number of separate graph sets or any number of individual variables within the graph set.
