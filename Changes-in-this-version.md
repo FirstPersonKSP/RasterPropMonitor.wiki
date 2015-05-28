@@ -32,10 +32,14 @@ For KSP 1.0.2. MechJebRPM built against MechJeb 2.5.1.
 * IMPACTALARM returns 1 any time the surface velocity of the craft exceeds the `crashTolerance` rating of the pod.  This variable is intended for IVA makers in creating custom variables.
 * Per-pod persistent variables can be queried with PERSISTENT_(variable name).  Keep in mind that persistent variables are case-sensitive, so this variable is, as well.  Issue #168.
 * HEATSHIELDTEMPERATURE, HEATSHIELDTEMPERATUREKELVIN, HEATSHIELDTEMPERATUREFLUX - reports the temperature of the hottest heat shield on the craft (in Celsius and Kelvin), as well as the net flux on the part (to track whether it is heating or cooling).
+* Per-prop/per-pod persistent variables now exist.  Currently, the only one defined is an optional field used by JSISteerableCamera (see below).
 
 #### New Features:
 * JSISteerableCameras now has a parameter `skipMissingCameras` that will skip over missing cameras when the user changes cameras (next camera / previous camera).
 * JSIActionGroupSwitch has a parameter `initialState` that can be used to set a switch to 'on' at startup.  This feature only applies to custom switches ('intlights' or 'dummy', or 'plugin' if the plugin function is missing).
+* JSIActionGroupSwitch has a parameter `switchGroupIdentifier` that can be used to make a group of switches function like a "radio button group", where only one of the switches can be on at a time.
+* JSISteerableCamera stores the index of its active camera in a special per-prop field, allowing the value of the index to be used like a regular defined variable.
+* The Target Menu will use DPAI names when DPAI is installed; otherwise, it displays the part name (such as "Clamp-o-Tron Docking Port").  Lots of internal changes on the target menu, as well.
 
 #### Fixes:
 * HORZVELOCITYRIGHT and HORZVELOCITYFORWARD both report surface-relative values.  HORZVELOCITYRIGHT is defined as the left-right component of the surface velocity vector, while HORZVELOCITYFORWARD is defined as the forward-back component of the surface velocity vector (where forward-back is derived from the cross product of local "up" and craft "right").  Issue #225.
