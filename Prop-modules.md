@@ -31,6 +31,7 @@ A function is included to enable and disable a light on the internal model, so y
 * **perPodMasterSwitchName** -- The per-pod global name that can be used to disable this switch.  If a 'dummy' switch using this same name as its perPodPersistenceName is set to 'off', then this switch is disabled (and switched to off).  The other switch must be switched on before this switch will work.
 * **perPodPersistenceName** -- The state of switches which are not part of KSP standard action list (most importantly, 'dummy') is stored in the persistence file with a name unique to the prop the module lives in. It is possible to have a per-pod global name for a specific switch instead, which permits you to synchronise multiple switches or set up master-slave relationships between ActionGroupSwitch modules.
 * **reverse** -- true if the animation (or color change) is to be played backwards, i.e. the "on" position is the first frame.
+* **switchGroupIdentifier** -- Assigns an identifier (integer >= 0) to this switch.  Other switches with a defined `switchGroupIdentifier` and the same `perPodPersistenceName` will act as a switch group (see below).
 * **switchSound** -- An URL (in the KSP sense) of a sound file that will be played whenever the user flicks the switch or presses a button. By default uses a Squad-supplied switch sound (in Squad/Sounds) -- if you wish to disable it, put this variable into the config and keep it empty.
 * **switchSoundVolume** -- Volume of the switch sound, defaults to 0.5. 
 * **switchTransform** -- name of the collider transform on the switch that the user will be clicking. It is by default empty. It is perfectly legal for this module to have no switchTransform at all, in which case it is a 'slave' module existing purely for it's animation capabilities, for more on the usage of that see below.
@@ -57,7 +58,11 @@ This is an excerpt from an actual configuration of a pod for which this feature 
 	}
 
 In this example, one switch prop operates both an internal animation of the switch itself (with the first module) and an animation on the part exterior. The second module is slaved to the first by using a single variable name to store the state of the switch, so the animation on the pod exterior is effected by toggling the IVA switch.
-  
+
+#### Switch Groups
+
+Multiple switches with a `dummy` action can be assigned to a switch group.  A switch group is a group of switches where one is always on.  For an in-game example of this feature, look at the buttons controlling SAS during flight - one of the SAS modes is always set, and clicking a different SAS mode will turn off the previous SAS mode.  For a switch group to work, all JSIActionGroupSwitch members must use the same `perPodPeristenceName`, and they must all have a `switchGroupIdentifier`.  The prop(s) with an identifier of 0 will be "on" when KSP first loads; afterwards, the persistent variable system remembers which one was on.  **NOTE:** If no switch has an identifier of 0, then it is possible for all switches to start out "off"; once any switch has been flipped, it will be impossible to turn them all off again without using a separate JSIActionGroupSwitch that uses the `perPodPersistenceName`, but does not have `switchGroupIdentifier`.
+
 ### JSIPropTextureShift
 
 This module will shift a texture on the prop it is attached to once upon startup. Initially made to allow to use one model and one texture full of button labels to create lots of individual buttons, it can probably have other uses. Configuration options:
