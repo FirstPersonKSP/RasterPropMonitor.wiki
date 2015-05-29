@@ -34,7 +34,9 @@ This module is part of the core RPM DLL.  It provides access to some functionali
 * **ButtonActivateReserves**/**ButtonActivateReservesState** -- Turns on all resources that were disabled by the player (for instance, by right-clicking on a monopropellant tank, and clicking on the small icon next to the tank's capacity to prevent it from being used).  The button is 'on' when there is at least one resource whose flow was disabled.
 * **ButtonClearNodes**/**ButtonClearNodesState** -- Clears all maneuver nodes on the current vessel.  The button is 'on' when there is at least one valid maneuver node.
 * **ButtonClearTarget**/**ButtonClearTargetState** -- Clears the current target.  The button is 'on' when there is a valid target.
+* **ButtonCutThrottle**/**ButtonCutThrottleState** -- Cuts the throttle (sets it to 0%).  The button state returns '1' when the throttle is already at or below 1%.
 * **ButtonEnableEngines**/**ButtonEnableEnginesState** -- Turns on all engines on the current stage, the same as right-clicking each engine and selecting "Activate".  When engines are on, the button turns off all engines on any stage that have been activated and can be turned off (SRBs, for instance, are not affected).
+* **ButtonFullThrottle**/**ButtonFullThrottleState** -- Sets the throttle to full (100%).  The button state returns `1` when the throttle is already at or above 99%.
 * **ButtonSpeedMode**/**ButtonSpeedModeState** -- Toggles the speed mode between orbital, surface, and target.  The button is 'on' at all times.
 * **ButtonStageLock**/**ButtonStageLockState** -- Toggles stage locking (preventing staging), the same as alt-L.  The button is 'on' when staging is locked, and off otherwise.
 * **ButtonSASModeStabilityAssist**/**ButtonSASModeStabilityAssistState** -- Enables SAS Stability Assist mode.
@@ -47,6 +49,16 @@ This module is part of the core RPM DLL.  It provides access to some functionali
 * **ButtonSASModeTarget**/**ButtonSASModeTargetState** -- Enables SAS Target mode.
 * **ButtonSASModeAntiTarget**/**ButtonSASModeAntiTargetState** -- Enables SAS AntiTarget mode.
 * **ButtonSASModeManeuver**/**ButtonSASModeManeuverState** -- Enables SAS Maneuver mode.
+
+#### JSIParachute
+
+This module provides control over parachutes, allowing them to be deployed or cut.  If the user has RealChute installed, JSIParachute can deploy or cut those parachutes as well as arm or disarm them.
+
+CutParachute is separate from DeployParachutes to prevent accidents if the Deploy button is pressed twice.  CutParachute only works if it's called with a 'false' parameter, so it should be paired with DeployParachutesState as the stateMethod of a JSIActionGroupSwitch (so it won't do anything unless a parachute has been deployed).
+
+* **ArmParachutes**/**ArmParachutesState** -- Arms all RealChute parachutes.  When RealChute is not installed it toggles an internal variable (so an "armed" indicator light will switch on).  The state is '1' when at least one parachute is armed (or, absent RealChute, when the internal variable is set).
+* **CutParachutes** -- Cuts all deployed parachutes.
+* **DeployParachutes** / **DeployParachutesState** -- Deploys all parachutes.  The state is '1' when any parachutes are deployed.
 
 #### MechJebRPMButtons
 
