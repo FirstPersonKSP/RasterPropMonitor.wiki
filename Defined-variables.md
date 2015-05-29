@@ -272,9 +272,11 @@ That is, variables relating to the state of KSP itself.
 * **RPMVERSION** -- A string containing the current version and build number of RasterPropMonitor.
 * **STOREDSTRING_**<*number*> -- Strings recovered from the MODULE definition block of RasterPropMonitorComputer, in order of appearance in the `storedStrings` configuration parameter, i.e. `STOREDSTRING_0`, `STOREDSTRING_1`, etc.
 
-## Miscellanneous
-
 Per-pod persistent variables may be queried by prefixing the variable's name with `PERSISTENT_`.  Note that names are case-sensitive, so if the persistent variable has lower-case characters, you will need to use lower-case characters in the persistent variable.  **NOTE:** Unlike most variables, if a persistent variable doesn't exist, RPM will return -1 instead of the name of the string.
+
+Plugin state functions can be queried using a query formatted as 'PLUGIN_(PluginModule):(PluginMethod)', such as `PLUGIN_JSIParachutes:DeployParachutesState`.  These queries will return '1' if the state is 'true', '0' if it is false, or '-1' if the method does not exist.
+
+## Miscellaneous
 
 * **AGMEMO0**..**AGMEMO9** -- The ten Action Group label variables are parsed out of the vessel description that you can edit while in VAB/SPH. Any line that starts with `AG0=`,`AG1=`...`AG9=` will be parsed and returned as a string to enable you to let the user mark action group switches. If the line contains a `|` character, the portion of the line before this character will be returned if the action group is active, while the portion of the line after this character will be returned if it is not.
 * **AGSTATE0**..**AGSTATE9** -- Ten Action Group state variables return 1 if the specified action group is 'on' and 0 if it's 'off'. *(They actually are 'on' and 'off' even though they often aren't used that way.)*
