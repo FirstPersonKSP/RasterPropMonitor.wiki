@@ -51,6 +51,7 @@ For KSP 1.0.2. MechJebRPM built against MechJeb 2.5.1.
 #### Fixes:
 * HORZVELOCITYRIGHT and HORZVELOCITYFORWARD both report surface-relative values.  HORZVELOCITYRIGHT is defined as the left-right component of the surface velocity vector, while HORZVELOCITYFORWARD is defined as the forward-back component of the surface velocity vector (where forward-back is derived from the cross product of local "up" and craft "right").  Issue #225.
 * Tourists can no longer EVA, or use any RPM controls, for that matter.  Issue #219.
+* Transparent pods that are not the root of a craft now show interiors correctly.  Issue #220.
 * Lots of internal code refactoring (compute fewer variables per update to reduce computation costs of the update).
 
 
