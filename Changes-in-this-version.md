@@ -27,6 +27,9 @@ For KSP 1.0.2. MechJebRPM built against MechJeb 2.5.1.
 
 ### Upcoming changes in RasterPropMonitor v0.20.0
 
+#### Breaking Changes:
+* Resource variables names deprecated in v0.17.0 have been removed.  If you start seeing names instead of numbers on your pages, you need to update your pages.
+
 #### New Variables:
 * DISTTOATMOSPHERETOP returns the vertical distance from the vessel to the top of the atmosphere (or a negative value if the craft is above the atmosphere, or there is no atmosphere).  Issue #221.
 * IMPACTALARM returns 1 any time the surface velocity of the craft exceeds the `crashTolerance` rating of the pod.  This variable is intended for IVA makers in creating custom variables.
@@ -38,6 +41,7 @@ For KSP 1.0.2. MechJebRPM built against MechJeb 2.5.1.
 * JSISteerableCameras now has a parameter `skipMissingCameras` that will skip over missing cameras when the user changes cameras (next camera / previous camera).
 * JSIActionGroupSwitch has a parameter `initialState` that can be used to set a switch to 'on' at startup.  This feature only applies to custom switches ('intlights' or 'dummy', or 'plugin' if the plugin function is missing).
 * JSIActionGroupSwitch has a parameter `switchGroupIdentifier` that can be used to make a group of switches function like a "radio button group", where only one of the switches can be on at a time.
+* JSIActionGroupSwitch also has paramaters `masterVariableName` and `masterVariableRange` that can be used to enable the switch only when the named variable falls within the specified range.
 * JSISteerableCamera stores the index of its active camera in a special per-prop field, allowing the value of the index to be used like a regular defined variable.
 * The Target Menu will use DPAI names when DPAI is installed; otherwise, it displays the part name (such as "Clamp-o-Tron Docking Port").  Lots of internal changes on the target menu, as well.
 * The External Camera page in the RPM stock MFD now uses JSISteerableCamera with `skipMissingCameras`, so only installed / existing cameras are drawn.  You now need to use the Prev / Next buttons to select cameras.
