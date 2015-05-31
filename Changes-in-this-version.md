@@ -29,6 +29,7 @@ For KSP 1.0.2. MechJebRPM built against MechJeb 2.5.1.
 
 #### Breaking Changes:
 * Resource variables names deprecated in v0.17.0 have been removed.  If you start seeing names instead of numbers on your pages, you need to update your pages.
+* An old upgrade MM patch (0.16-0.17-upgrade-patch.cfg) has been removed.  If some of your MFDs disappear, the IVA that used it needs to be updated.  The update can be done manually by finding the internal config file and replacing "RasterPropMonitorExampleMFD" with "RasterPropMonitorBasicMFD".
 
 #### New Variables:
 * DISTTOATMOSPHERETOP returns the vertical distance from the vessel to the top of the atmosphere (or a negative value if the craft is above the atmosphere, or there is no atmosphere).  Issue #221.
@@ -53,6 +54,7 @@ For KSP 1.0.2. MechJebRPM built against MechJeb 2.5.1.
 * Tourists can no longer EVA, or use any RPM controls, for that matter.  Issue #219.
 * Transparent pods that are not the root of a craft now show interiors correctly.  Issue #220.
 * Lots of internal code refactoring (compute fewer variables per update to reduce computation costs of the update).
+* DELTAV and DELTAVSTAGE provide better results when MechJeb is installed.
 
 
 For prior changes, see [[Changes in previous versions]].
