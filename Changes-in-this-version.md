@@ -55,6 +55,7 @@ For KSP 1.0.2. MechJebRPM built against MechJeb 2.5.1.
 * Transparent pods that are not the root of a craft now show interiors correctly.  Issue #220.
 * Lots of internal code refactoring (compute fewer variables per update to reduce computation costs of the update).
 * DELTAV and DELTAVSTAGE provide better results when MechJeb is installed.
+* Various time displays on the MFDs have been corrected to use the MET formatter instead of KDT.
 
 
 For prior changes, see [[Changes in previous versions]].
