@@ -1,31 +1,6 @@
-###RasterPropMonitor v0.19.4
+### RasterPropMonitor v0.20.0
 
-For KSP 1.0.2. MechJebRPM built against MechJeb 2.5.1.
-
-####New Variables
-* ENGINEFLAMEOUTALARM - triggered when any active engine flames out (out of fuel, out of oxygen, etc).
-
-####New Features
-* JSIGraphingBackground - allows multiple highly-configurable bar graphs and "indicator lamps" to be drawn on the background of a page.  Issue #203.
-* JSIActionGroupSwitch can be configured to be disabled unless a separate switch identified by `perPodMasterSwitchName` is switched on.  Issue #169.
-* New SURF MechJebRPM options (in the MJ menu and through RPMButtons callbacks) for surface prograde, retrograde, horizontal +, horizontal -, and Up (Vertical +).  Issue #206.
-* JSIVariableAnimator can query an RPM button state (or any method in a module that takes no parameters and returns a bool) using `stateMethod`.
-* MFD pages now "remember" which page was showing when they were switched away, and they restore that page when they're switched back.  Issue #207.
-* Mk1 inline and M3 cockpit RPM treatments courtesy Enceos on the forum.  Issue #174.
-* Some textures converted to DDS courtesy Enceos.
-
-####Fixes:
-* NREs initializing JSISwitchableVariableLabel have been eliminated (didn't affect game play, but did show up in the log).  Issue #209.
-* Fixed JSITransparentPod (for real, this time) in flight.  Issue #205.
-* A bug that caused the HUD ladder to flicker when on the launch pad (for rockets) has been fixed.  Issue #213.
-* The MFD now uses RADARALTOCEAN instead of RADARALT.  Issue #223.
-
-####Known Issues:
-* The HUD looks bad in OpenGL.  Issue #155.
-* Tourists can touch controls and EVA.  Issue #219.
-* Transparent Pods functionality doesn't work right in the VAB.  Issue #220.
-
-### Upcoming changes in RasterPropMonitor v0.20.0
+For KSP 1.0.2.  MechJebRPM linked to MechJeb 2.5.1.
 
 #### Breaking Changes:
 * Resource variables names deprecated in v0.17.0 have been removed.  If you start seeing names instead of numbers on your pages, you need to update your pages.
@@ -44,8 +19,8 @@ For KSP 1.0.2. MechJebRPM built against MechJeb 2.5.1.
 * JSIActionGroupSwitch has a parameter `switchGroupIdentifier` that can be used to make a group of switches function like a "radio button group", where only one of the switches can be on at a time.
 * JSIActionGroupSwitch also has paramaters `masterVariableName` and `masterVariableRange` that can be used to enable the switch only when the named variable falls within the specified range.
 * JSISteerableCamera stores the index of its active camera in a special per-prop field, allowing the value of the index to be used like a regular defined variable.
-* The Target Menu will use DPAI names when DPAI is installed; otherwise, it displays the part name (such as "Clamp-o-Tron Docking Port").  Lots of internal changes on the target menu, as well.
-* The External Camera page in the RPM stock MFD now uses JSISteerableCamera with `skipMissingCameras`, so only installed / existing cameras are drawn.  You now need to use the Prev / Next buttons to select cameras.
+* The Target Menu will use Docking Port Alignment Indicator names when DPAI is installed; otherwise, it displays the part name (such as "Clamp-o-Tron Docking Port").  Lots of internal changes on the target menu, as well.
+* The External Camera page in the RPM stock MFD now uses JSISteerableCamera with `skipMissingCameras`, so only installed / existing cameras are displayed.  You now need to use the Prev / Next buttons to select cameras.
 * The new module JSIParachute allows IVA buttons to control deploying and cutting parachutes.  If RealChute is installed, the player can also arm and disarm RealChute parachutes (in addition to deploying and cutting them).  Issue #239.
 * New JSIInternalRPMButtons functions are available to select full throttle or cut throttle at the push of a button (the same as default US keyboard shortcuts 'Z' and 'X').
 
@@ -57,5 +32,9 @@ For KSP 1.0.2. MechJebRPM built against MechJeb 2.5.1.
 * DELTAV and DELTAVSTAGE provide better results when MechJeb is installed.
 * Various time displays on the MFDs have been corrected to use the MET formatter instead of KDT.
 
+#### Known Issues:
+* The HUD looks bad in OpenGL. Issue #155.
+
+### Upcoming changes in v0.21.0
 
 For prior changes, see [[Changes in previous versions]].
