@@ -37,4 +37,16 @@ For KSP 1.0.2.  MechJebRPM linked to MechJeb 2.5.1.
 
 ### Upcoming changes in v0.21.0
 
+#### New Features
+* MechJebRPM.dll is no longer required.  RPM will interface with MechJeb 2.5.1 without requiring a separate DLL.  If you are installing this version of RPM over an older version, please delete MechJebRPM.dll and BundledVariableHandlers.cfg.  Issue #251.
+* MechJebRPMButtons now supports activating MechJeb's docking autopilot through ButtonDockingGuidance() and ButtonDockingGuidanceState().  Issue #253.
+* JSIGimbal is now available for IVA developers.  At present, it supports the GimbalLock action and GimbalLockState state method.
+
+#### New Variables
+* When MechJeb is installed, PREDICTEDLANDINGLATITUDE, PREDICTEDLANDINGLONGITUDE, and PREDICTEDLANDINGALTITUDE will tell you where your vessel is likely to land.  All three return 0 if MJ is not installed or landing predictions are unavailable.  Issue #253.
+
+#### Fixes
+* MechJeb-reported DELTAV and DELTAVSTAGE are more accurate.
+
+
 For prior changes, see [[Changes in previous versions]].
