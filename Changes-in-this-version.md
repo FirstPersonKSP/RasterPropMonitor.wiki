@@ -47,6 +47,8 @@ For KSP 1.0.2.  MechJebRPM linked to MechJeb 2.5.1.
 
 #### Fixes
 * MechJeb-reported DELTAV and DELTAVSTAGE are more accurate.
+* Initialization error on entering flight has been fixed.  Issue #261.
+* Pages using obsolete resource names have been fixed, courtesy user bgse.
 
 
 For prior changes, see [[Changes in previous versions]].
