@@ -37,6 +37,9 @@ For KSP 1.0.2.  MechJebRPM linked to MechJeb 2.5.1.
 
 ### Upcoming changes in v0.21.0
 
+#### Breaking Changes
+* JSIHeadsUpDisplay has been completely rewritten.  Existing HUD configs written by other authors will have to be updated to the new format, or the HUD will only partially work.  One benefit of the change is that the "black HUD textures in OpenGL" bug is dead.
+
 #### New Features
 * MechJebRPM.dll is no longer required.  RPM will interface with MechJeb 2.5.1 without requiring a separate DLL.  If you are installing this version of RPM over an older version, please delete MechJebRPM.dll and BundledVariableHandlers.cfg.  Issue #251.
 * MechJebRPMButtons now supports activating MechJeb's docking autopilot through ButtonDockingGuidance() and ButtonDockingGuidanceState().  Issue #253.
@@ -49,6 +52,8 @@ For KSP 1.0.2.  MechJebRPM linked to MechJeb 2.5.1.
 * MechJeb-reported DELTAV and DELTAVSTAGE are more accurate.
 * Initialization error on entering flight has been fixed.  Issue #261.
 * Pages using obsolete resource names have been fixed, courtesy user bgse.
+* The HUD textures no longer appear black in OpenGL.  Issue #155.
+* Resource consumption tests for JSIActionGroupSwitch have been fixed.  Partial fix for Issue #197.
 
 
 For prior changes, see [[Changes in previous versions]].
