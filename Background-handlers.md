@@ -109,8 +109,6 @@ In particular a set of configurable vertical bars are supported. In a HUD, they 
 Configuration Options:
 
 * **backgroundColor** -- The color of the background of this page, if no camera is specified.
-* **cameraTransform** -- The name of an optional camera to use to draw the background of this page.  Using a camera with transparent horizon textures allows for a HUD to be rendered on any RPM monitor, regardless of whether it's actually a transparent screen by itself.
-* **hudFov** -- The field of view of the camera, in degrees.
 * **horizonTexture** -- The name of the texture to use for rendering the HUD's artificial horizon.  If no name is specified, the horizon is not drawn.  For a 360 degree texture, the 0 degree pitch position is the middle of the texture (vertically).  +90 half way between the center and the top of the image, and -90 is half way between the center and the bottom of the image.  For a 180 degree texture, 0 is again in the middle, +90 is at the top, and -90 is at the bottom.
 * **horizonSize** -- `<width>, <height>` The size of the area where the horizon texture should be drawn, in pixels.  The horizon is drawn centered in the display.
 * **horizonTextureSize** -- `<width>, <height>` The portion of the horizon texture (in texels) that should be drawn within the horizon area when the craft is wings level.  For instance, if the horizon texture is 256 texels wide, and horizonTextureWidth is 128, then the middle 128 texels of the texture (from column 64 to 192) will be visible when the craft has a roll of 0.  The area outside the horizonTextureWidth region will only be visible when the craft is rolled to the side.
@@ -123,38 +121,50 @@ Configuration Options:
 * **progradeColor** -- The color of the prograde icon used to show slip and angle-of-attack on the heading bar and the pitch ladder, respectively.  Defaults to (214, 250, 0, 255).
 * **iconPixelSize** -- The size of the prograde icon, in pixels.  Defaults to 64.
 
-Vertical Bar Gauges: There are two vertical bar gauges.  The variables listed below control the first gauge.  Gauge 2's configuration values have a '2' instead of '1' (ie "vertBar2Texture").
-* **vertBar1Texture** -- The name of the texture to use for rendering a vertical bar gauge on the HUD.
-* **vertBar1Position** -- `<xPosition>, <yPosition>, <width>, <height>` The position and size of the vertical bar gauge, in pixels.
-* **vertBar1Limit** -- `<minimum>,<maximum>` The minimum and maximum values of the variable used for vertical bar 1.  Results outside of this range are clamped to the limits.
-* **vertBar1TextureLimit** -- `<minValuePosition>, <maxValuePosition>` The pixel locations (measured from the top of the texture) that correspond to the minimum and maximum values of the vertical bar (the values in vertBar1Limit, in other words).
-* **vertBar1TextureSize** -- The height of the visible portion of the vertical bar texture, in texture pixels.  The current value is always centered in the vertical bar.
-* **vertBar1Variable** -- The variable used to control this graph.  See Defined Variables.
-* **vertBar1UseLog10** -- Defaults to true. When this Boolean is set to "true", the vertBar1Variable and vertBar1Limit are rescaled as follows: for values between -1 and +1, the value is unchanged.  For values outside that range, the value becomes (1 + log10(abs(value))) * sign(value).  For instance, 10.0 becomes 2, and -100.0 becomes -3.  This allows for the creation of gauges that are less precise the farther away from 0 the value becomes. When using one of the variables that end in "LOG10", set it to false.
-
 * **staticOverlay** -- An optional overlay texture that is drawn after everything else has been drawn.
 
-#### Vertical Bar Configuration
+#### Vertical Bar Gauges
+
+The HUD supports an arbitrary number of vertical bar gauges.  Each vertical bar graph must be defined in its own `JSIHUD_VERTICAL_BAR` config node, and each graph needs to have a unique name.  More than one HUD can use a given bar graph config.
+* **textureName** -- The name of the texture to use for rendering a vertical bar gauge on the HUD.
+* **position** -- `<xPosition>, <yPosition>, <width>, <height>` The position and size of the vertical bar gauge, in pixels.
+* **scale** -- `<minimum>,<maximum>` The minimum and maximum values of the variable used for the vertical bar.  Results outside of this range are clamped to the limits.
+* **textureLimit** -- `<minValuePosition>, <maxValuePosition>` The pixel locations (measured from the top of the texture) that correspond to the minimum and maximum values of the vertical bar.
+* **textureSize** -- The height of the visible portion of the vertical bar texture, in texture pixels.  The current value is always centered in the vertical bar.
+* **variableName** -- The variable used to control this graph.  See Defined Variables.
+* **useLog10** -- Optional, defaults to false. When this Boolean is set to "true", the result of evaluating `variableName` and `scale` are rescaled as follows: for values between -1 and +1, the value is unchanged.  For values outside that range, the value becomes (1 + log10(abs(value))) * sign(value).  For instance, 10.0 becomes 2, and -100.0 becomes -3.  This allows for the creation of gauges that are less precise the farther away from 0 the value becomes. When using one of the variables that end in "LOG10", set it to false.
+
+#### Updating HUDs from v0.20.0 or Earlier
+
+RPM v0.21.0 introduced a new configuration setup for the vertical bars that is not backwards compatible.  Config files using the old system must be updated.  For the most part, it should be straightforward to update the old configs to the new format - look at the variables above and the section below to see what variables need to be transferred.  Some specific changes: `vertBar?Texture` is now called `textureName`.  `vertBar?Limit` is now called `scale`.  Both of these changes get the HUD config closer to other configs (like JSIActionGroupSwitch and JSIVariableAnimator).
+
+#### Vertical Bar Configuration Example
 
 The vertical bars have a number of configuration parameters, all of which are required for the vertical bars to work well.  While they are described above, here is an example to help illustrate how they're used:
 
-Let's say we want a radar altimeter that tells us how high above the surface we are.  We don't really care about tracking altitude above 10km, and we know we're never going to be below ground.  We have a texture, /myHUD/radarAltTexture, that is 128 pixels wide and 1024 pixels high.  It has a log10 scale (as described above under vertBar1UseLog10), with the 0 mark at (0, 878) and the 10000 mark at (0, 146).  We want this on the left side of the screen.  We set up the basic parameters as so:
+Let's say we want a radar altimeter that tells us how high above the surface we are.  We don't really care about tracking altitude above 10km, and we know we're never going to be below ground.  We have a texture, /myHUD/radarAltTexture, that is 128 pixels wide and 1024 pixels high.  It has a log10 scale (as described above under useLog10), with the 0 mark at (0, 878) and the 10000 mark at (0, 146).  We want this on the left side of the screen.  We set up the basic parameters as so:
 
-	vertBar1Texture = /myHUD/radarAltTexture
-	vertBar1UseLog10 = true
-	vertBar1Variable = RADARALTOCEAN
-	vertBar1Limit = 0, 10000
-	vertBar1Position = 0,0,128,640
+	JSIHUD_VERTICAL_BAR
+	{
+	name = MyRadarAltOceanGauge
+	texture = /myHUD/radarAltTexture
+	useLog10 = true
+	variableName = RADARALTOCEAN
+	scale = 0, 10000
+	position = 0,0,128,640
+	}
 
 Since the 0 mark is at y=878 and the 10000 mark is at y=146 in the texture, we add
 
-	vertBar1TextureLimit = 878,146
+	textureLimit = 878,146
 
 We decide we want 256 pixels of the texture (about 1/4 of its height) to be visible at any given time, so we finally add
 
-	vertBar1TextureSize = 256
+	textureSize = 256
 
 Vertical bar textures clamp (that is, they do not wrap around from top to bottom), so it is safe to have very small top and bottom margins.
+
+Now, to use that config in a HUD, all we have to do is add `MyRadarAltOceanGauge` to the list of gauges in `verticalBar` in the HUD config.
 
 ### JSIOrbitDisplay
 
