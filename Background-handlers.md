@@ -209,25 +209,33 @@ This background handler might be used to construct a Primary Flight Display, whi
 
 Configuration options:
 
-* **navBallModel** -- The model URL for the actual navball. This parameter is optional, if it is not present, the bundled model from the Library will be used. When making your own, you want it to be mapped in such a way that the point marking 0,0,0 on the ball is the one you see if you look from a camera positioned in Z+ direction. You also want it to have a radius of 0.5 units, but how exactly to map a texture is entirely up to you.
-* **horizonTexture** -- The texture URL for the actual navball. This parameter is optional, if it is not present, the bundled texture from the Library will be used.
-* **speedModeButton** -- Number of globalButton pressing which will switch speed display mode, which affects what prograde/retrograde markers actually designate. Defaults to 4. The effect is the same as clicking the speed indicator in normal GUI or clicking the InternalSpeedDisplay prop, so it's not exactly required -- if you don't wish to use it, set this value to -1 or omit the "buttonClickMethod" option.
-* **drawingLayer** -- There is considerable confusion about which Unity object layers are available to safely use in KSP for a purpose like this. Apparently, 17 is unoccupied, so this is the default. Altering it to something else can produce amusing results or actually be an improvement.
-* **ballIsEmissive** -- Boolean, defaults to false. In the default case, the ball will be rendered using KSP/Unlit shader, in case this variable is true, KSP/Emissive/Diffuse will be used instead and the texture you supply will be used for both texture layers. Unlit looks slightly better, but Emissive/Diffuse is more resilient to the ball catching IVA spotlights.
-* **staticOverlay** -- The texture URL for static overlay elements of the navball assembly -- the 'plane' in the middle and other things. Will be mapped onto a generated square 2x2 units above the center of the navball.
 * **backgroundColor** -- The background color of the screen. Defaults to black, but if you want a clear screen you might want to try 0,0,0,0 instead.
-* **ballOpacity** -- The opacity of the ball image. Defaults to 0.8, 1 being the highest.
-* **ballColor** -- Tint color for the ball image, defaults to white.
-* **markerScale** -- Size of individual markers in units, or rather, distance from the center to the edge. Defaults to 0.1, i.e. 1/10th of the ball's diameter.
-* **progradeColor**, **maneuverColor**, **targetColor**, **normalColor**, **radialColor**, **dockingColor** -- Colors of the respective markers. "Docking" is the target dock orientation marker. Since marker alpha color is used to enable ghosting, alpha in these colors will be ignored.
+* **ballOpacity** -- The opacity of the ball image. Defaults to 0.8, 1 being the highest (fully opaque).
+* **drawingLayer** -- There is considerable confusion about which Unity object layers are available to safely use in KSP for a purpose like this. Apparently, 17 is unoccupied, so this is the default. Altering it to something else can produce amusing results or actually be an improvement.
+* **headingAboveOverlay** -- If set to true, heading bar will be drawn above the overlay texture, otherwise below.  Defaults to false (heading bar below overlay).
 * **headingBar** -- Texture URL of the heading bar, i.e. compass. You want it to be a long, thin horizontal ribbon that loops, starts at 0 degrees and covers the entire 360.
 * **headingBarPosition** -- x,y,width,height of the heading bar, in units.
-* **headingSpan** -- How much of the heading texture should be visible on the heading bar at any given time. Defaults to 0.25.
-* **headingAboveOverlay** -- If set to true, heading bar will be drawn above the overlay texture, otherwise below.
-* **cameraSpan** -- How much of the entire assembly the camera will see. Defaults to 1, i.e. one unit up from zero and one unit down.
-* **cameraShift** -- How far offset from the center of the ball the camera should be, a 2-dimensional vector. Moving the camera to -1,0 will mean the assembly shifts half of the screen's height to the right.
+* **headingSpan** -- How much of the heading texture should be visible on the heading bar at any given time. Defaults to 0.25, meaning 1/4 of the heading bar texture is visible.
+* **horizonTexture** -- The texture URL for the actual navball. This parameter is optional, if it is not present, the bundled texture from the Library will be used.
+* **navBallCenter** -- the pixel coordinates of the middle of the navball.
+* **navBallDiameter** -- the diameter of the navball, in pixels.
+* **navBallModel** -- The model URL for the actual navball. This parameter is optional, if it is not present, the bundled model from the Library will be used. When making your own, you want it to be mapped in such a way that the point marking 0,0,0 on the ball is the one you see if you look from a camera positioned in Z+ direction. Unless there's a pressing reason to make a new model, you should probably stick with the Library model and change the texture using `horizonTexture`.
+* **progradeColor**, **maneuverColor**, **targetColor**, **normalColor**, **radialColor**, **dockingColor** -- Colors of the respective markers. "Docking" is the target dock orientation marker. Since marker alpha color is used to enable ghosting, alpha in these colors will be ignored.
+* **speedModeButton** -- Number of globalButton pressing which will switch speed display mode, which affects what prograde/retrograde markers actually designate. Defaults to 4. The effect is the same as clicking the speed indicator in normal GUI or clicking the InternalSpeedDisplay prop, so it's not exactly required -- if you don't wish to use it, set this value to -1 or omit the "buttonClickMethod" option.
+* **staticOverlay** -- The texture URL for static overlay elements of the navball assembly -- the 'plane' in the middle and other things.
 
-Ooof, I'm not touching quaternions for at least a month after this one.
+#### Updating from v0.20.0 or Earlier
+The PFD / navball code was significantly redesigned in v0.21.0.
+
+The following configuration fields were completely removed: `ballIsEmissive`, `ballColor`, `cameraSpan`, `cameraShift`.
+
+The following fields changed:
+* `markerScale` is now `markerSize`, and it indicates the size of the markers (prograde, etc) in /pixels/.
+* `headingBarPosition` now defines the center position and size of the heading bar in units of pixels as `(center X, center Y, width, height)`.
+
+The following fields were added: `navBallCenter`, `navBallDiameter`.
+
+The texture used for static overlays now only needs to cover the exact area of the screen, instead of potentially being bloated to fit if cameraSpan was not 1.0.
 
 ### JSISCANsatRPM
 
