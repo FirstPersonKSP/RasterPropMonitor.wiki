@@ -26,10 +26,11 @@ There are currently no provisions to use any kind of mathematical or logical exp
 
 ## Atmosphere-specific
 * **EASPEED** -- Equivalent airspeed as per the standard equivalent airspeed equation. I'm told knowing that is very important if you use anything approaching realistic aerodynamics.
+* **TERMINALVELOCITY** -- The terminal velocity at the craft's current altitude.  Meaningless in vacuum (so you should probably use another variable, like ATMPRESSURE, to determine if it's useful).
 * **ATMPRESSURE** -- Current atmospheric pressure.
 * **ATMDENSITY** -- Current atmospheric density.
 * **DYNAMICPRESSURE** -- Current dynamic pressure.
-* **ATMOSPHEREDEPTH** -- A value between 0 (no atmosphere) to 1 (deepest atmosphere). Behaves much like the stock atmosphere gauge and can be used to drive your own atmosphere gauge of the same kind with JSIVariableAnimator, though not *quite* identical. 
+* **ATMOSPHEREDEPTH** -- A value between 0 (no atmosphere) to 1 (deepest atmosphere). Behaves much like the stock atmosphere gauge and can be used to drive your own atmosphere gauge of the same kind with JSIVariableAnimator, though not *quite* identical.
 
 ## Altitudes
 
