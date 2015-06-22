@@ -50,6 +50,7 @@ For KSP 1.0.2.  MechJebRPM linked to MechJeb 2.5.1.
 #### New Variables
 * When MechJeb is installed, PREDICTEDLANDINGLATITUDE, PREDICTEDLANDINGLONGITUDE, and PREDICTEDLANDINGALTITUDE will tell you where your vessel is likely to land.  All three return 0 if MJ is not installed or landing predictions are unavailable.  Issue #253.
 * TERMINALVELOCITY reports the terminal velocity at the vessel's current location.  It's not useful in space.
+* TARGETLATITUDE, TARGETLONGITUDE - these are aliases for LATITUDETGT and LONGITUDETGT.
 
 #### Fixes
 * MechJeb-reported DELTAV and DELTAVSTAGE are more accurate.
