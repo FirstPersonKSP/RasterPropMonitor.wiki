@@ -153,6 +153,7 @@ In addition, the SAS mode is reported through the following variables:
 * **LATITUDE** -- Latitude of the vessel in degrees. Negative is south.
 * **LONGITUDE** -- Longitude of the vessel in degrees. Negative is west.
 * **LATITUDETGT**, **LONGITUDETGT** -- Same as above, but of a target vessel.
+* **TARGETLATITUDE**, **TARGETLONGITUDE** -- Same as above, but with an aliased name (for consistency).
 
 These variables produce numeric output. If you wish to format it into degrees, minutes and seconds, use the DMS formatting options. *(see [[Writing page definition files]])*
 
