@@ -27,6 +27,12 @@ To create your own action handler, you need to know these things:
 
 ### Builtin action handlers
 
+#### JSIGimbal
+
+This module provides access to gimbal control on active engines.  At present, it is limited to locking and unlocking the gimbals.
+
+* **GimbalLock**/**GimbalLockState** -- Turns on/off gimbals on all of the active engines.  The state method is 'on' when at least one active gimbal is locked.
+
 #### JSIInternalRPMButtons
 
 This module is part of the core RPM DLL.  It provides access to some functionality that can be implemented without using external plugins.
