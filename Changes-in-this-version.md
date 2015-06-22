@@ -39,6 +39,7 @@ For KSP 1.0.2.  MechJebRPM linked to MechJeb 2.5.1.
 
 #### Breaking Changes
 * JSIHeadsUpDisplay has been completely rewritten.  Existing HUD configs written by other authors will have to be updated to the new format, or the HUD will only partially work.  One benefit of the change is that the "black HUD textures in OpenGL" bug is dead.
+* JSIPrimaryFlightDisplay has been completely rewritten, as well.  Existing PFD (navball) configs will need to be updated, or you won't see much of anything.
 
 #### New Features
 * MechJebRPM.dll is no longer required.  RPM will interface with MechJeb 2.5.1 without requiring a separate DLL.  If you are installing this version of RPM over an older version, please delete MechJebRPM.dll and BundledVariableHandlers.cfg.  Issue #251.
@@ -54,6 +55,11 @@ For KSP 1.0.2.  MechJebRPM linked to MechJeb 2.5.1.
 * Pages using obsolete resource names have been fixed, courtesy user bgse.
 * The HUD textures no longer appear black in OpenGL.  Issue #155.
 * Resource consumption tests for JSIActionGroupSwitch have been fixed.  Partial fix for Issue #197.
+
+#### Miscellany
+* Many of the PFD and HUD on-screen textures have been converted to DDS.
+* More internal code reorganization.
+* PFD and HUD use a custom shader.
 
 
 For prior changes, see [[Changes in previous versions]].
