@@ -56,6 +56,7 @@ For KSP 1.0.4 / MechJeb 2.5.?
 * Related to MechJebRPM.dll no longer being needed: RPM will now automatically use MechJeb for some variables (DELTAV, DELTAVSTAGE, for instance), instead of using RPM's own internal computations.
 * When FAR is installed, RPM will use FAR for TERMINALVELOCITY and DYNAMICPRESSURE.
 * A JSIVariableAnimator using loop animations can now specify a "stop animation" using `stopAnimationName`.  When specified, this animation is called instead of stopping the "on" animation.
+* JSISASMenu is now available.  This is a simple menu that allows toggling SAS as well as setting the SAS mode.  It is available on the default MFD as an alternate autopilot page.  Press the autopilot button to switch between MechJeb and SAS control.
 
 #### Fixes
 * MechJeb-reported DELTAV and DELTAVSTAGE are more accurate.
