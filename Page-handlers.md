@@ -82,6 +82,30 @@ The method that returns the page is named ShowLog, i.e. to add it to a page, you
 					pageTitle = ========== Flight Log ==========
 				}
 
+### JSISASMenu
+
+This page handler allows the user to control SAS, both toggling it on/off as well as selecting which mode it is in.
+
+		PAGEHANDLER
+		{
+			name = JSISASMenu
+			method = ShowMenu
+			buttonClickMethod = ButtonProcessor
+			pageActiveMethod = PageActive
+                        ...configuration options go here.
+		}
+
+Configuration options:
+
+* **pageTitle** -- Page title for all pages of the menu.
+* **buttonUp** -- Number of global button that will navigate up in the currently displayed menu.
+* **buttonDown** -- Number of global button that will navigate down in the currently displayed menu.
+* **buttonEnter** -- Number of global button that will select the current menu item.
+* **itemColor** -- Color of a regular menu item.
+* **selectedColor** -- Color of a menu item in active state.
+* **unavailableColor** -- Color of a temporarily unavailable menu item.
+
+
 ### JSITargetMenu
 
 This page handler permits the user to select a target, be it a vessel, a vessel's docking port, or a celestial body, without ever leaving the IVA, as well as select the reference part of your vessel as if you clicked "Control from here" without actually going outside to do it. It is essentially unusable when your monitor prop does not have global buttons, so beware:
