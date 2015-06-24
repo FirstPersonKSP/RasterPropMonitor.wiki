@@ -291,8 +291,9 @@ Plugin state functions can be queried using a query formatted as 'PLUGIN_(Plugin
 * **ISCLAWREFERENCE** -- Does the same as above for grappling claws, which also can be reference parts.
 * **ISREMOTEREFERENCE** -- Returns 1 if the reference part is something other than *a* pod, like a docking port or a claw. Will still return 0 if it's not the same pod the player is in.
 * **LATERALBRAKEDISTANCE** -- Returns an estimate of the shortest distance that would be required to shed all lateral speed.  This could be useful when trying to make a precision landing.  Returns -1 if the estimate can't be made (for instance, if there's 0 thrust available).
-* **PODTEMPERATURE**, **PODTEMPERATUREKELVIN** -- The temperature of the exterior of the pod in Celsius and Kelvin, respectively.
+* **PODTEMPERATURE**, **PODTEMPERATUREKELVIN** -- The temperature of the interior of the pod in Celsius and Kelvin, respectively.
 * **PODMAXTEMPERATURE**, **PODMAXTEMPERATUREKELVIN** -- The maximum temperature of the pod in Celsius and Kelvin.
+* **PODSKINTEMPERATURE**, **PODSKINTEMPERATUREKELVIN** -- the temperature of the exterior of the pod in Celsius and Kelvin, respectively.
 * **PODNETFLUX** -- The net flux affecting the pod.  If this value is negative, the pod is cooling; if it's positive, the pod is warming.
 * **HEATSHIELDTEMPERATURE**, **HEATSHIELDTEMPERATUREKELVIN** -- The current temperature of the hottest heat shield on the craft in Celsius and Kelvin.
 * **HEATSHIELDTEMPERATUREFLUX** -- the net flux on the part hottest heat shield on the craft (to track whether it is heating or cooling).
