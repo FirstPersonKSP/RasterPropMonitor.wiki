@@ -70,6 +70,7 @@ For KSP 1.0.4 / MechJeb 2.5.?
 * Many of the PFD and HUD on-screen textures have been converted to DDS.
 * More internal code reorganization.
 * PFD and HUD use a custom shader.
+* DYNAMICPRESSURE now reports Q in kPa, not Pa.
 
 #### Known Issues
 * The HUD ladder draws outside its bounds (drawing on the vertical strips / heading strip) when rolled.  Issue #272.
