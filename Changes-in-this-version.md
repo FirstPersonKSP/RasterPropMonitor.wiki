@@ -37,20 +37,25 @@ For KSP 1.0.2.  MechJebRPM linked to MechJeb 2.5.1.
 
 ### Upcoming changes in v0.21.0
 
+For KSP 1.0.4 / MechJeb 2.5.?
+
 #### Breaking Changes
 * JSIHeadsUpDisplay has been completely rewritten.  Existing HUD configs written by other authors will have to be updated to the new format, or the HUD will only partially work.  One benefit of the change is that the "black HUD textures in OpenGL" bug is dead.
 * JSIPrimaryFlightDisplay has been completely rewritten, as well.  Existing PFD (navball) configs will need to be updated, or you won't see much of anything.
+
+#### New Variables
+* When MechJeb is installed, PREDICTEDLANDINGLATITUDE, PREDICTEDLANDINGLONGITUDE, and PREDICTEDLANDINGALTITUDE will tell you where your vessel is likely to land.  All three return 0 if MJ is not installed or landing predictions are unavailable.  Issue #253.
+* TERMINALVELOCITY reports the terminal velocity at the vessel's current location.  It's not useful in space.
+* TARGETLATITUDE, TARGETLONGITUDE - these are aliases for LATITUDETGT and LONGITUDETGT.
+* PODSKINTEMPERATURE - reports the skin temperature of the current command pod.
 
 #### New Features
 * MechJebRPM.dll is no longer required.  RPM will interface with MechJeb 2.5.1 without requiring a separate DLL.  If you are installing this version of RPM over an older version, please delete MechJebRPM.dll and BundledVariableHandlers.cfg.  Issue #251.
 * MechJebRPMButtons now supports activating MechJeb's docking autopilot through ButtonDockingGuidance() and ButtonDockingGuidanceState().  Issue #253.
 * JSIGimbal is now available for IVA developers.  At present, it supports the GimbalLock action and GimbalLockState state method.
 * Related to MechJebRPM.dll no longer being needed: RPM will now automatically use MechJeb for some variables (DELTAV, DELTAVSTAGE, for instance), instead of using RPM's own internal computations.
-
-#### New Variables
-* When MechJeb is installed, PREDICTEDLANDINGLATITUDE, PREDICTEDLANDINGLONGITUDE, and PREDICTEDLANDINGALTITUDE will tell you where your vessel is likely to land.  All three return 0 if MJ is not installed or landing predictions are unavailable.  Issue #253.
-* TERMINALVELOCITY reports the terminal velocity at the vessel's current location.  It's not useful in space.
-* TARGETLATITUDE, TARGETLONGITUDE - these are aliases for LATITUDETGT and LONGITUDETGT.
+* When FAR is installed, RPM will use FAR for TERMINALVELOCITY and DYNAMICPRESSURE.
+* A JSIVariableAnimator using loop animations can now specify a "stop animation" using `stopAnimationName`.  When specified, this animation is called instead of stopping the "on" animation.
 
 #### Fixes
 * MechJeb-reported DELTAV and DELTAVSTAGE are more accurate.
@@ -58,11 +63,15 @@ For KSP 1.0.2.  MechJebRPM linked to MechJeb 2.5.1.
 * Pages using obsolete resource names have been fixed, courtesy user bgse.
 * The HUD textures no longer appear black in OpenGL.  Issue #155.
 * Resource consumption tests for JSIActionGroupSwitch have been fixed.  Partial fix for Issue #197.
+* The sign of ROLL has been reversed to comply with MISB ST 0601.8 standards. Issue #273.
+* Audio alarms are no longer fixed in space (causing them to fade as you move away).  Issue #250.
 
 #### Miscellany
 * Many of the PFD and HUD on-screen textures have been converted to DDS.
 * More internal code reorganization.
 * PFD and HUD use a custom shader.
 
+#### Known Issues
+* The HUD ladder draws outside its bounds (drawing on the vertical strips / heading strip) when rolled.  Issue #272.
 
 For prior changes, see [[Changes in previous versions]].
