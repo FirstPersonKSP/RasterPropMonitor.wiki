@@ -29,7 +29,7 @@ There are currently no provisions to use any kind of mathematical or logical exp
 * **TERMINALVELOCITY** -- The terminal velocity at the craft's current altitude.  Meaningless in vacuum (so you should probably use another variable, like ATMPRESSURE, to determine if it's useful).
 * **ATMPRESSURE** -- Current atmospheric pressure.
 * **ATMDENSITY** -- Current atmospheric density.
-* **DYNAMICPRESSURE** -- Current dynamic pressure.
+* **DYNAMICPRESSURE** -- Current dynamic pressure in kPa.
 * **ATMOSPHEREDEPTH** -- A value between 0 (no atmosphere) to 1 (deepest atmosphere). Behaves much like the stock atmosphere gauge and can be used to drive your own atmosphere gauge of the same kind with JSIVariableAnimator, though not *quite* identical.
 
 ## Altitudes
