@@ -54,6 +54,13 @@ This will format a value with SI prefixes, i.e. this way 65000m can become 65km 
 	
 Assuming VARIABLE is a number, it will be formatted to fit into *5* characters, with no more than *.2* digits after the decimal point. Since it includes a *\_* marker, a space will be inserted between the SI prefix and the number, and since the number of characters starts with a *0*, it will be padded to the right with zeroes. *0*, *\_* and the post-decimal point specifier are optional -- if there's no zero, it will be padded to the right with spaces, if there's no decimal point, the plugin will decide how many digits after decimal are permissible.
 
+#### Fixed scale prefixes
+
+Converting units by a fixed factor.  U2K converts a unit to kilo-units (for instance, it would display ALTITUDE in km instead of meters), while U2M converts a unit to milli-units (for instance, displaying DYNAMICPRESSURE as Pa instead of kPa).
+
+    {0:U2K####0.00}km $&$ RADARALTOCEAN
+
+
 #### Degrees-minutes-seconds
 
 This will format an angle into degrees, minutes and seconds, inserting appropriate characters denoting those if required:
