@@ -108,20 +108,21 @@ In particular a set of configurable vertical bars are supported. In a HUD, they 
 
 Configuration Options:
 
-* **backgroundColor** -- The color of the background of this page, if no camera is specified.
-* **horizonTexture** -- The name of the texture to use for rendering the HUD's artificial horizon.  If no name is specified, the horizon is not drawn.  For a 360 degree texture, the 0 degree pitch position is the middle of the texture (vertically).  +90 half way between the center and the top of the image, and -90 is half way between the center and the bottom of the image.  For a 180 degree texture, 0 is again in the middle, +90 is at the top, and -90 is at the bottom.
-* **horizonSize** -- `<width>, <height>` The size of the area where the horizon texture should be drawn, in pixels.  The horizon is drawn centered in the display.
-* **horizonTextureSize** -- `<width>, <height>` The portion of the horizon texture (in texels) that should be drawn within the horizon area when the craft is wings level.  For instance, if the horizon texture is 256 texels wide, and horizonTextureWidth is 128, then the middle 128 texels of the texture (from column 64 to 192) will be visible when the craft has a roll of 0.  The area outside the horizonTextureWidth region will only be visible when the craft is rolled to the side.
-* **use360horizon** -- Defaults to true. Indicates whether the horizonTexture is a 360 degree pitch texture (when true) or a 180 degree pitch texture (when false).  The horizon texture clamps, so a 180 degree texture will show nothing "above" the 90 degree pitch mark, and nothing "below" the -90 degree pitch mark.
-
+* **backgroundColor** -- The color of the background of this page.
+* **drawingLayer** -- The layer to use for rendering.  Defaults to 17 (and it shouldn't need to be changed, normally).
 * **headingBar** -- The name of the texture to use for rendering the HUD's horizontal heading strip.  If omitted, no heading strip is drawn.
 * **headingBarPosition** -- `<xPosition>, <yPosition>, <width>, <height>` the X and Y coordinates (measured where from the top-left corner of the display) and the width and height of the heading bar, all measured in pixels.
 * **headingBarWidth** -- The portion of the heading bar texture, in texels, that will be visible within the aforementioned rectangle. 
-* **showHeadingBarPrograde** -- Indicates whether a prograde icon is displayed in the heading strip (as a proxy for a slip indicator).  Defaults to true.
-* **progradeColor** -- The color of the prograde icon used to show slip and angle-of-attack on the heading bar and the pitch ladder, respectively.  Defaults to (214, 250, 0, 255).
+* **horizonSize** -- `<width>, <height>` The size of the area where the horizon texture should be drawn, in pixels.  The horizon is drawn centered in the display.
+* **horizonTexture** -- The name of the texture to use for rendering the HUD's artificial horizon / ladder.  If no name is specified, the horizon is not drawn.  For a 360 degree texture, the 0 degree pitch position is the middle of the texture (vertically).  +90 is half way between the center and the top of the image, and -90 is half way between the center and the bottom of the image.  For a 180 degree texture, 0 is again in the middle, +90 is at the top, and -90 is at the bottom.
+* **horizonTextureSize** -- `<width>, <height>` The portion of the horizon texture (in texels) that should be drawn within the horizon area when the craft is wings level.  For instance, if the horizon texture is 256 texels wide, and horizonTextureWidth is 128, then the middle 128 texels of the texture (from column 64 to 192) will be visible when the craft has a roll of 0.  The area outside the horizonTextureWidth region will only be visible when the craft is rolled to the side.
 * **iconPixelSize** -- The size of the prograde icon, in pixels.  Defaults to 64.
-
+* **progradeColor** -- The color of the prograde icon used to show slip and angle-of-attack on the heading bar and the pitch ladder, respectively.  Defaults to (214, 250, 0, 255).
+* **showHeadingBarPrograde** -- Indicates whether a prograde icon is displayed in the heading strip (as a proxy for a slip indicator).  Defaults to true.
+* **showLadderPrograde** -- Indicates whether a prograde icon is displayed in the ladder / horizon (as a proxy for angle of attack).  Defaults to true.
 * **staticOverlay** -- An optional overlay texture that is drawn after everything else has been drawn.
+* **use360horizon** -- Defaults to true. Indicates whether the horizonTexture is a 360 degree pitch texture (when true) or a 180 degree pitch texture (when false).  The horizon texture clamps, so a 180 degree texture will show nothing "above" the 90 degree pitch mark, and nothing "below" the -90 degree pitch mark.
+* **verticalBar** -- A semi-colon delimited list of JSIHUD_VERTICAL_BAR configurations to be used for the moving vertical data bars in the display.
 
 #### Vertical Bar Gauges
 
