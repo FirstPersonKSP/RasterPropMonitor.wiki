@@ -41,7 +41,7 @@ For KSP 1.0.4 / MechJeb 2.5.?
 
 #### Breaking Changes
 * JSIHeadsUpDisplay has been completely rewritten.  Existing HUD configs written by other authors will have to be updated to the new format, or the HUD will only partially work.  One benefit of the change is that the "black HUD textures in OpenGL" bug is dead.
-* JSIPrimaryFlightDisplay has been completely rewritten, as well.  Existing PFD (navball) configs will need to be updated, or you won't see much of anything.
+* JSIPrimaryFlightDisplay has been completely rewritten, as well.  Existing PFD (navball) configs will need to be updated, or you won't see much of anything.  Static Overlay textures have changed, as well (they now should be sized to match the size of the screen).
 
 #### New Variables
 * When MechJeb is installed, PREDICTEDLANDINGLATITUDE, PREDICTEDLANDINGLONGITUDE, and PREDICTEDLANDINGALTITUDE will tell you where your vessel is likely to land.  All three return 0 if MJ is not installed or landing predictions are unavailable.  Issue #253.
@@ -57,6 +57,7 @@ For KSP 1.0.4 / MechJeb 2.5.?
 * When FAR is installed, RPM will use FAR for TERMINALVELOCITY and DYNAMICPRESSURE.
 * A JSIVariableAnimator using loop animations can now specify a "stop animation" using `stopAnimationName`.  When specified, this animation is called instead of stopping the "on" animation.
 * JSISASMenu is now available.  This is a simple menu that allows toggling SAS as well as setting the SAS mode.  It is available on the default MFD as an alternate autopilot page.  Press the autopilot button to switch between MechJeb and SAS control.
+* Formatting prefixes U2K (units to kilo-units) and U2M (units to milli-units) have been added to apply fixed scaling to defined variables.  U2K rescales the value by 1/1000 (for instance, it will convert ALTITUDE from meters to kilometers), while U2M rescales the value by 1000 (converting DYNAMICPRESSURE from kPa to Pa).  Issue #278.
 
 #### Fixes
 * MechJeb-reported DELTAV and DELTAVSTAGE are more accurate.
