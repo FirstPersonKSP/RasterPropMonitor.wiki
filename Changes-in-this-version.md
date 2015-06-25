@@ -12,6 +12,7 @@ For KSP 1.0.2.  MechJebRPM linked to MechJeb 2.5.1.
 * Per-pod persistent variables can be queried with PERSISTENT_(variable name).  Keep in mind that persistent variables are case-sensitive, so this variable is, as well.  Issue #168.
 * HEATSHIELDTEMPERATURE, HEATSHIELDTEMPERATUREKELVIN, HEATSHIELDTEMPERATUREFLUX - reports the temperature of the hottest heat shield on the craft (in Celsius and Kelvin), as well as the net flux on the part (to track whether it is heating or cooling).
 * Plugin state functions can be queried using variable names of the form PLUGIN_(module):(function) - for instance, PLUGIN_JSIParachute:DeployParachuteState will return '1' if any parachutes have been deployed, or `0` if none have.
+* ANGLEOFATTACK and SIDESLIP report ... angle of attack, and side slip angle.  When FAR is installed, FAR is used to compute these values.  Part of Issue #269.
 
 #### New Features:
 * JSISteerableCameras now has a parameter `skipMissingCameras` that will skip over missing cameras when the user changes cameras (next camera / previous camera).
