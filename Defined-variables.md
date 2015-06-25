@@ -292,6 +292,7 @@ Plugin state functions can be queried using a query formatted as 'PLUGIN_(Plugin
 * **ISCLAWREFERENCE** -- Does the same as above for grappling claws, which also can be reference parts.
 * **ISREMOTEREFERENCE** -- Returns 1 if the reference part is something other than *a* pod, like a docking port or a claw. Will still return 0 if it's not the same pod the player is in.
 * **LATERALBRAKEDISTANCE** -- Returns an estimate of the shortest distance that would be required to shed all lateral speed.  This could be useful when trying to make a precision landing.  Returns -1 if the estimate can't be made (for instance, if there's 0 thrust available).
+* **PERIOD_#HZ** -- A periodic variable that switches between 0 and 1 with the period specified in '#'.  For instance, PERIOD_2HZ will switch 0-1-0-1 every second.  The '#' can be any positive number.
 * **PODTEMPERATURE**, **PODTEMPERATUREKELVIN** -- The temperature of the interior of the pod in Celsius and Kelvin, respectively.
 * **PODMAXTEMPERATURE**, **PODMAXTEMPERATUREKELVIN** -- The maximum temperature of the pod in Celsius and Kelvin.
 * **PODSKINTEMPERATURE**, **PODSKINTEMPERATUREKELVIN** -- the temperature of the exterior of the pod in Celsius and Kelvin, respectively.
