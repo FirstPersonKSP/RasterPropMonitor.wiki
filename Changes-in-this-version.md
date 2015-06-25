@@ -49,6 +49,7 @@ For KSP 1.0.4 / MechJeb 2.5.?
 * TERMINALVELOCITY reports the terminal velocity at the vessel's current location.  It's not useful in space.
 * TARGETLATITUDE, TARGETLONGITUDE - these are aliases for LATITUDETGT and LONGITUDETGT.
 * PODSKINTEMPERATURE - reports the skin temperature of the current command pod.
+* PERIOD_#HZ - a customizable periodic variable toggles from 0 to 1 at the frequency specified by the '#' - for instance, PERIOD_2HZ toggles 0-1-0-1 every game second.  Any positive number may be used for the '#'.
 
 #### New Features
 * MechJebRPM.dll is no longer required.  RPM will interface with MechJeb 2.5.1 without requiring a separate DLL.  If you are installing this version of RPM over an older version, please delete MechJebRPM.dll and BundledVariableHandlers.cfg.  Issue #251.
