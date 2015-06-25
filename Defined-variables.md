@@ -161,6 +161,7 @@ These variables produce numeric output. If you wish to format it into degrees, m
 ## Orientation
 
 * **HEADING**, **PITCH**, **ROLL** -- should be obvious.
+* **ANGLEOFATTACK**, **SIDESLIP** -- Maybe less obvious.  The angular difference between the nose of the craft and the surface velocity vector in the pitch axis and yaw axis, respectively.
 
 ## Rendezvous and docking
 
