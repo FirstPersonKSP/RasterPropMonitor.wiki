@@ -24,6 +24,7 @@ For KSP 1.0.2.  MechJebRPM linked to MechJeb 2.5.1.
 * The External Camera page in the RPM stock MFD now uses JSISteerableCamera with `skipMissingCameras`, so only installed / existing cameras are displayed.  You now need to use the Prev / Next buttons to select cameras.
 * The new module JSIParachute allows IVA buttons to control deploying and cutting parachutes.  If RealChute is installed, the player can also arm and disarm RealChute parachutes (in addition to deploying and cutting them).  Issue #239.
 * New JSIInternalRPMButtons functions are available to select full throttle or cut throttle at the push of a button (the same as default US keyboard shortcuts 'Z' and 'X').
+* Custom Variables can use defined variables for their range parameter, not just numbers.
 
 #### Fixes:
 * HORZVELOCITYRIGHT and HORZVELOCITYFORWARD both report surface-relative values.  HORZVELOCITYRIGHT is defined as the left-right component of the surface velocity vector, while HORZVELOCITYFORWARD is defined as the forward-back component of the surface velocity vector (where forward-back is derived from the cross product of local "up" and craft "right").  Issue #225.
