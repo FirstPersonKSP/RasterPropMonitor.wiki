@@ -29,7 +29,7 @@ The RPM_CUSTOM_VARIABLE node defines a custom variable.  It tells RasterPropMoni
 
 ###SOURCE_VARIABLE
 * `name` -- The name of the variable to query.  *Caution:* You may use custom variables as source variables, which also means you could set up a recursive loop that will crash KSP if you query a custom variable from within itself (or from within a custom variable that it queries).
-* `range` -- The range of values that will cause the source variable to evaluate as true.  These are the minimum and maximum value for the source variable, inclusive.
+* `range` -- The range of values that will cause the source variable to evaluate as true.  These are the minimum and maximum value for the source variable, inclusive.  Defined variables or floats may be used for the range end points.
 
 In the above example, a custom variable named `CUSTOM_GROUND_PROXIMITY_ALERT` was created.  It applies the `AND` operator to the variables listed, which are `RADARALT`, the radar altitude, and `VERTSPEED`, the vertical speed indicator.  The radar altitude evaluates to true when it's between -10m and 100m, and the vertical speed evaluates to true when it's between -10000m/s and -4m/s, so this variable can be used to warn the player when they are close to the ground (below 100 meters) with a significant downward speed (more than 4 meters per second downward).
 
