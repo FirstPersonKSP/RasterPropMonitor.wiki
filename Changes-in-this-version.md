@@ -39,7 +39,16 @@ For KSP 1.0.2.  MechJebRPM linked to MechJeb 2.5.1.
 
 ### Upcoming changes in v0.21.0
 
-For KSP 1.0.4 / MechJeb 2.5.?
+For KSP 1.0.4.
+
+#### Supported mod versions
+RasterPropMonitor integrates with the following mods, providing additional control and information options when available.  None of these mods are required.  Versions indicate the version of the mod that RPM was tested against.
+
+* [Docking Port Alignment Indicator](http://forum.kerbalspaceprogram.com/threads/43901) v6.2
+* [Ferram Aerospace Research](http://forum.kerbalspaceprogram.com/threads/20451) v0.15.3.1
+* [Kerbal Engineer Redux](http://forum.kerbalspaceprogram.com/threads/18230) v1.0.17.0
+* [MechJeb](http://forum.kerbalspaceprogram.com/threads/124336) v2.5.1 dev build 482
+* [RealChute](http://forum.kerbalspaceprogram.com/threads/57988) v1.3.2.3
 
 #### Breaking Changes
 * JSIHeadsUpDisplay has been completely rewritten.  Existing HUD configs written by other authors will have to be updated to the new format, or the HUD will only partially work.  One benefit of the change is that the "black HUD textures in OpenGL" bug is dead.
