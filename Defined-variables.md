@@ -300,6 +300,7 @@ Plugin state functions can be queried using a query formatted as 'PLUGIN_(Plugin
 * **HEATSHIELDTEMPERATURE**, **HEATSHIELDTEMPERATUREKELVIN** -- The current temperature of the hottest heat shield on the craft in Celsius and Kelvin.
 * **HEATSHIELDTEMPERATUREFLUX** -- the net flux on the part hottest heat shield on the craft (to track whether it is heating or cooling).
 * **RANDOM** -- A random number between 0 and 1. Useless on itself but may be interesting when used as an input to JSIVariableAnimator.
+* **SCIENCECOUNT** -- Number of experiments stored in the vessel.
 * **SCIENCEDATA** -- Amount of science data in Mits stored in the entire vessel.
 * **SITUATION** -- Current vessel situation, i.e "flying", "orbiting", etc. A predefined string.
 * **SLOPEANGLE** -- The angle between the normal vector of the surface and vertical, i.e. how high would your pitch be if your vertically-oriented ship landed there. Always positive when it's known. Returns -1 if it isn't, so you can hide the output.
