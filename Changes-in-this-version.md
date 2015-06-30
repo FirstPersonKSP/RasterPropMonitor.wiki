@@ -55,11 +55,12 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * JSIPrimaryFlightDisplay has been completely rewritten, as well.  Existing PFD (navball) configs will need to be updated, or you won't see much of anything.  Static Overlay textures have changed, as well (they now should be sized to match the size of the screen).
 
 #### New Variables
-* When MechJeb is installed, PREDICTEDLANDINGLATITUDE, PREDICTEDLANDINGLONGITUDE, and PREDICTEDLANDINGALTITUDE will tell you where your vessel is likely to land.  All three return 0 if MJ is not installed or landing predictions are unavailable.  Issue #253.
-* TERMINALVELOCITY reports the terminal velocity at the vessel's current location.  It's not useful in space.
-* TARGETLATITUDE, TARGETLONGITUDE - these are aliases for LATITUDETGT and LONGITUDETGT.
+* PERIOD_#HZ - a customizable periodic variable that toggles from 0 to 1 at the frequency specified by the '#' - for instance, PERIOD_2HZ toggles 0-1-0-1 every game second.  Any positive number may be used for the '#'.
 * PODSKINTEMPERATURE - reports the skin temperature of the current command pod.
-* PERIOD_#HZ - a customizable periodic variable toggles from 0 to 1 at the frequency specified by the '#' - for instance, PERIOD_2HZ toggles 0-1-0-1 every game second.  Any positive number may be used for the '#'.
+* When MechJeb is installed, PREDICTEDLANDINGLATITUDE, PREDICTEDLANDINGLONGITUDE, and PREDICTEDLANDINGALTITUDE will tell you where your vessel is likely to land.  All three return 0 if MJ is not installed or landing predictions are unavailable.  Issue #253.
+* SCIENCECOUNT - a count of the number of experiments stored on the vessel, courtesy Tahvohck.
+* TARGETLATITUDE, TARGETLONGITUDE - these are aliases for LATITUDETGT and LONGITUDETGT.
+* TERMINALVELOCITY reports the terminal velocity at the vessel's current location.  It's not useful in space.
 
 #### New Features
 * MechJebRPM.dll is no longer required.  RPM will interface with MechJeb 2.5.1 without requiring a separate DLL.  If you are installing this version of RPM over an older version, please delete MechJebRPM.dll and BundledVariableHandlers.cfg.  Issue #251.
