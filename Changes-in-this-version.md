@@ -83,7 +83,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 #### Miscellany
 * Many of the PFD and HUD on-screen textures have been converted to DDS.
 * More internal code reorganization.
-* PFD and HUD use a custom shader.
+* PFD, HUD, and text use custom shaders.
 * DYNAMICPRESSURE now reports Q in kPa, not Pa.
 
 #### Known Issues
