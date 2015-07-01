@@ -46,7 +46,6 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 
 * [Docking Port Alignment Indicator](http://forum.kerbalspaceprogram.com/threads/43901) v6.2
 * [Ferram Aerospace Research](http://forum.kerbalspaceprogram.com/threads/20451) v0.15.3.1
-* [Kerbal Engineer Redux](http://forum.kerbalspaceprogram.com/threads/18230) v1.0.17.0
 * [MechJeb](http://forum.kerbalspaceprogram.com/threads/124336) v2.5.1 dev build 482
 * [RealChute](http://forum.kerbalspaceprogram.com/threads/57988) v1.3.2.3
 
