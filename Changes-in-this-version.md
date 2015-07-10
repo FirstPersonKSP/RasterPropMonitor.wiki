@@ -54,6 +54,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 
 #### Fixes
 * Various bugs related to MechJebRPM and JSIFAR have been fixed.  Issue #293.
+* The JSI external camera now can be found in the basicScience tech node instead of scienceTech.  Thanks to forum user Yemo for pointing out the tech tree change.
 
 #### New Features
 * The ability to query spoiler state and flap position from FAR, along with the ability to toggle spoilers and adjust flaps.  At the present, this requires building a dev version of FAR (it is unsupported in the latest released version of FAR).  Issue #280.
