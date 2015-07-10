@@ -27,6 +27,15 @@ To create your own action handler, you need to know these things:
 
 ### Builtin action handlers
 
+#### JSIFAR
+
+This module provides access to [Ferram Aerospace Research](http://forum.kerbalspaceprogram.com/threads/20451) information and controls.
+
+* **IncreaseFlapSetting**/**IncreaseFlapSettingState** -- Increases flap deflection (up to the limit of 3).  The state method is 'on' when flaps are not at maximum.
+* **DecreaseFlapSetting**/**DecreaseFlapSettingState** -- Decreases flap deflection (down to the limit of 0).  The state method is 'on' when flaps are not at minimum.
+* **SetSpoiler**/**GetSpoilerState** -- Toggles spoilers.  The state method is 'on' when spoilers are deployed.
+* **GetFlapSetting** -- Returns the current flap setting (0-3), or -1 if FAR is not installed, or flap settings are otherwise unavailable.  Intended for use as PLUGIN_JSIFAR:GetFlapSetting.
+
 #### JSIGimbal
 
 This module provides access to gimbal control on active engines.  At present, it is limited to locking and unlocking the gimbals.
@@ -58,7 +67,7 @@ This module is part of the core RPM DLL.  It provides access to some functionali
 
 #### JSIParachute
 
-This module provides control over parachutes, allowing them to be deployed or cut.  If the user has RealChute installed, JSIParachute can deploy or cut those parachutes as well as arm or disarm them.
+This module provides control over parachutes, allowing them to be deployed or cut.  If the user has [RealChute Parachute Systems](http://forum.kerbalspaceprogram.com/threads/57988) installed, JSIParachute can deploy or cut those parachutes as well as arm or disarm them.
 
 CutParachute is separate from DeployParachutes to prevent accidents if the Deploy button is pressed twice.  CutParachute only works if it's called with a 'false' parameter, so it should be paired with DeployParachutesState as the stateMethod of a JSIActionGroupSwitch (so it won't do anything unless a parachute has been deployed).
 
@@ -68,7 +77,7 @@ CutParachute is separate from DeployParachutes to prevent accidents if the Deplo
 
 #### MechJebRPMButtons
 
-This module is part of MechJebRPM.dll and provides access to SmartASS and other functions with pairs of actionMethod/stateMethod:
+This module provides access to SmartASS and other functions with pairs of actionMethod/stateMethod:
 
 * **ButtonAscentGuidance**/**ButtonAscentGuidanceState** -- Ascent autopilot button. Pressing this button will turn ascent autopilot on. The button is in the 'on' state while the ascent autopilot is active.
 * **ButtonEnableLandingPrediction**/**ButtonEnableLandingPredictionState** -- Enables the MechJeb Landing Guidance prediction system.  This system estimates where the vessel will land, and how far from its target that landing will be.  When Land at Target is enabled, this function is automatically engaged.  The button state is on when the prediction system is on.  To get a better idea why you might want to use this, take a look at MechJebRPMVariable.
