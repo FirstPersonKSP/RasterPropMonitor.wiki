@@ -50,7 +50,19 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 #### Known Issues
 * The HUD ladder draws outside its bounds (drawing on the vertical strips / heading strip) when rolled.  Issue #272.
 
-### Upcoming Changes in RasterPropMonitor v0.22.0
-* None yet
+### Upcoming Changes in RasterPropMonitor v0.21.1
+
+#### Fixes
+* Various bugs related to MechJebRPM and JSIFAR have been fixed.  Issue #293.
+
+#### New Features
+* The ability to query spoiler state and flap position from FAR, along with the ability to toggle spoilers and adjust flaps.  At the present, this requires building a dev version of FAR (it is unsupported in the latest released version of FAR).  Issue #280.
+
+#### Miscellany
+* A couple of minor tweaks were done to text rendering.
+
+#### Known Issues
+* The HUD ladder draws outside its bounds (drawing on the vertical strips / heading strip) when rolled.  Issue #272.
+
 
 For prior changes, see [[Changes in previous versions]].
