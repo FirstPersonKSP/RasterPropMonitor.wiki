@@ -107,7 +107,7 @@ If you've been reading the above carefully, you probably noticed the following t
 2. A page can lock itself from switching to other pages while it's active, and in this case, globalButtons which coexist with the page buttons that otherwise would switch a page will be passed to the page itself.
 3. A page doesn't actually have to have a button, there just isn't any other way to switch to it.
 
-This permits you to arbitrarily reuse page buttons as globalButtons while a certain page is active, but you can complement this with rearranging the page buttons to call other pages as well, which can even let you switch to pages which don't actually have buttons. For this, the PAGE block must contain a CONTEXTREDIRECT block:
+This permits you to arbitrarily reuse page buttons as globalButtons while a certain page is active, but you can complement this with rearranging the page buttons to call other pages as well, which can even let you switch to pages which don't actually have buttons. For this, the PAGE block must contain at least one CONTEXTREDIRECT block:
 
 	PAGE
 	{
