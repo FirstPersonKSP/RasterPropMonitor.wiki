@@ -22,6 +22,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 
 #### Known Issues
 * The HUD ladder draws outside its bounds (drawing on the vertical strips / heading strip) when rolled.  Issue #272.
+* The 64 bit version of KSP in Linux chokes on two of the DDS textures in this package.  Issue #298.
 
 ### Upcoming Changes in RasterPropMonitor v0.22.0
 * None yet
