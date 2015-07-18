@@ -24,7 +24,15 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * The HUD ladder draws outside its bounds (drawing on the vertical strips / heading strip) when rolled.  Issue #272.
 * The 64 bit version of KSP in Linux chokes on two of the DDS textures in this package.  Issue #298.
 
-### Upcoming Changes in RasterPropMonitor v0.22.0
-* None yet
+### Upcoming Changes in RasterPropMonitor v0.21.2
+
+* [Ferram Aerospace Research](http://forum.kerbalspaceprogram.com/threads/20451) v0.15.4
+
+#### Fixes
+* Assorted Null Reference Exceptions (including Issue #307).
+* Props sometimes don't start until you click something (Issue #308).
+
+#### New Features
+* JSIActionGroupSwitch now includes an optional config field `refreshRate` like many other prop configs.
 
 For prior changes, see [[Changes in previous versions]].
