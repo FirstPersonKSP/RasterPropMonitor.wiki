@@ -1,5 +1,7 @@
 Monitors are not the only props this package supports, there are a number of other prop modules which can be used to create various switches, gauges, and are otherwise helpful in their construction.
 
+Note that many of these modules have a `refreshRate` field.  The RasterPropMonitorComputer (the module responsible for update all of the variables) will always use the smallest refresh rate it finds.
+
 ### JSIActionGroupSwitch
 
 This module will attach an IVA prop to an action *(Initially, they were only action groups, but now the module can toggle a lot more things.)* so that clicking on the prop will change the state of the action group as well as run an animation on the prop. Handy for making animated switches, but animation can be the primary purpose of such a switch, and animations on both the internal model and on the pod exterior can be triggered. In addition to triggering a part animation, this module can also change a material's color.
@@ -31,6 +33,7 @@ A function is included to enable and disable a light on the internal model, so y
 * **needsElectricCharge** -- Boolean, defaults to true. If the switch toggles an internal light source, it will check for the presence of electric charge on the vessel *(but not consume any)*. If there's no electric charge, internal lights will go out. No such checks will be performed if this variable is false.
 * **perPodMasterSwitchName** -- The per-pod global name that can be used to disable this switch.  If a 'dummy' switch using this same name as its perPodPersistenceName is set to 'off', then this switch is disabled (and switched to off).  The other switch must be switched on before this switch will work.
 * **perPodPersistenceName** -- The state of switches which are not part of KSP standard action list (most importantly, 'dummy') is stored in the persistence file with a name unique to the prop the module lives in. It is possible to have a per-pod global name for a specific switch instead, which permits you to synchronise multiple switches or set up master-slave relationships between ActionGroupSwitch modules.
+* **refreshRate** -- Number of frames to skip between computing the variables.
 * **reverse** -- true if the animation (or color change) is to be played backwards, i.e. the "on" position is the first frame.
 * **switchGroupIdentifier** -- Assigns an identifier (integer >= 0) to this switch.  Other switches with a defined `switchGroupIdentifier` and the same `perPodPersistenceName` will act as a switch group (see below).
 * **switchSound** -- An URL (in the KSP sense) of a sound file that will be played whenever the user flicks the switch or presses a button. By default uses a Squad-supplied switch sound (in Squad/Sounds) -- if you wish to disable it, put this variable into the config and keep it empty.
