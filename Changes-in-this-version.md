@@ -31,6 +31,8 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 #### Fixes
 * Assorted Null Reference Exceptions (including Issue #307).
 * Props sometimes don't start until you click something (Issue #308).
+* The HUD ladder no longer draws outside of its bounds (Issue #272).
+* The HUD now correctly says kPa instead of Pa for dynamic pressure.
 
 #### New Features
 * JSIActionGroupSwitch now includes an optional config field `refreshRate` like many other prop configs.
