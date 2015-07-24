@@ -53,6 +53,7 @@ This module is part of the core RPM DLL.  It provides access to some functionali
 * **ButtonCutThrottle**/**ButtonCutThrottleState** -- Cuts the throttle (sets it to 0%).  The button state returns '1' when the throttle is already at or below 1%.
 * **ButtonEnableEngines**/**ButtonEnableEnginesState** -- Turns on all engines on the current stage, the same as right-clicking each engine and selecting "Activate".  When engines are on, the button turns off all engines on any stage that have been activated and can be turned off (SRBs, for instance, are not affected).
 * **ButtonFullThrottle**/**ButtonFullThrottleState** -- Sets the throttle to full (100%).  The button state returns `1` when the throttle is already at or above 99%.
+* **ButtonPrecisionMode**/**ButtonPrecisionModeState** -- Sets / clears precision input mode.
 * **ButtonSpeedMode**/**ButtonSpeedModeState** -- Toggles the speed mode between orbital, surface, and target.  The button is 'on' at all times.
 * **ButtonStageLock**/**ButtonStageLockState** -- Toggles stage locking (preventing staging), the same as alt-L.  The button is 'on' when staging is locked, and off otherwise.
 * **ButtonSASModeStabilityAssist**/**ButtonSASModeStabilityAssistState** -- Enables SAS Stability Assist mode.
