@@ -24,6 +24,13 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * The 64 bit version of KSP in Linux chokes on two of the DDS textures in this package. Issue #298.
 
 ### Upcoming Changes in RasterPropMonitor v0.22.0
-* None yet
+
+#### New Features
+* JSIInternalRPMButtons now has `ButtonPrecisionMode` and `ButtonPrecisionModeState` to allow props to switch precision control mode on and off.  Issue #306.
+* HUD vertical bars can now be configured with `enablingVariable` and `enablingVariableRange` to control when the vertical bar is visible.  Issue #311.
+
+#### New Variables
+* PRECISIONCONTROL returns 1 when the inputs are configured for precision control (the KSP UI shows blue arrows), and 0 when precision control is off (default orange arrows).  Issue #306.
+* PITCHPROGRADE, PITCHRETROGRADE, ..., YAWPROGRADE, YAWRETROGRADE, ... new variables provide the pitch and yaw angles for all six cardinal orbital directions relative to the craft's nose.  Issue #269.
 
 For prior changes, see [[Changes in previous versions]].
