@@ -127,6 +127,7 @@ Configuration Options:
 #### Vertical Bar Gauges
 
 The HUD supports an arbitrary number of vertical bar gauges.  Each vertical bar graph must be defined in its own `JSIHUD_VERTICAL_BAR` config node, and each graph needs to have a unique name.  More than one HUD can use a given bar graph config.
+* **enablingVariable**, **enablingVariableRange** -- An optional defined variable and range of values to control when the vertical bar is visible.  If these values are omitted, the vertical bar is always visible.  If they values are present, the vertical bar is only visible when the `enablingVariable` falls in the range specified.
 * **textureName** -- The name of the texture to use for rendering a vertical bar gauge on the HUD.
 * **position** -- `<xPosition>, <yPosition>, <width>, <height>` The position and size of the vertical bar gauge, in pixels.
 * **scale** -- `<minimum>,<maximum>` The minimum and maximum values of the variable used for the vertical bar.  Results outside of this range are clamped to the limits.
