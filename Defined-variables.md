@@ -162,6 +162,7 @@ These variables produce numeric output. If you wish to format it into degrees, m
 
 * **HEADING**, **PITCH**, **ROLL** -- should be obvious.
 * **ANGLEOFATTACK**, **SIDESLIP** -- Maybe less obvious.  The angular difference between the nose of the craft and the surface velocity vector in the pitch axis and yaw axis, respectively.
+* **PITCHPROGRADE**, **YAWPROGRADE** and family -- Pitch and Yaw angles relative to the craft's nose for each of the six cardinal orbital vectors (**PROGRADE**, **RETROGRADE**, **RADIALIN**, **RADIALOUT**, **NORMALPLUS**, **NORMALMINUS**, so for instance, **YAWRADIALOUT**).  Note that these values tend to go towards +/-90 when they're nearly perpendicular (meaning both yaw and pitch may be 90 at the same time, even if it looks like it shouldn't be on the navball).
 
 ## Rendezvous and docking
 
@@ -296,6 +297,7 @@ Plugin state functions can be queried using a query formatted as 'PLUGIN_(Plugin
 * **PODTEMPERATURE**, **PODTEMPERATUREKELVIN** -- The temperature of the interior of the pod in Celsius and Kelvin, respectively.
 * **PODMAXTEMPERATURE**, **PODMAXTEMPERATUREKELVIN** -- The maximum temperature of the pod in Celsius and Kelvin.
 * **PODSKINTEMPERATURE**, **PODSKINTEMPERATUREKELVIN** -- the temperature of the exterior of the pod in Celsius and Kelvin, respectively.
+* **PRECISIONCONTROL** -- Returns 1 if the control inputs are currently in precision mode; 0 otherwise.
 * **PODNETFLUX** -- The net flux affecting the pod.  If this value is negative, the pod is cooling; if it's positive, the pod is warming.
 * **HEATSHIELDTEMPERATURE**, **HEATSHIELDTEMPERATUREKELVIN** -- The current temperature of the hottest heat shield on the craft in Celsius and Kelvin.
 * **HEATSHIELDTEMPERATUREFLUX** -- the net flux on the part hottest heat shield on the craft (to track whether it is heating or cooling).
