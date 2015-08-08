@@ -102,6 +102,7 @@ Configuration options:
 * **buttonDown** -- Number of global button that will navigate down in the currently displayed menu.
 * **buttonEnter** -- Number of global button that will select the current menu item.
 * **itemColor** -- Color of a regular menu item.
+* **menuTitleFormatString** -- A formatter string to customize the SAS menu title.  The default format is "== SAS Menu == {0}".
 * **selectedColor** -- Color of a menu item in active state.
 * **unavailableColor** -- Color of a temporarily unavailable menu item.
 
