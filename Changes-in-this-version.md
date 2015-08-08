@@ -36,6 +36,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * JSIParachute now has ParachuteSafeState, which reports true if all parachutes may safely deploy (**NOTE:** this feature is limited to stock parachutes at this time; RealChute parachutes require changes to RealChute).  Issue #296.
 * Computations and updates have been moved to a VesselModule.  This may help performance on complex spacecraft where multiple RPM-enabled IVAs are present.  Issue #282.
 * NAND and NOR operations now work for Custom Variables.  Issue #327.
+* JSISASMenu now has a `menuTitleFormatString` for customizing the menu display.  Issue #326.
 
 #### New Variables
 * PRECISIONCONTROL returns 1 when the inputs are configured for precision control (the KSP UI shows blue arrows), and 0 when precision control is off (default orange arrows).  Issue #306.
