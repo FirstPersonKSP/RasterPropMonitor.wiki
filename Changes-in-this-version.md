@@ -27,6 +27,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 
 #### Fixes
 * Switching from JSITransparentPod-enabled craft to JSINonTransparentPod craft no longer leaves IVA visible under some circumstances.  Courtesy forum user JPLRepo.
+* The JSIHeadsUpDisplay optional camera has been restored.  Issue #320.
 
 #### New Features
 * JSIInternalRPMButtons now has `ButtonPrecisionMode` and `ButtonPrecisionModeState` to allow props to switch precision control mode on and off.  Issue #306.
