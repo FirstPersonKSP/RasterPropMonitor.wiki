@@ -25,12 +25,23 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 
 ### Upcoming Changes in RasterPropMonitor v0.22.0
 
+#### Fixes
+* Switching from JSITransparentPod-enabled craft to JSINonTransparentPod craft no longer leaves IVA visible under some circumstances.  Courtesy forum user JPLRepo.
+
 #### New Features
 * JSIInternalRPMButtons now has `ButtonPrecisionMode` and `ButtonPrecisionModeState` to allow props to switch precision control mode on and off.  Issue #306.
 * HUD vertical bars can now be configured with `enablingVariable` and `enablingVariableRange` to control when the vertical bar is visible.  Issue #311.
+* TARGET_ALTITUDE now reports the altitude of celestial bodies when the active vessel is not orbiting the body.  Issue #305.
+* JSIParachute now has ParachuteSafeState, which reports true if all parachutes may safely deploy (**NOTE:** this feature is limited to stock parachutes at this time; RealChute parachutes require changes to RealChute).  Issue #296.
+* Computations and updates have been moved to a VesselModule.  This may help performance on complex spacecraft where multiple RPM-enabled IVAs are present.  Issue #282.
+* NAND and NOR operations now work for Custom Variables.  Issue #327.
 
 #### New Variables
 * PRECISIONCONTROL returns 1 when the inputs are configured for precision control (the KSP UI shows blue arrows), and 0 when precision control is off (default orange arrows).  Issue #306.
 * PITCHPROGRADE, PITCHRETROGRADE, ..., YAWPROGRADE, YAWRETROGRADE, ... new variables provide the pitch and yaw angles for all six cardinal orbital directions relative to the craft's nose.  Issue #269.
+
+#### Miscellany
+* RasterPropMonitor now includes ModuleManager 2.6.7.
+* Other internal tweaks / refactoring.
 
 For prior changes, see [[Changes in previous versions]].
