@@ -109,6 +109,7 @@ In particular a set of configurable vertical bars are supported. In a HUD, they 
 Configuration Options:
 
 * **backgroundColor** -- The color of the background of this page.
+* **cameraTransform** -- The name of an optional cameraTransform to use as a background to the HUD.  Allows for overlaying the HUD on an "out-the-window" view.
 * **drawingLayer** -- The layer to use for rendering.  Defaults to 17 (and it shouldn't need to be changed, normally).
 * **headingBar** -- The name of the texture to use for rendering the HUD's horizontal heading strip.  If omitted, no heading strip is drawn.
 * **headingBarPosition** -- `<xPosition>, <yPosition>, <width>, <height>` the X and Y coordinates (measured where from the top-left corner of the display) and the width and height of the heading bar, all measured in pixels.
@@ -116,6 +117,7 @@ Configuration Options:
 * **horizonSize** -- `<width>, <height>` The size of the area where the horizon texture should be drawn, in pixels.  The horizon is drawn centered in the display.
 * **horizonTexture** -- The name of the texture to use for rendering the HUD's artificial horizon / ladder.  If no name is specified, the horizon is not drawn.  For a 360 degree texture, the 0 degree pitch position is the middle of the texture (vertically).  +90 is half way between the center and the top of the image, and -90 is half way between the center and the bottom of the image.  For a 180 degree texture, 0 is again in the middle, +90 is at the top, and -90 is at the bottom.
 * **horizonTextureSize** -- `<width>, <height>` The portion of the horizon texture (in texels) that should be drawn within the horizon area when the craft is wings level.  For instance, if the horizon texture is 256 texels wide, and horizonTextureWidth is 128, then the middle 128 texels of the texture (from column 64 to 192) will be visible when the craft has a roll of 0.  The area outside the horizonTextureWidth region will only be visible when the craft is rolled to the side.
+* **hudFov** -- The field of view of the optional HUD camera, in degrees.  Defaults to 60.
 * **iconPixelSize** -- The size of the prograde icon, in pixels.  Defaults to 64.
 * **progradeColor** -- The color of the prograde icon used to show slip and angle-of-attack on the heading bar and the pitch ladder, respectively.  Defaults to (214, 250, 0, 255).
 * **showHeadingBarPrograde** -- Indicates whether a prograde icon is displayed in the heading strip (as a proxy for a slip indicator).  Defaults to true.
