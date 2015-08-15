@@ -52,6 +52,7 @@ This module is part of the core RPM DLL.  It provides access to some functionali
 * **ButtonClearTarget**/**ButtonClearTargetState** -- Clears the current target.  The button is 'on' when there is a valid target.
 * **ButtonCutThrottle**/**ButtonCutThrottleState** -- Cuts the throttle (sets it to 0%).  The button state returns '1' when the throttle is already at or below 1%.
 * **ButtonEnableEngines**/**ButtonEnableEnginesState** -- Turns on all engines on the current stage, the same as right-clicking each engine and selecting "Activate".  When engines are on, the button turns off all engines on any stage that have been activated and can be turned off (SRBs, for instance, are not affected).
+* **ButtonEnableElectricGenerator**/**ButtonEnableElectricGeneratorState** -- Turns on all electrical generators (ModuleGenerator or ModuleResourceConverters that produce ElectricCharge).  The button state returns `1` when at least one such generator is active.
 * **ButtonFullThrottle**/**ButtonFullThrottleState** -- Sets the throttle to full (100%).  The button state returns `1` when the throttle is already at or above 99%.
 * **ButtonPrecisionMode**/**ButtonPrecisionModeState** -- Sets / clears precision input mode.
 * **ButtonSpeedMode**/**ButtonSpeedModeState** -- Toggles the speed mode between orbital, surface, and target.  The button is 'on' at all times.
