@@ -37,6 +37,8 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * Computations and updates have been moved to a VesselModule.  This may help performance on complex spacecraft where multiple RPM-enabled IVAs are present.  Issue #282.
 * NAND and NOR operations now work for Custom Variables.  Issue #327.
 * JSISASMenu now has a `menuTitleFormatString` for customizing the menu display.  Issue #326.
+* The HUD ladder and heading bar may use custom textures for the prograde markers.  Issue #322.
+* Generators and Resource Converters that generate electricity may be controlled via JSIInternalRPMButtons:ButtonEnableElectricGenerator (and queried with ButtonEnableElectricGeneratorState).  Issue #332.
 
 #### New Variables
 * PRECISIONCONTROL returns 1 when the inputs are configured for precision control (the KSP UI shows blue arrows), and 0 when precision control is off (default orange arrows).  Issue #306.
@@ -44,6 +46,6 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 
 #### Miscellany
 * RasterPropMonitor now includes ModuleManager 2.6.7.
-* Other internal tweaks / refactoring.
+* Other (major) internal tweaks / refactoring.
 
 For prior changes, see [[Changes in previous versions]].
