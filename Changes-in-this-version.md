@@ -1,4 +1,4 @@
-### RasterPropMonitor v0.21.2
+### RasterPropMonitor v0.22.0
 
 For KSP 1.0.4.
 
@@ -6,24 +6,9 @@ For KSP 1.0.4.
 RasterPropMonitor integrates with the following mods, providing additional control and information options when these mods are available.  None of these mods are required - they simply provide additional IVA control or information options.  Versions indicate the version of the mod that RPM was tested against.
 
 * [Docking Port Alignment Indicator](http://forum.kerbalspaceprogram.com/threads/43901) v6.2
-* [Ferram Aerospace Research](http://forum.kerbalspaceprogram.com/threads/20451) v0.15.4
+* [Ferram Aerospace Research](http://forum.kerbalspaceprogram.com/threads/20451) v0.15.4.1
 * [MechJeb](http://forum.kerbalspaceprogram.com/threads/124336) v2.5.3
 * [RealChute](http://forum.kerbalspaceprogram.com/threads/57988) v1.3.2.3
-
-#### Fixes
-* Assorted Null Reference Exceptions (including Issue #307).
-* Props sometimes don't start until you click something (Issue #308).
-* The HUD ladder no longer draws outside of its bounds (Issue #272).
-* The HUD now correctly says kPa instead of Pa for dynamic pressure.
-
-#### New Features
-* JSIActionGroupSwitch now includes an optional config field `refreshRate` like many other prop configs.
-* The ability to query spoiler state and flap position from FAR, along with the ability to toggle spoilers and adjust flaps, is available using FAR v0.15.4.
-
-#### Known Issues
-* The 64 bit version of KSP in Linux chokes on two of the DDS textures in this package. Issue #298.
-
-### Upcoming Changes in RasterPropMonitor v0.22.0
 
 #### Fixes
 * Switching from JSITransparentPod-enabled craft to JSINonTransparentPod craft no longer leaves IVA visible under some circumstances.  Courtesy forum user JPLRepo.
@@ -47,5 +32,8 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 #### Miscellany
 * RasterPropMonitor now includes ModuleManager 2.6.7.
 * Other (major) internal tweaks / refactoring.
+
+### Upcoming Changes in RasterPropMonitor v0.23.0
+* TBD
 
 For prior changes, see [[Changes in previous versions]].
