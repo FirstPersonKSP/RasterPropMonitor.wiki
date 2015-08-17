@@ -33,6 +33,10 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * RasterPropMonitor now includes ModuleManager 2.6.7.
 * Other (major) internal tweaks / refactoring.
 
+#### Known Issues
+* Some flavors of Linux 64-bit choke on a couple of the DDS images in this package.  Issue #298.
+* AoA and sideslip markers on the HUD are inaccurate when banking.  Issue #335.
+
 ### Upcoming Changes in RasterPropMonitor v0.23.0
 * TBD
 
