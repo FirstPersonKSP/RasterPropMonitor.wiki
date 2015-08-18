@@ -162,7 +162,7 @@ These variables produce numeric output. If you wish to format it into degrees, m
 
 * **HEADING**, **PITCH**, **ROLL** -- should be obvious.
 * **ANGLEOFATTACK**, **SIDESLIP** -- Maybe less obvious.  The angular difference between the nose of the craft and the surface velocity vector in the pitch axis and yaw axis, respectively.
-* **PITCHPROGRADE**, **YAWPROGRADE** and family -- Pitch and Yaw angles relative to the craft's nose for each of the six cardinal orbital vectors (**PROGRADE**, **RETROGRADE**, **RADIALIN**, **RADIALOUT**, **NORMALPLUS**, **NORMALMINUS**, so for instance, **YAWRADIALOUT**).  Note that these values tend to go towards +/-90 when they're nearly perpendicular (meaning both yaw and pitch may be 90 at the same time, even if it looks like it shouldn't be on the navball).
+* **PITCHPROGRADE**, **YAWPROGRADE** and family -- Pitch and Yaw angles relative to the craft's nose for each of the six cardinal orbital vectors (**PROGRADE**, **RETROGRADE**, **RADIALIN**, **RADIALOUT**, **NORMALPLUS**, **NORMALMINUS**, so for instance, **YAWRADIALOUT**), maneuver nodes (**NODE**) and targets (**TARGET**).  Note that these values tend to go towards +/-90 when they're nearly perpendicular (meaning both yaw and pitch may be 90 at the same time, even if it looks like it shouldn't be on the navball).  If there is no maneuver node, its yaw and pitch report zero.  Likewise, if there is no valid target, its yaw and pitch report zero.
 
 ## Rendezvous and docking
 
