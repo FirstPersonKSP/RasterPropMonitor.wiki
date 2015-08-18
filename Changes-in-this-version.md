@@ -45,5 +45,6 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 #### Fixes
 * External plugins may successfully access RPM variables.  Pull request #338 courtesy GitHub user ndevenish.
 * `HEATSHIELDTEMPERATUREFLUX` now works (it was named incorrectly in the code).  Issue #337.
+* AoA and sideslip markers on the HUD now work correctly.  Issue #335.
 
 For prior changes, see [[Changes in previous versions]].
