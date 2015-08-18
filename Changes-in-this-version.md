@@ -17,7 +17,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 #### New Features
 * JSIInternalRPMButtons now has `ButtonPrecisionMode` and `ButtonPrecisionModeState` to allow props to switch precision control mode on and off.  Issue #306.
 * HUD vertical bars can now be configured with `enablingVariable` and `enablingVariableRange` to control when the vertical bar is visible.  Issue #311.
-* TARGET_ALTITUDE now reports the altitude of celestial bodies when the active vessel is not orbiting the body.  Issue #305.
+* TARGETALTITUDE now reports the altitude of celestial bodies when the active vessel is not orbiting the body.  Issue #305.
 * JSIParachute now has ParachuteSafeState, which reports true if all parachutes may safely deploy (**NOTE:** this feature is limited to stock parachutes at this time; RealChute parachutes require changes to RealChute).  Issue #296.
 * Computations and updates have been moved to a VesselModule.  This may help performance on complex spacecraft where multiple RPM-enabled IVAs are present.  Issue #282.
 * NAND and NOR operations now work for Custom Variables.  Issue #327.
@@ -39,7 +39,11 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 
 ### Upcoming Changes in RasterPropMonitor v0.22.1
 
+#### New Variables
+* YAWNODE, PITCHNODE, YAWTARGET, PITCHTARGET now report the yaw and pitch angles between the front of the craft and the next maneuver node or the target.  If a node doesn't exist or there is no target, the variables report 0.
+
 #### Fixes
 * External plugins may successfully access RPM variables.  Pull request #338 courtesy GitHub user ndevenish.
+* `HEATSHIELDTEMPERATUREFLUX` now works (it was named incorrectly in the code).  Issue #337.
 
 For prior changes, see [[Changes in previous versions]].
