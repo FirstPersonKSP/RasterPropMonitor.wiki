@@ -37,7 +37,9 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * Some flavors of Linux 64-bit choke on a couple of the DDS images in this package.  Issue #298.
 * AoA and sideslip markers on the HUD are inaccurate when banking.  Issue #335.
 
-### Upcoming Changes in RasterPropMonitor v0.23.0
-* TBD
+### Upcoming Changes in RasterPropMonitor v0.22.1
+
+#### Fixes
+* External plugins may successfully access RPM variables.  Pull request #338 courtesy GitHub user ndevenish.
 
 For prior changes, see [[Changes in previous versions]].
