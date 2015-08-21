@@ -1,4 +1,4 @@
-### Upcoming Changes in RasterPropMonitor v0.22.1
+### RasterPropMonitor v0.22.1
 
 #### New Variables
 * YAWNODE, PITCHNODE, YAWTARGET, PITCHTARGET now report the yaw and pitch angles between the front of the craft and the next maneuver node or the target.  If a node doesn't exist or there is no target, the variables report 0.
