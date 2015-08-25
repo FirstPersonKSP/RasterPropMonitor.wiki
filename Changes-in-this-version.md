@@ -1,4 +1,4 @@
-### RasterPropMonitor v0.22.1
+### RasterPropMonitor v0.22.2
 
 For KSP 1.0.4.
 
@@ -10,13 +10,8 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * [MechJeb](http://forum.kerbalspaceprogram.com/threads/124336) v2.5.3
 * [RealChute](http://forum.kerbalspaceprogram.com/threads/57988) v1.3.2.3
 
-#### New Variables
-* YAWNODE, PITCHNODE, YAWTARGET, PITCHTARGET now report the yaw and pitch angles between the front of the craft and the next maneuver node or the target.  If a node doesn't exist or there is no target, the variables report 0.
-
 #### Fixes
-* External plugins may successfully access RPM variables.  Pull request #338 courtesy GitHub user ndevenish.
-* `HEATSHIELDTEMPERATUREFLUX` now works (it was named incorrectly in the code).  Issue #337.
-* AoA and sideslip markers on the HUD now work correctly.  Issue #335.
+* Initialization errors after undocking in certain circumstances have been fixed.  Issue #345.
 
 #### Known Issues
 * Some flavors of Linux 64-bit choke on a couple of the DDS images in this package. Issue #298.
