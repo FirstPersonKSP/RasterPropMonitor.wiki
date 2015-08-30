@@ -25,9 +25,9 @@ To create your own action handler, you need to know these things:
 * The actionMethod is a void method that takes one bool parameter -- true if the switch is to be turned on, and false if the switch is to be turned off.
 * The stateMethod is a method that takes no parameters and returns a bool value -- true if the switch is currently in the 'on' state and false if it's in the off state. If this method is not provided, JSIActionGroupSwitch will keep track of the current state of the switch itself -- use it if the state of your action cannot change independently of the switch.
 
-### Builtin action handlers
+## Builtin action handlers
 
-#### JSIFAR
+### JSIFAR
 
 This module provides access to [Ferram Aerospace Research](http://forum.kerbalspaceprogram.com/threads/20451) information and controls.
 
@@ -37,13 +37,13 @@ This module provides access to [Ferram Aerospace Research](http://forum.kerbalsp
 * **GetFlapSetting** -- Returns the current flap setting (0-3), or -1 if FAR is not installed, or flap settings are otherwise unavailable.  Intended for use as PLUGIN_JSIFAR:GetFlapSetting.
 * **SetFlaps0**, **SetFlaps1**, **SetFlaps2**, **SetFlaps3** -- Set the flaps directly to the desired setting.
 
-#### JSIGimbal
+### JSIGimbal
 
 This module provides access to gimbal control on active engines.  At present, it is limited to locking and unlocking the gimbals.
 
 * **GimbalLock**/**GimbalLockState** -- Turns on/off gimbals on all of the active engines.  The state method is 'on' when at least one active gimbal is locked.
 
-#### JSIInternalRPMButtons
+### JSIInternalRPMButtons
 
 This module is part of the core RPM DLL.  It provides access to some functionality that can be implemented without using external plugins.
 
@@ -68,7 +68,12 @@ This module is part of the core RPM DLL.  It provides access to some functionali
 * **ButtonSASModeAntiTarget**/**ButtonSASModeAntiTargetState** -- Enables SAS AntiTarget mode.
 * **ButtonSASModeManeuver**/**ButtonSASModeManeuverState** -- Enables SAS Maneuver mode.
 
-#### JSIParachute
+#### Docking control
+RPM can control a docking port using these callback methods, with some limitations.  Since only one docking port can be controlled at a time with these callbacks, RPM will select a docking port that is the current reference transformation (if the current reference has a docking port).  Otherwise, it will select the first docking port that belongs to the same vessel as the current IVA.  In other words, once you dock to a space station, RPM will not let you control one of the space station's docking ports (unless you select it as the reference transform).  if you have multiple docking ports on your craft, RPM will select the first one it finds in the parts list (which may or may not be the same each time - if you have multiple docking ports, you should be selecting a reference part before using these methods).
+* **DockUndock** / **DockDetach** -- Undocks the spacecraft (in the first method) or detaches the object attached to the docking port's node (in the second method), provided the parameter being passed is "false".
+* **DockAttached** / **DockDocked** / **DockReady** -- Returns '1' if there is an object pre-attached to the dock (something that was attached in the VAB), if there is a craft docked to the dock, or if the dock is ready for docking, respectively.
+
+### JSIParachute
 
 This module provides control over parachutes, allowing them to be deployed or cut.  If the user has [RealChute Parachute Systems](http://forum.kerbalspaceprogram.com/threads/57988) installed, JSIParachute can deploy or cut those parachutes as well as arm or disarm them.
 
@@ -78,9 +83,9 @@ CutParachute is separate from DeployParachutes to prevent accidents if the Deplo
 * **CutParachutes** -- Cuts all deployed parachutes.
 * **DeployParachutes** / **DeployParachutesState** -- Deploys all parachutes.  The state is '1' when any parachutes are deployed.
 
-#### MechJebRPMButtons
+### JSIMechJeb (MechJebRPMButtons)
 
-This module provides access to SmartASS and other functions with pairs of actionMethod/stateMethod:
+This module provides access to SmartASS and other functions with pairs of actionMethod/stateMethod.  The proper module name is "JSIMechJeb"; however, the legacy "MechJebRPMButtons" works as well.
 
 * **ButtonAscentGuidance**/**ButtonAscentGuidanceState** -- Ascent autopilot button. Pressing this button will turn ascent autopilot on. The button is in the 'on' state while the ascent autopilot is active.
 * **ButtonEnableLandingPrediction**/**ButtonEnableLandingPredictionState** -- Enables the MechJeb Landing Guidance prediction system.  This system estimates where the vessel will land, and how far from its target that landing will be.  When Land at Target is enabled, this function is automatically engaged.  The button state is on when the prediction system is on.  To get a better idea why you might want to use this, take a look at MechJebRPMVariable.
