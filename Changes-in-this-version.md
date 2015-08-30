@@ -18,8 +18,12 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 
 ### Upcoming Changes in RasterPropMonitor v0.23.0
 
+#### New Features
+* JSIInternalRPMButtons `DockUndock` and `DockDetach` allow a button / switch to undock or release something attached to a docking port.  `DockDocked`, `DockAttached`, and `DockReady` provide status.  Issue #336.
+
 #### Miscellaneous
 * MFD button configs have been updated for new SCANsat v14.2 features, courtesy DMagic.  These will not affect the stock MFDs, but it provides a reference if you're going to add SCANsat to a different MFD.
+* Many, many internal changes.  Of note for modders writing plugins that interface with RPM, you no longer need a PersistenceAccessor to call ProcessVariable().
 
 For prior changes, see [[Changes in previous versions]].
 
