@@ -17,6 +17,9 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * Some flavors of Linux 64-bit choke on a couple of the DDS images in this package. Issue #298.
 
 ### Upcoming Changes in RasterPropMonitor v0.23.0
-* None yet
+
+#### Miscellaneous
+* MFD button configs have been updated for new SCANsat v14.2 features, courtesy DMagic.  These will not affect the stock MFDs, but it provides a reference if you're going to add SCANsat to a different MFD.
 
 For prior changes, see [[Changes in previous versions]].
+
