@@ -161,7 +161,8 @@ RasterPropMonitorComputer has the important job to compute things for all the mo
         name = RasterPropMonitorComputer
     }
 
-There are two optional parameters to configure:
+There are three optional parameters to configure:
 
 * **debugLogging** -- Defaults to 'true'. If this parameter is false, most of informational logging of what happens to RasterPropMonitor components is turned off for any parts anywhere that use them. Please do not publish configurations with this flag set to 'true', there's a difference between log spam *(endless repetitions of the same log message)* and extensive logging.
 * **storedStrings** -- A `|`-separated list of strings which will be accessible as variables named `STOREDSTRING_<number>`, to permit easily adding things like pod version numbers. Numbering starts with zero.
+* **triggeredEvents** -- A `|`-separated list of strings that name [[Triggered events]] that this computer instance will activate.
