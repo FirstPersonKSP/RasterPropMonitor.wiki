@@ -162,13 +162,34 @@ This page handler does not do anything interesting per se -- it just selects bet
 		pageActiveMethod = PageActive
 		...configuration options go here.
 	}
-	
-Configuraiton options:
+
+#### Legacy Configuration Options
+These options apply to legacy configurations or any other situation where there is only one variable controlling switching between two pages.
+
 * **scale** -- `<variable name or value>,<variable name or value>` Just like in JSIVariableAnimator, this lets you define the bottom and top ends of the scale.
 * **variableName** -- Name of the variable to track. This is actually something of a misnomer, in that it can also be a floating point number, i.e. you can drive a scale around a static number if you want to.
 * **threshold** -- `<bottom of the threshold range>,<top of the threshold range>` -- Threshold range.
 * **definitionIn**,**definitionOut** -- Page definition just like in a `text` option of a PAGE{} block. The "In" one will be displayed when the threshold condition matches, "Out" one otherwise.
 * **refreshRate** -- How many frames to skip before checking the variable again. Defaults to 10.
+
+#### Multi-page Configuration
+This configuration can be used when there are two or more pages that are controlled by a single variable page switcher.
+* **definitionOut** -- The default page definition.  This is the page that is displayed when none of the other page selectors trigger.
+* **refreshRate** -- How many frames to skip before checking the variable again. Defaults to 10.
+
+```
+PAGE_DEFINITION
+{
+   variableName = PERSISTENT_MOARdV_FDNMODE
+   range = 0.5, 1.5
+   page = MOARdV/FlightSystemsRedux/NumericDisplay/fdt1_nodetime.txt
+}
+```
+
+PAGE_DEFINITION nodes are places within the JSIVariablePageTextSwitcher.  They are evaluated in the order they appear in the configuration file, and evaluation stops as soon as one of the variables are in range.
+* **variableName** -- The variable to test.  This can be any of the [[defined variables]] or a constant.
+* **range** -- The range of values that will trigger the page.  These may be numbers or defined variables.
+* **page** -- The page URI that is displayed when the page is activated.
 
 ### MechJebRPM
 
