@@ -9,9 +9,10 @@ With great power comes a long developer's manual. RPM contains tools for creatin
 * [[Distribution notes]]
 * [[Making a prop for RasterPropMonitor]]
 * [[Setting up cameras]]
-* [[Configuring a monitor]]
+* [[Configuring a monitor]] - including configuring the RasterPropMonitorComputer PartModule.
 * [[Writing page definition files]]
 * [[Defined variables]]
+  * [[Custom variables]]
 * [[Writing plugins for RasterPropMonitor]]
 * Auxiliary modules:
   * [[Variable handlers]]
@@ -21,6 +22,7 @@ With great power comes a long developer's manual. RPM contains tools for creatin
   * [[Part modules]]
   * [[Page handlers]]
   * [[Background handlers]]
+  * [[Triggered Events]]
 * [[Making an IVA that works both with and without RasterPropMonitor]]
 * Meta topics:
   * [[Changes in this version]]
