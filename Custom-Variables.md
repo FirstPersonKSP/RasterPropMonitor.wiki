@@ -1,9 +1,11 @@
-Because different IVA developers have different needs for their warning indicators and data displays, RasterPropMonitor allows the creation of custom variables.  One category of custom variable is called a Custom Variable.  These variables report Boolean values (true or false) based on one or more defined variables.  The other type of custom variable is a Mapped Variable.  A Mapped Variable takes a source variable and range, and it converts it to a destination variable and range.  This allows an IVA maker to control displacements of variables on a text display based on any source variable.
+Because different IVA developers have different needs for their warning indicators and data displays, RasterPropMonitor allows the creation of custom variables.  One category of custom variable is called a Custom Variable.  These variables report Boolean values (true or false) based on one or more [[defined variables]].  Another type of custom variable is a Mapped Variable.  A Mapped Variable takes a source variable and range, and it converts it to a destination variable and range.  One use of this feature is to allow an IVA maker to control displacements of variables on a text display based on any source variable.  The third type of custom variable is the Math Variable.  The Math Variable takes one or more defined variables, and it applies a mathematical operators to those variables, returning the result.  This can be used to add values together, convert into different units, etc.
 
 ##Creating a Custom Variable
 A custom variable is defined in a CFG file.  This file may be placed anywhere in the KSP GameData directory structure, and it may be placed in a file that has prop configurations or other part configs.  This allows the IVA designer to place the custom variable definition in the same file as the props that use it.  However, they can also be placed anywhere else that is convenient.  The only requirement is that they must be in a .cfg file, so KSP will add it to the game database.
 
 A custom variable consists of a `name`, an `operator`, and one or more source variables.  The source variables consist of a variable `name` and a `range`.  These values are all defined below, after the example.
+
+NOTE: Custom variables use an optimization to speed up evaluation under certain conditions.  For AND and NAND variables, the first source variable that returns false will stop processing the custom variable.  Similarly, as soon as a source variable evaluates to true, an OR or NOR custom variable will stop processing.  This can be used to make custom variables less expensive to evaluate by changing the order of the source variables.
 
     RPM_CUSTOM_VARIABLE
     {
@@ -27,7 +29,7 @@ The RPM_CUSTOM_VARIABLE node defines a custom variable.  It tells RasterPropMoni
 * `name` -- The name of the custom variable.  When used in RPM, this name is prefixed by `CUSTOM_`.  For the example above, the prop would use the variable name `CUSTOM_GROUND_PROXIMITY_ALERT`.
 * `operator` -- This is a logical operator that is applied to the source variables.  Supported operators are `AND` (returns 1 if all source variables fall within their specified range), `OR` (returns 1 if any source variable falls within its specified range), `NAND` (returns 1 if any source variable is outside of its specified range), `NOR` (returns 1 if all source variables fall outside their specified ranges), and `XOR` (for two variables, returns 1 if only one variable is in range, for more variables, it returns true if an odd number of source variables are within their defined ranges).  All variables are evaluated, and they are evaluated in the order they appear in this definition.
 
-###SOURCE_VARIABLE
+####SOURCE_VARIABLE
 * `name` -- The name of the variable to query.  *Caution:* You may use custom variables as source variables, which also means you could set up a recursive loop that will crash KSP if you query a custom variable from within itself (or from within a custom variable that it queries).
 * `range` -- The range of values that will cause the source variable to evaluate as true.  These are the minimum and maximum value for the source variable, inclusive.  Defined variables or floats may be used for the range end points.
 
@@ -51,3 +53,24 @@ An RPM_MAPPED_VARIABLE node defined a mapped variable.  It maps the value in sou
 * `sourceRange` -- A pair of values that define the minimum and maximum bounds of the range you wish to map.  You may use variable names in both of these fields.  In the above example, the range would be from 0 to 70000 on Kerbin.
 * `mappedVariable` -- The name of the mapped variable.  This name is prefixed by `MAPPED_`, so to use the example above, you would use `MAPPED_MAX_ALTITUDE`.
 * `mappedRange` -- The range to map to.  These values must be numbers - variable names are not currently supported.
+
+## Creating a Math Variable
+Like the other custom variables, a Math variable is defined in a config file somewhere in the GameData directory.  If there is an error processing a math variable, the result is zero.
+
+```
+RPM_MATH_VARIABLE
+{
+   name = ALTITUDE_FEET
+   operator = MULTIPLY
+
+   sourceVariable = ALTITUDE
+   sourceVariable = MetersToFeet
+}
+```
+
+###RPM_MATH_VARIABLE
+An RPM_MATH_VARIABLE defines the Math Variable.  It consists of at least three entries: the `name`, the `operator`, and one or more `sourceVariable`.
+
+* `name` -- The name of the variable.  When used in RPM, this name is prefixed with 'MATH_', so the example above would be accessed as 'MATH_ALTITUDE_FEET'.
+* `operator` -- One of the following: `ADD`, which adds all of the source variables together; `SUBTRACT`, which subtracts the second and subsequent variables from the first one; `MULTIPLY`, which multiplies the variables together; `DIVIDE`, which divides the first variable by the second and all subsequent variables; `MAX`, which returns the largest of the listed variables; and `MIN`, which returns the smallest of the listed variables.
+* `sourceVariable` -- Any [[Defined Variables]] or number may be used as a source variable.  One or more sourceVariable entry needs to be in the math variable.  The values are evaluated in the order they are listed in the config file.  For instance, if the operator in the example above was `DIVIDE`, the resulting value would be the altitude divided by MetersToFeet (MetersToFeet is a special defined variable described in [[Defined Variables]].
