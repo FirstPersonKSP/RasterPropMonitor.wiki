@@ -12,7 +12,7 @@ With great power comes a long developer's manual. RPM contains tools for creatin
 * [[Configuring a monitor]] - including configuring the RasterPropMonitorComputer PartModule.
 * [[Writing page definition files]]
 * [[Defined variables]]
-  * [[Custom variables]]
+  * [[Custom variables]] - custom compound Boolean operations, mapping variables from one range to another, and basic math operations on variables.
 * [[Writing plugins for RasterPropMonitor]]
 * Auxiliary modules:
   * [[Variable handlers]]
