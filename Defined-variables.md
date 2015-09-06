@@ -280,6 +280,11 @@ Per-pod persistent variables may be queried by prefixing the variable's name wit
 
 Plugin state functions can be queried using a query formatted as 'PLUGIN_(PluginModule):(PluginMethod)', such as `PLUGIN_JSIParachutes:DeployParachutesState`.  These queries will return '1' if the state is 'true', '0' if it is false, or '-1' if the method does not exist.
 
+Two pseudo-variables exist.  They were originally added for use with math variables (see [[Custom Variables]]), but they could conceivably be used almost anywhere a regular variable could be evaluated, except on a monitor page (due to the way these variables are evaluated).
+
+* **MetersToFeet** -- A scalar used to convert meters to feet (that is, 3.2808399).
+* **MetersPerSecondToKnots** -- A scalar used to convert meters per second to knots (that is, 1.94384449).
+
 ## Miscellaneous
 
 * **AGMEMO0**..**AGMEMO9** -- The ten Action Group label variables are parsed out of the vessel description that you can edit while in VAB/SPH. Any line that starts with `AG0=`,`AG1=`...`AG9=` will be parsed and returned as a string to enable you to let the user mark action group switches. If the line contains a `|` character, the portion of the line before this character will be returned if the action group is active, while the portion of the line after this character will be returned if it is not.
@@ -314,11 +319,13 @@ Plugin state functions can be queried using a query formatted as 'PLUGIN_(Plugin
 
 ## Compound conditions
 
-Mostly, these variables exist to express reasonable compounds of variables which are commonly requested, and prevent the need for making an actual logical/arithmetic expression parser. Most of them are devised to be used for alarms using JSIVariableAnimator.
+Mostly, these variables exist to express reasonable compounds of variables which are commonly requested, originally to prevent the need for making an actual logical/arithmetic expression parser. Most of them are devised to be used for alarms using JSIVariableAnimator.
 
-To make it easier for IVA developers to customize their indicators, one can now create [[Custom Variables]].  These variables are composed of Boolean operators, like the alarms below.  Please refer to their documentation page for more detail.
+To make it easier for IVA developers to customize their indicators, one can create [[Custom Variables]], Mapped Variables, and Math Variables.  Please refer to their documentation page [[Custom Variables]] for more detail.
 
-* **CUSTOM_** -- A prefix for user defined [[Custom Variables]].
+* **CUSTOM_** -- A prefix for user-defined Custom Variables.
+* **MAPPED_** -- A prefix for user-defined Mapped Variables.
+* **MATH_** -- A prefix for user-defined Math Variables
 * **GEARALARM** -- Returns 1 if radar altitude is less than 100m, vertical speed is negative, and gear is not extended.
 * **GROUNDPROXIMITYALARM** -- Returns 1 if, in the time remaining until ground impact, at maximum possible current acceleration, it is impossible to produce a ground impact speed lower than 10m/s.
 * **ALTITUDEALARM** -- Returns 1 if vertical speed is negative and radar altitude is less than 150m.
