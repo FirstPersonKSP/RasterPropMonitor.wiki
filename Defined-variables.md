@@ -55,7 +55,7 @@ There are currently no provisions to use any kind of mathematical or logical exp
 
 None of these parameters know anything about vectors and orientations, mind.
 
-* **THRUST** -- Total amount of thrust currently produced by the engines.
+* **THRUST** -- Total amount of thrust currently produced by the engines in kilonewtons (kN).
 * **THRUSTMAX** -- Maximum amount of thrust the currently enabled engines
   can produce. 
 * **TWR** -- Thrust to weight relative to the body currently being orbited
@@ -63,6 +63,10 @@ None of these parameters know anything about vectors and orientations, mind.
 * **TWRMAX** -- TWR you would get at full throttle.
 * **ACCEL** -- Current acceleration in m/s^2
 * **MAXACCEL** -- Maximum acceleration in m/s^2
+* **DRAG** -- The force of drag on the vessel, in kilonewtons (kN).
+* **DRAGACCEL** -- The effect of drag on the vessel in m/s^2.
+* **LIFT** -- The force of lift on the vessel, in kilonewtons (kN).
+* **LIFTACCEL** -- The effect of lift on the vessel in m/s^2.
 * **GFORCE** -- G forces being experienced by the vessel in g.
 * **REALISP** -- Actual combined ISP of all currently enabled engines.
 * **EFFECTIVEACCEL** -- Acceleration actually experienced, including gravitational, in m/s^2.
