@@ -12,16 +12,16 @@ With great power comes a long developer's manual. RPM contains tools for creatin
 * [[Configuring a monitor]] - including configuring the RasterPropMonitorComputer PartModule.
 * [[Writing page definition files]]
 * [[Defined variables]]
-  * [[Custom variables]] - custom compound Boolean operations, mapping variables from one range to another, and basic math operations on variables.
+  * [[Custom variables]] - CUSTOM_ compound Boolean operations, MAPPED_ mapping variables from one range to another, and MATH_ basic math operations on variables.
 * [[Writing plugins for RasterPropMonitor]]
 * Auxiliary modules:
   * [[Variable handlers]]
-  * [[Internal modules]]
-  * [[Prop modules]]
-  * [[Action handlers]]
-  * [[Part modules]]
-  * [[Page handlers]]
-  * [[Background handlers]]
+  * [[Internal modules]] - InternalCameraTargetHelper, JSIInternalBackgroundNoise, JSISetInternalCameraFOV
+  * [[Prop modules]] - JSIActionGroupSwitch, JSIPropTextureShift, JSIVariableAnimator, JSIOdometer, JSIVariableLabel, JSISwitchableVariableLabel, JSIInternalFlagDecal, JSIInternalEVAHatch, JSISelectivelyVisibleProp, JSIPropIDFinder,
+  * [[Action handlers]] - JSIFAR, JSIGimbal, JSIInternalRPMButtons, JSIParachute, JSIMechJeb (MechJebRPMButtons)
+  * [[Part modules]] - JSIExternalCameraSelector, JSIRadar, JSITransparentPod
+  * [[Page handlers]] - RasterPropMonitorComputer, JSIFlightLog, JSISASMenu, JSITargetMenu, JSIVariablePageTextSwitcher, MechJebRPM
+  * [[Background handlers]] - JSIGraphingBackground, JSIHeadsUpDisplay, JSIOrbitDisplay, JSIPrimaryFlightDisplay, JSISCANsatRPM (legacy), JSISteerableCamera, JSIVariableGraph
   * [[Triggered Events]]
 * [[Making an IVA that works both with and without RasterPropMonitor]]
 * Meta topics:
