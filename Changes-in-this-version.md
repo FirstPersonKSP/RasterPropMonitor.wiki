@@ -23,7 +23,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 
 #### New Features
 * JSIKAC (see [[Action handlers]]) provides access to some Kerbal Alarm Clock information (specifically, information on the current vessel's alarm count and next alarm).  Issue #144.
-* JSIRadar (see [[Part handlers]]) is a new PartModule that will automatically target vessels.  There are many options to tune the behavior (range, scan angle, and optional rules for maintaining target lock).  Issue #336.
+* JSIRadar (see [[Part modules]]) is a new PartModule that will automatically target vessels.  There are many options to tune the behavior (range, scan angle, and optional rules for maintaining target lock).  Issue #336.
 * JSIInternalRPMButtons (see [[Action handlers]]) `DockUndock` and `DockDetach` allow a button / switch to undock or release something attached to a docking port.  `DockDocked`, `DockAttached`, and `DockReady` provide status.  `RadarEnable` and `RadarEnableState` provide RPM control over JSIRadar modules.  Issue #336.
 * JSIMechJeb (see [[Action handlers]]) can now enable spaceplane guidance autoland and hold altitude/heading.  It is also able to provide the current target altitude and heading, as well as glideslope, and it can provide a simple yes/no response to whether the aircraft is within 500 meters of the target altitude.
 * [[Triggered Events]] can be defined to cause RPM to trigger events automatically when proper conditions are met.  Issue #321.
@@ -35,6 +35,9 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 #### Miscellaneous
 * MFD button configs have been updated for new SCANsat v14.2 features, courtesy DMagic.  These will not affect the stock MFDs, but it provides a reference if you're going to add SCANsat to a different MFD.
 * Many, many internal changes.  Of note for modders writing plugins that interface with RPM, you no longer need a PersistenceAccessor to call ProcessVariable().
+
+#### Known Issues
+* None
 
 For prior changes, see [[Changes in previous versions]].
 
