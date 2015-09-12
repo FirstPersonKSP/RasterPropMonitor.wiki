@@ -18,17 +18,22 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 
 ### Upcoming Changes in RasterPropMonitor v0.23.0
 
+#### Fixes
+* The HUD ladder texture and navball texture have been resized to help with some video card / driver combinations that do not like their dimensions.  Appears to resolve Issue #298 and Issue #355.
+
 #### New Features
-* JSIInternalRPMButtons (see [[Action handlers]]) `DockUndock` and `DockDetach` allow a button / switch to undock or release something attached to a docking port.  `DockDocked`, `DockAttached`, and `DockReady` provide status.  Issue #336.
+* JSIKAC (see [[Action handlers]]) provides access to some Kerbal Alarm Clock information (specifically, information on the current vessel's alarm count and next alarm).  Issue #144.
+* JSIRadar (see [[Part handlers]]) is a new PartModule that will automatically target vessels.  There are many options to tune the behavior (range, scan angle, and optional rules for maintaining target lock).  Issue #336.
+* JSIInternalRPMButtons (see [[Action handlers]]) `DockUndock` and `DockDetach` allow a button / switch to undock or release something attached to a docking port.  `DockDocked`, `DockAttached`, and `DockReady` provide status.  `RadarEnable` and `RadarEnableState` provide RPM control over JSIRadar modules.  Issue #336.
+* JSIMechJeb (see [[Action handlers]]) can now enable spaceplane guidance autoland and hold altitude/heading.  It is also able to provide the current target altitude and heading, as well as glideslope, and it can provide a simple yes/no response to whether the aircraft is within 500 meters of the target altitude.
 * [[Triggered Events]] can be defined to cause RPM to trigger events automatically when proper conditions are met.  Issue #321.
 * JSIVariablePageTextSwitcher (see [[Page handlers]]) now supports multiple pages with separate conditions on each.  Issue #344.
 * [[Custom variables]] that can do math operations on multiple defined variables (add, subtract, multiply, divide, max, and min), as well as a couple of predefined constants to convert meters to feet and m/s to knots.  Issue #353.
 * Waypoint navigation markers appear on the Primary Flight Display (MFD NavBall).  Issue #152.
-* New variables LIFT, DRAG, LIFTACCEL, and DRAGACCEL report the lift and drag forces in kN and m/s^2.  These values use stock computations, so they're probably wrong in FAR.
+* New variables `LIFT`, `DRAG`, `LIFTACCEL`, and `DRAGACCEL` report the lift and drag forces in kN and m/s^2.  These values use stock computations, so they're probably wrong in FAR.
 
 #### Miscellaneous
 * MFD button configs have been updated for new SCANsat v14.2 features, courtesy DMagic.  These will not affect the stock MFDs, but it provides a reference if you're going to add SCANsat to a different MFD.
-* The HUD ladder texture and navball texture have been resized to help with some video card / driver combinations that do not like their dimensions.  Possible solution for Issue #298 and Issue #355.
 * Many, many internal changes.  Of note for modders writing plugins that interface with RPM, you no longer need a PersistenceAccessor to call ProcessVariable().
 
 For prior changes, see [[Changes in previous versions]].
