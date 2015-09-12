@@ -67,6 +67,7 @@ This module is part of the core RPM DLL.  It provides access to some functionali
 * **ButtonSASModeTarget**/**ButtonSASModeTargetState** -- Enables SAS Target mode.
 * **ButtonSASModeAntiTarget**/**ButtonSASModeAntiTargetState** -- Enables SAS AntiTarget mode.
 * **ButtonSASModeManeuver**/**ButtonSASModeManeuverState** -- Enables SAS Maneuver mode.
+* **RadarEnable**/**RadarEnableState** -- Enables/Disables all JSIRadar modules on the craft; returns true when any radar is enabled.
 
 #### Docking control
 RPM can control a docking port using these callback methods, with some limitations.  Since only one docking port can be controlled at a time with these callbacks, RPM will select a docking port that is the current reference transformation (if the current reference has a docking port).  Otherwise, it will select the first docking port that belongs to the same vessel as the current IVA.  In other words, once you dock to a space station, RPM will not let you control one of the space station's docking ports (unless you select it as the reference transform).  if you have multiple docking ports on your craft, RPM will select the first one it finds in the parts list (which may or may not be the same each time - if you have multiple docking ports, you should be selecting a reference part before using these methods).
