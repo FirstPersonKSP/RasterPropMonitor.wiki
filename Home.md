@@ -32,9 +32,10 @@ With great power comes a long developer's manual. RPM contains tools for creatin
     * JSISelectivelyVisibleProp
     * JSIPropIDFinder
   * [[Action handlers]]
-    * JSIFAR
+    * JSIFAR (Ferram Aerospace Research)
     * JSIGimbal
     * JSIInternalRPMButtons
+    * JSIKAC (Kerbal Alarm Clock)
     * JSIParachute
     * JSIMechJeb (MechJebRPMButtons)
   * [[Part modules]]
