@@ -16,12 +16,46 @@ With great power comes a long developer's manual. RPM contains tools for creatin
 * [[Writing plugins for RasterPropMonitor]]
 * Auxiliary modules:
   * [[Variable handlers]]
-  * [[Internal modules]] - InternalCameraTargetHelper, JSIInternalBackgroundNoise, JSISetInternalCameraFOV
-  * [[Prop modules]] - JSIActionGroupSwitch, JSIPropTextureShift, JSIVariableAnimator, JSIOdometer, JSIVariableLabel, JSISwitchableVariableLabel, JSIInternalFlagDecal, JSIInternalEVAHatch, JSISelectivelyVisibleProp, JSIPropIDFinder,
-  * [[Action handlers]] - JSIFAR, JSIGimbal, JSIInternalRPMButtons, JSIParachute, JSIMechJeb (MechJebRPMButtons)
-  * [[Part modules]] - JSIExternalCameraSelector, JSIRadar, JSITransparentPod
-  * [[Page handlers]] - RasterPropMonitorComputer, JSIFlightLog, JSISASMenu, JSITargetMenu, JSIVariablePageTextSwitcher, MechJebRPM
-  * [[Background handlers]] - JSIGraphingBackground, JSIHeadsUpDisplay, JSIOrbitDisplay, JSIPrimaryFlightDisplay, JSISCANsatRPM (legacy), JSISteerableCamera, JSIVariableGraph
+  * [[Internal modules]]
+    * InternalCameraTargetHelper
+    * JSIInternalBackgroundNoise 
+    * JSISetInternalCameraFOV
+  * [[Prop modules]]
+    * JSIActionGroupSwitch
+    * JSIPropTextureShift
+    * JSIVariableAnimator
+    * JSIOdometer
+    * JSIVariableLabel
+    * JSISwitchableVariableLabel
+    * JSIInternalFlagDecal
+    * JSIInternalEVAHatch
+    * JSISelectivelyVisibleProp
+    * JSIPropIDFinder
+  * [[Action handlers]]
+    * JSIFAR
+    * JSIGimbal
+    * JSIInternalRPMButtons
+    * JSIParachute
+    * JSIMechJeb (MechJebRPMButtons)
+  * [[Part modules]]
+    * JSIExternalCameraSelector
+    * JSIRadar
+    * JSITransparentPod
+  * [[Page handlers]]
+    * RasterPropMonitorComputer
+    * JSIFlightLog
+    * JSISASMenu
+    * JSITargetMenu
+    * JSIVariablePageTextSwitcher
+    * MechJebRPM
+  * [[Background handlers]]
+    * JSIGraphingBackground
+    * JSIHeadsUpDisplay
+    * JSIOrbitDisplay
+    * JSIPrimaryFlightDisplay
+    * JSISCANsatRPM (legacy)
+    * JSISteerableCamera
+    * JSIVariableGraph
   * [[Triggered Events]]
 * [[Making an IVA that works both with and without RasterPropMonitor]]
 * Meta topics:
