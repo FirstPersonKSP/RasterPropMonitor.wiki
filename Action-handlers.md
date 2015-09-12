@@ -113,8 +113,12 @@ This module provides access to SmartASS and other functions with pairs of action
 * **ButtonRetrograde**/**ButtonRetrogradeState** -- RETROGRADE
 * **ButtonRvelMinus**/**ButtonRvelMinusState** -- RVEL-
 * **ButtonRvelPlus**/**ButtonRvelPlusState** -- RVEL+
+* **ButtonSpaceplaneAutopilot**/**ButtonSpaceplaneAutopilotState** -- Engages the spaceplane autopilot "Autoland" mode, and returns whether the SP AP is currently in "Autoland" mode.
+* **ButtonSpaceplaneHoldHeading**/**ButtonSpaceplaneHoldHeadingState** -- Engages the spaceplane autopilot "Hold Altitude and Heading" mode, and returns whether the SP AP is currently in "Hold" mode.
 * **ButtonSurfacePrograde**/**ButtonSurfaceProgradeState** -- Surface velocity prograde
 * **ButtonSurfaceRetrograde**/**ButtonSurfaceRetrogradeState** -- Surface velocity retrograde
 * **ButtonTargetMinus**/**ButtonTargetMinusState** -- TGT-
 * **ButtonTargetPlus**/**ButtonTargetPlusState** -- TGT+
 * **ButtonVerticalPlus**/**ButtonVerticalPlus** -- UP
+* **SpaceplaneHoldAltitude**, **SpaceplaneHoldHeading**, **SpaceplaneGlideslope** -- returns the currently-configured spaceplane autopilot's hold altitude, hold heading, and glideslope, respectively (use PLUGIN_JSIMechJeb:SpaceplaneHoldAltitude, etc, to read the values).
+* **SpaceplaneAltitudeProximity** - Returns '1'/true if the spaceplane if within +/- 500 meters of the hold altitude.
