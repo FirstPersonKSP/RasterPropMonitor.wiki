@@ -74,6 +74,15 @@ RPM can control a docking port using these callback methods, with some limitatio
 * **DockUndock** / **DockDetach** -- Undocks the spacecraft (in the first method) or detaches the object attached to the docking port's node (in the second method), provided the parameter being passed is "false".
 * **DockAttached** / **DockDocked** / **DockReady** -- Returns '1' if there is an object pre-attached to the dock (something that was attached in the VAB), if there is a craft docked to the dock, or if the dock is ready for docking, respectively.
 
+### JSIKAC
+
+RasterPropMonitor is able to interact with the Kerbal Alarm Clock mod to provide some basic information from that mod.  The following methods are available.
+
+* **ActiveVesselAlarms** -- Provides a count of all of the alarms assigned to the current vessel (including past alarms that have not been deleted).
+* **NextAlarmName** -- Provides the short name of the next alarm, or an empty string if there are no alarms assigned to the current vessel.
+* **NextAlarmTime** -- Provides the time (seconds) until the next alarm assigned to the current vessel will fire, or zero if there are no future alarms.
+* **NextAlarmType** -- Provides the type (as a string) of the next alarm, or an empty string if there are no alarms assigned to the current vessel.
+
 ### JSIParachute
 
 This module provides control over parachutes, allowing them to be deployed or cut.  If the user has [RealChute Parachute Systems](http://forum.kerbalspaceprogram.com/threads/57988) installed, JSIParachute can deploy or cut those parachutes as well as arm or disarm them.
