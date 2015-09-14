@@ -288,6 +288,7 @@ Two pseudo-variables exist.  They were originally added for use with math variab
 
 * **MetersToFeet** -- A scalar used to convert meters to feet (that is, 3.2808399).
 * **MetersPerSecondToKnots** -- A scalar used to convert meters per second to knots (that is, 1.94384449).
+* **MetersPerSecondToFeetPerMinute** -- A scalar to convert m/s to fpm (that is, 196.850394).
 
 ## Miscellaneous
 
