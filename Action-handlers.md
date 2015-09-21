@@ -130,5 +130,6 @@ This module provides access to SmartASS and other functions with pairs of action
 * **ButtonTargetMinus**/**ButtonTargetMinusState** -- TGT-
 * **ButtonTargetPlus**/**ButtonTargetPlusState** -- TGT+
 * **ButtonVerticalPlus**/**ButtonVerticalPlus** -- UP
+* **GetLandingTime** -- Reports the seconds until landing.  Valid only when Landing Prediction is enabled.
 * **SpaceplaneHoldAltitude**, **SpaceplaneHoldHeading**, **SpaceplaneGlideslope** -- returns the currently-configured spaceplane autopilot's hold altitude, hold heading, and glideslope, respectively (use PLUGIN_JSIMechJeb:SpaceplaneHoldAltitude, etc, to read the values).
 * **SpaceplaneAltitudeProximity** - Returns '1'/true if the spaceplane if within +/- 500 meters of the hold altitude.
