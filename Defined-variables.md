@@ -11,6 +11,7 @@ There are currently no provisions to use any kind of mathematical or logical exp
 * **VERTSPEED** -- Vertical speed in m/s.
 * **VERTSPEEDLOG10** -- Vertical speed in a pseudo-log10 format, where speeds between -1 and 1 are unchanged, and values outside that range are converted using (log10(abs(vertical speed))+1) * sign(vertical speed). For instance, -100m/s becomes -3.  This format is useful for scaled vertical speed indicators.
 * **VERTSPEEDROUNDED** -- Vertical speed rounded to 0.05, for use in indicators rather than straight display.
+* **RADARALTVERTSPEED** -- Vertical speed as measured using the radar altimeter.
 * **SURFSPEED** -- Surface speed in m/s.
 * **SURFSPEEDMACH** -- Surface speed as a Mach number (Mach 1 is the speed of sound).
 * **ORBTSPEED** -- Orbital speed in m/s.
@@ -69,6 +70,7 @@ None of these parameters know anything about vectors and orientations, mind.
 * **LIFTACCEL** -- The effect of lift on the vessel in m/s^2.
 * **GFORCE** -- G forces being experienced by the vessel in g.
 * **REALISP** -- Actual combined ISP of all currently enabled engines.
+* **MAXISP** -- Maximum combined ISP of all currently enabled engines.
 * **EFFECTIVEACCEL** -- Acceleration actually experienced, including gravitational, in m/s^2.
 * **HOVERPOINT** -- A number between 0 (no throttle) and 1 (full throttle) representing the level of the throttle the ship has to have to negate acceleration from gravity in the point it's currently located. If even the full throttle is insufficient, it will return 1.
 * **HOVERPOINTEXISTS** -- Returns 1 if it is possible to hover by negating gravity acceleration, i.e. if it required less than a full throttle, and -1 if a full throttle will not be sufficient.
@@ -166,7 +168,7 @@ These variables produce numeric output. If you wish to format it into degrees, m
 
 * **HEADING**, **PITCH**, **ROLL** -- should be obvious.
 * **ANGLEOFATTACK**, **SIDESLIP** -- Maybe less obvious.  The angular difference between the nose of the craft and the surface velocity vector in the pitch axis and yaw axis, respectively.
-* **PITCHPROGRADE**, **YAWPROGRADE** and family -- Pitch and Yaw angles relative to the craft's nose for each of the six cardinal orbital vectors (**PROGRADE**, **RETROGRADE**, **RADIALIN**, **RADIALOUT**, **NORMALPLUS**, **NORMALMINUS**, so for instance, **YAWRADIALOUT**), maneuver nodes (**NODE**) and targets (**TARGET**).  Note that these values tend to go towards +/-90 when they're nearly perpendicular (meaning both yaw and pitch may be 90 at the same time, even if it looks like it shouldn't be on the navball).  If there is no maneuver node, its yaw and pitch report zero.  Likewise, if there is no valid target, its yaw and pitch report zero.
+* **PITCHPROGRADE**, **YAWPROGRADE** and family -- Pitch and Yaw angles relative to the craft's nose for each of the six cardinal orbital vectors (**PROGRADE**, **RETROGRADE**, **RADIALIN**, **RADIALOUT**, **NORMALPLUS**, **NORMALMINUS**, **SURFPROGRADE**, **SURFRETROGRADE**, so for instance, **YAWRADIALOUT**), maneuver nodes (**NODE**) and targets (**TARGET**).  Note that these values tend to go towards +/-90 when they're nearly perpendicular (meaning both yaw and pitch may be 90 at the same time, even if it looks like it shouldn't be on the navball).  If there is no maneuver node, its yaw and pitch report zero.  Likewise, if there is no valid target, its yaw and pitch report zero.
 
 ## Rendezvous and docking
 
@@ -202,6 +204,7 @@ These variables produce numeric output. If you wish to format it into degrees, m
 * **TARGETANGLEDEV** -- Angle between the vector pointing directly at target and the vessel's heading, from 0 to 180. Equals to 180 when there's no target.
 * **TARGETCLOSESTAPPROACHTIME** -- Time until the closest approach to an orbiting target, in seconds.
 * **TARGETCLOSESTAPPROACHDISTANCE** -- Distance at such a closest approach.
+* **TARGETLAUNCHTIMESECS** -- Time until the launch-to-intercept window with the target, in seconds.
 * **TARGETSIGNALSTRENGTH** -- The signal strength (as a number 0 or higher) of a tracked asteroid, or -1 if the target isn't an asteroid.
 * **TARGETSIGNALSTRENGTHCAPTION** -- The caption KSP applies to the signal strength (such as "Weak" or "Very Weak"), returned as a string, or an empty string if the target is not an asteroid.
 * **TARGETLASTOBSERVEDTIMEUT** -- The absolute UT that the asteroid was last observed, or -1 if the target is not an asteroid.
