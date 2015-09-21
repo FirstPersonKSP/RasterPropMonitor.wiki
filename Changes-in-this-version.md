@@ -20,6 +20,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 
 #### Fixes
 * The HUD ladder texture and navball texture have been resized to help with some video card / driver combinations that do not like their dimensions.  Appears to resolve Issue #298 and Issue #355.
+* YAW* variables now report values in the range of [-180, 180], so you can tell when the direction you're interested in is behind you.
 
 #### New Features
 * JSIKAC (see [[Action handlers]]) provides access to some Kerbal Alarm Clock information (specifically, information on the current vessel's alarm count and next alarm).  Issue #144.
@@ -30,8 +31,15 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * JSIVariablePageTextSwitcher (see [[Page handlers]]) now supports multiple pages with separate conditions on each.  Issue #344.
 * [[Custom variables]] that can do math operations on multiple defined variables (add, subtract, multiply, divide, max, and min), as well as a couple of predefined constants to convert meters to feet and m/s to knots.  Issue #353.
 * Waypoint navigation markers appear on the Primary Flight Display (MFD NavBall).  Issue #152.
-* New variables `LIFT`, `DRAG`, `LIFTACCEL`, and `DRAGACCEL` report the lift and drag forces in kN and m/s^2.  These values use stock computations, so they're probably wrong in FAR.
 * Transparent pods now have a button on the part menu (right-click menu) in the VAB and during flight to control whether the pod IVA is always drawn, never drawn, or drawn when it is the active craft.  Issue #361.  Courtesy JPLRepo.
+* `TIMETOIMPACTSECS` will use MechJeb's landing computer (when MechJeb is installed and the computer enabled) to predict the time to impact.  This value can also be queried with JSIMechJeb:GetLandingTime.
+
+#### New Variables
+* New variables `LIFT`, `DRAG`, `LIFTACCEL`, and `DRAGACCEL` report the lift and drag forces in kN and m/s^2.  These values use stock computations, so they're probably wrong in FAR.
+* `TARGETLAUNCHTIMESECS` can be used to count down for a timed launch when a craft is targeted.  It is roughly tuned for a low-to-mid altitude target over Kerbin.
+* `YAWSURFPROGRADE`, `YAWSURFRETROGRADE` and their `PITCH` companions join the other `YAW*` and `PITCH*` variables.
+* `RADARALTVERTSPEED` provides a smoothed measure of the vertical speed as measured by the radar altimeter.  Be aware that radar altitude is very noisy, especially at higher speed over land.
+* `MAXISP` reports the weighted maximum ISP of enabled engines (it can be used with `REALISP` to determine when engines are below their maximum efficiency).
 
 #### Miscellaneous
 * MFD button configs have been updated for new SCANsat v14.2 features, courtesy DMagic.  These will not affect the stock MFDs, but it provides a reference if you're going to add SCANsat to a different MFD.
@@ -41,4 +49,3 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * None
 
 For prior changes, see [[Changes in previous versions]].
-
