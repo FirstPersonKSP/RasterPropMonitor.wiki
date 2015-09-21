@@ -73,6 +73,7 @@ There are four optional parameters to control it's auxiliary function -- changin
 * **opaqueShaderName** -- Empty by default. If this is given, instead of restoring the original shaders when the pod needs to go to a non-transparent shader, the given named shader will be used.
 * **restoreShadersOnIVA** -- Defaults to true. If true, shaders changed by transparentTransforms will be returned to original state when the user goes IVA.
 * **disableLoadingInEditor** -- Defaults to false.  If true, pod transparency is disabled in the VAB and SPH.  Note that this can lead to odd looking parts in the editor, so it should not be used unless it provides a significant performance improvement.
+* **transparentPodSetting** -- Defaults to 'ON'.  Other valid options are 'OFF' and 'AUTO'.  Controls the behavior of transparent pods in the editor and during flight; can be changed in the editor and in flight by right-clicking the part.
 
 The reason for the whole changing-shaders-around circus is the fact that it is impossible *(unless someone can figure out a workaround and I have established this someone is probably not me)* to show transparent pods while the user is in IVA without unavoidable display artifacts due to inherent KSP limitations. The shader swapping trick allows you to conceal this fact by displaying non-transparent windows while in IVA and transparent windows while out of IVA.
 
@@ -88,5 +89,6 @@ A capsule properly designed for transparency must fit these criteria:
 * Windows must be a transform of their own, so that their transparency can be manipulated.
 * They must appear transparent *(at least partially, or there's no point)* with one shader and opaque with another shader. For example, they can have a texture with an alpha layer on the windows, and use KSP/Diffuse for opaque state while using KSP/Alpha/Translucent for transparent state. You can pick any pair of shaders, or even use one shader for transparent state and multiple others for opaque state, as long as this condition is satisfied, though.
 * These windows must remain transparent from the inside regardless of that state. I.e. pod exterior should be a mesh with normals pointed out only, and if any glass texture is desired from the inside, it should be a transparent texture on the internal model that can always be seen through.
+* The `transparentTransforms` field needs to be specified, or the windows will not properly switch to opaque if the user turns off transparency via the right-click menu.
 
 It is unfortunate that sfr's original transparent pod does not satisfy these conditions due to having double-sided windows that only exist on pod exterior.
