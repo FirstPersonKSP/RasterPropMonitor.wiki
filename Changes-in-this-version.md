@@ -6,7 +6,7 @@ For KSP 1.0.4.
 RasterPropMonitor integrates with the following mods, providing additional control and information options when these mods are available.  None of these mods are required - they simply provide additional IVA control or information options.  Versions indicate the version of the mod that RPM was tested against.
 
 * [Docking Port Alignment Indicator](http://forum.kerbalspaceprogram.com/threads/43901) v6.2
-* [Ferram Aerospace Research](http://forum.kerbalspaceprogram.com/threads/20451) v0.15.4.1
+* [Ferram Aerospace Research](http://forum.kerbalspaceprogram.com/threads/20451) v0.15.5.1
 * [MechJeb](http://forum.kerbalspaceprogram.com/threads/124336) v2.5.3
 * [RealChute](http://forum.kerbalspaceprogram.com/threads/57988) v1.3.2.3
 
@@ -35,7 +35,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * `TIMETOIMPACTSECS` will use MechJeb's landing computer (when MechJeb is installed and the computer enabled) to predict the time to impact.  This value can also be queried with JSIMechJeb:GetLandingTime.
 
 #### New Variables
-* New variables `LIFT`, `DRAG`, `LIFTACCEL`, and `DRAGACCEL` report the lift and drag forces in kN and m/s^2.  These values use stock computations, so they're probably wrong in FAR.
+* New variables `LIFT`, `DRAG`, `LIFTACCEL`, and `DRAGACCEL` report the lift and drag forces in kN and m/s^2.  These values work with stock aerodynamics and FAR.
 * `TARGETLAUNCHTIMESECS` can be used to count down for a timed launch when a craft is targeted.  It is roughly tuned for a low-to-mid altitude target over Kerbin.
 * `YAWSURFPROGRADE`, `YAWSURFRETROGRADE` and their `PITCH` companions join the other `YAW*` and `PITCH*` variables.
 * `RADARALTVERTSPEED` provides a smoothed measure of the vertical speed as measured by the radar altimeter.  Be aware that radar altitude is very noisy, especially at higher speed over land.
