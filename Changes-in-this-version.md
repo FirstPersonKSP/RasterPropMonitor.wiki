@@ -33,6 +33,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * Waypoint navigation markers appear on the Primary Flight Display (MFD NavBall).  Issue #152.
 * Transparent pods now have a button on the part menu (right-click menu) in the VAB and during flight to control whether the pod IVA is always drawn, never drawn, or drawn when it is the active craft.  Issue #361.  Courtesy JPLRepo.
 * `TIMETOIMPACTSECS` will use MechJeb's landing computer (when MechJeb is installed and the computer enabled) to predict the time to impact.  This value can also be queried with JSIMechJeb:GetLandingTime.
+* The RPMVesselComputer can be told to update variables by external mods using reflection to call the public method RPMVesselComputer.UpdateVariables().  Courtesy ndevenish.
 
 #### New Variables
 * New variables `LIFT`, `DRAG`, `LIFTACCEL`, and `DRAGACCEL` report the lift and drag forces in kN and m/s^2.  These values work with stock aerodynamics and FAR.
