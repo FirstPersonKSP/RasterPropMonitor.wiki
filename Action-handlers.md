@@ -37,12 +37,6 @@ This module provides access to [Ferram Aerospace Research](http://forum.kerbalsp
 * **GetFlapSetting** -- Returns the current flap setting (0-3), or -1 if FAR is not installed, or flap settings are otherwise unavailable.  Intended for use as PLUGIN_JSIFAR:GetFlapSetting.
 * **SetFlaps0**, **SetFlaps1**, **SetFlaps2**, **SetFlaps3** -- Set the flaps directly to the desired setting.
 
-### JSIGimbal
-
-This module provides access to gimbal control on active engines.  At present, it is limited to locking and unlocking the gimbals.
-
-* **GimbalLock**/**GimbalLockState** -- Turns on/off gimbals on all of the active engines.  The state method is 'on' when at least one active gimbal is locked.
-
 ### JSIInternalRPMButtons
 
 This module is part of the core RPM DLL.  It provides access to some functionality that can be implemented without using external plugins.
@@ -67,6 +61,7 @@ This module is part of the core RPM DLL.  It provides access to some functionali
 * **ButtonSASModeTarget**/**ButtonSASModeTargetState** -- Enables SAS Target mode.
 * **ButtonSASModeAntiTarget**/**ButtonSASModeAntiTargetState** -- Enables SAS AntiTarget mode.
 * **ButtonSASModeManeuver**/**ButtonSASModeManeuverState** -- Enables SAS Maneuver mode.
+* **GimbalLock**/**GimbalLockState** -- Turns on/off gimbals on all of the active engines.  The state method is 'on' when at least one active gimbal is locked.
 * **RadarEnable**/**RadarEnableState** -- Enables/Disables all JSIRadar modules on the craft; returns true when any radar is enabled.
 
 #### Docking control
