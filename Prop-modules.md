@@ -17,7 +17,7 @@ A function is included to enable and disable a light on the internal model, so y
 		switchSound = path/to/buttonbeep
 	}
 
-* **actionName** -- name of the action group or custom action. Valid names are: *gear*, *brakes*, *lights*, *rcs*, *sas*, *abort*, *stage*, *custom01*..*custom10*, *intlight*, *dummy*, *plugin*. The dummy action will produce a switch that animates but doesn't do anything, which can be used purely for effect or when the animation is the intended effect. "intlight" action will toggle an internal light source. The plugin action and its use is detailed in the page on [[Action handlers]].
+* **actionName** -- name of the action group or custom action. Valid names are: *gear*, *brakes*, *lights*, *rcs*, *sas*, *abort*, *stage*, *custom01*..*custom10*, *intlight*, *dummy*, *plugin*, *transfer*. The dummy action will produce a switch that animates but doesn't do anything, which can be used purely for effect or when the animation is the intended effect. "intlight" action will toggle an internal light source. The plugin action and its use is detailed in the page on [[Action handlers]].  The transfer action is detailed below.
 * **animationName** -- name of the animation to run. First frame of the animation is the 'off' position and last frame is the 'on' position. This is not a mandatory variable -- the switch doesn't have to be animated if, for example, you want it to use this module only for the sound effect instead.
 * **animateExterior** -- Boolean, defaults to false. If this is false, the module looks for the animation on the prop it lives in, if it is true, it searches for the animation on the part exterior -- this way, you can use an IVA switch to animate external elements of the pod.
 * **colorName** -- Name of the color property to work with, `_EmissiveColor` by default.
@@ -66,6 +66,32 @@ In this example, one switch prop operates both an internal animation of the swit
 #### Switch Groups
 
 Multiple switches with a `dummy` action can be assigned to a switch group.  A switch group is a group of switches where one is always on.  For an in-game example of this feature, look at the buttons controlling SAS during flight - one of the SAS modes is always set, and clicking a different SAS mode will turn off the previous SAS mode.  For a switch group to work, all JSIActionGroupSwitch members must use the same `perPodPeristenceName`, and they must all have a `switchGroupIdentifier`.  The prop(s) with an identifier of 0 will be "on" when KSP first loads; afterwards, the persistent variable system remembers which one was on.  **NOTE:** If no switch has an identifier of 0, then it is possible for all switches to start out "off"; once any switch has been flipped, it will be impossible to turn them all off again without using a separate JSIActionGroupSwitch that uses the `perPodPersistenceName`, but does not have `switchGroupIdentifier`.
+
+#### Transfer Actions
+
+A transfer action will transfer numeric data from a plugin to a persistent variable, or from the persistent variable to a plugin.  The action is created using the following configuration option in the JSIActionGroupSwitch module:
+
+```
+TRANSFERACTION
+{
+	name = JSIMechJeb
+	getMethod = SpaceplaneGlideslope
+	perPodPersistenceName = LAUNCHALTITUDE
+}
+```
+or
+```
+TRANSFERACTION
+{
+	name = JSIMechJeb
+	setMethod = SetSpaceplaneGlideslope
+	perPodPersistenceName = LAUNCHALTITUDE
+}
+```
+
+* **name** -- The name of the plugin that the method resides within.
+* **setMethod**, **getMethod** -- The name of the method that is used to set the variable in the plugin, or to get the current value of the variable from the plugin.  A 'set' method must take a double as its only parameter, while a 'get' method must return a double (and take no parameters).  Only one of these may be present in the TRANSFERACTION node.
+* **perPodPersistenceName** -- The name of the persistent variable that holds the results of the get method, or is used to provide the parameter for the set method.
 
 ### JSIPropTextureShift
 
