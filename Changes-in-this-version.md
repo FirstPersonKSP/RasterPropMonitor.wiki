@@ -26,7 +26,6 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * JSIKAC (see [[Action handlers]]) provides access to some Kerbal Alarm Clock information (specifically, information on the current vessel's alarm count and next alarm).  Issue #144.
 * JSIRadar (see [[Part modules]]) is a new PartModule that will automatically target vessels.  There are many options to tune the behavior (range, scan angle, and optional rules for maintaining target lock).  Issue #336.
 * JSIInternalRPMButtons (see [[Action handlers]]) `DockUndock` and `DockDetach` allow a button / switch to undock or release something attached to a docking port.  `DockDocked`, `DockAttached`, and `DockReady` provide status.  `RadarEnable` and `RadarEnableState` provide RPM control over JSIRadar modules.  Issue #336.
-* JSIMechJeb (see [[Action handlers]]) can now enable spaceplane guidance autoland and hold altitude/heading.  It is also able to provide the current target altitude and heading, as well as glideslope, and it can provide a simple yes/no response to whether the aircraft is within 500 meters of the target altitude.
 * [[Triggered Events]] can be defined to cause RPM to trigger events automatically when proper conditions are met.  Issue #321.
 * JSIVariablePageTextSwitcher (see [[Page handlers]]) now supports multiple pages with separate conditions on each.  Issue #344.
 * [[Custom variables]] that can do math operations on multiple defined variables (add, subtract, multiply, divide, max, and min), as well as a couple of predefined constants to convert meters to feet and m/s to knots.  Issue #353.
@@ -34,6 +33,9 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * Transparent pods now have a button on the part menu (right-click menu) in the VAB and during flight to control whether the pod IVA is always drawn, never drawn, or drawn when it is the active craft.  Issue #361.  Courtesy JPLRepo.
 * `TIMETOIMPACTSECS` will use MechJeb's landing computer (when MechJeb is installed and the computer enabled) to predict the time to impact.  This value can also be queried with JSIMechJeb:GetLandingTime.
 * The RPMVesselComputer can be told to update variables by external mods using reflection to call the public method RPMVesselComputer.UpdateVariables().  Courtesy ndevenish.
+* JSINumericInput (see [[Prop Modules]]) allows for persistent variables to be changed by button presses, which dovetails in with...
+* JSIActionGroupSwitch (see [[PropModules]]) now has a `transfer` actionName, which allows the value stored in a persistent variable to be read from a plugin method or written to a plugin method.
+* JSIMechJeb (see [[Action handlers]]) can now enable spaceplane guidance autoland and hold altitude/heading.  It is also able to provide the current target altitude and heading, as well as glideslope, and it can provide a simple yes/no response to whether the aircraft is within 500 meters of the target altitude.  In addition, the new `transfer` action in JSIActionGroupSwitch can be used to set ascent guidance target altitude, spaceplane hold heading, spaceplane hold altitude, and spaceplane landing glideslope.
 
 #### New Variables
 * New variables `LIFT`, `DRAG`, `LIFTACCEL`, and `DRAGACCEL` report the lift and drag forces in kN and m/s^2.  These values work with stock aerodynamics and FAR.
