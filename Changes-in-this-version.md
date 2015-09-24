@@ -46,6 +46,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 
 #### Miscellaneous
 * MFD button configs have been updated for new SCANsat v14.2 features, courtesy DMagic.  These will not affect the stock MFDs, but it provides a reference if you're going to add SCANsat to a different MFD.
+* The JSIGimbal plugin has been removed.  GimbalLock and GimbalLockState are part of JSIInternalRPMButtons.  A backwards-compatibility map to support JSIGimbal will remain available for a couple of releases, so please update any props you have that currently use JSIGimbal.
 * Many, many internal changes.  Of note for modders writing plugins that interface with RPM, you no longer need a PersistenceAccessor to call ProcessVariable().
 
 #### Known Issues
