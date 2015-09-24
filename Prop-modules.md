@@ -93,6 +93,65 @@ TRANSFERACTION
 * **setMethod**, **getMethod** -- The name of the method that is used to set the variable in the plugin, or to get the current value of the variable from the plugin.  A 'set' method must take a double as its only parameter, while a 'get' method must return a double (and take no parameters).  Only one of these may be present in the TRANSFERACTION node.
 * **perPodPersistenceName** -- The name of the persistent variable that holds the results of the get method, or is used to provide the parameter for the set method.
 
+### JSINumericInput
+
+**NOTE:** As of v0.23.0, this is an experimental module.  It may not be feature complete.  Features listed below are available, but there are animation tuning parameters that are missing.
+
+This module allows the user to edit a numeric value by pressing buttons that change the value by a specified amount.  The numeric value is defined in a persistent variable.  Multiple props / JSINumericInput modules may edit the same persistent variable.
+
+#### Basic module configs
+
+The following is an example configuration:
+
+```
+MODULE
+{
+	name = JSINumericInput
+	perPodPersistenceName = LAUNCHALTITUDE
+	defaultValue = PLUGIN_JSIMechJeb:GetLaunchAltitude
+	stepSize = 1000
+	minValue = ORBITBODYATMOSPHERETOP
+	maxValue = 2500000
+	
+	USERINPUTSET
+	{
+		switchTransform = switch_B_ButtonBody
+		animationName = switch_B_ButtonPushAnim
+		increment = 1000
+	}
+}
+```
+
+* **perPodPersistenceName** -- The name of the persistent variable that will be edited by this method.
+* **defaultValue** -- The default value for the persistent variable, provided it doesn't already exist.  This can be a constant number or any variable.
+* **stepSize** -- The interval between valid values for the variable.  For instance, a stepSize of 10 will allow values of 0, 10, 20, 30, etc, but 1, or 14, or 29 would be rounded to 0, 10, or 20 (respectively).  If no stepSize is specified, then any fractional value would be allowed.  In the above example, the stepSize of 1000 causes LAUNCHALTITUDE to be adjusted to the nearest kilometer.
+* **minValue** -- The optional minimum permitted value (in the above example, the minimum is ORBITATMOSPHERETOP, which will prevent a craft from trying to circularize an orbit within the atmosphere).  Thus value and `maxValue` may be any number of variable.  It is your responsibility to make sure minValue < maxValue.  If minValue is omitted, there is no limit to the minimum value (outside the limits of 32 bit floating point values).
+* **maxValue** -- The optional maximum permitted value (2,500,000 above, which equates to 2,500 km).  Like `minValue`, if this parameter is omitted, there is no upper limit to the value.
+
+As shown above, the details of editing a value are placed in a 'USERINPUTSET' node.  Multiple nodes can be used within a single JSINumericInput module to allow for a complex prop with multiple buttons.  There are two ways to configure USERINPUTSETs - 'click' mode and 'press-and-hold' mode.  The 'click' mode (shown above) changes the persistent value by the amount specified in `increment`.  The 'press-and-hold' mode (shown below) changes the persistent value by a varying amount depending on how long the button is held down.  A 'USERINPUTSET' using `increment` may not have an `incrementCurve` and vice-versa.
+
+```
+USERINPUTSET
+{
+	switchTransform = switch_B_ButtonBody
+	animationName = switch_B_ButtonPushAnim
+	incrementCurve
+	{
+		key = 0 1000
+		key = 1 1000
+		key = 2 5000
+		key = 3 10000
+		key = 4 25000
+		key = 5 25000
+	}
+}
+```
+
+* **switchTransform** -- The name of the collider corresponding to this button.
+* **animationName** -- The name of the animation played when the button is pressed/released.
+* **increment** -- The amount that the persistent value changes per button press.
+* **incrementCurve** -- a FloatCurve consisting of multiple `key` nodes, each of which has a time value, an increment value, and (optionally) tangent values.  The time value indicates how long the button has been held down (in game seconds - not real-world seconds).  The increment value indicates how much the value changes per second.  Thus, a `key = 1 1000` indicates that once the button has been held down for one second, the persistent value changes at the rate of 1000 units/sec.
+
 ### JSIPropTextureShift
 
 This module will shift a texture on the prop it is attached to once upon startup. Initially made to allow to use one model and one texture full of button labels to create lots of individual buttons, it can probably have other uses. Configuration options:
