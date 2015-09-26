@@ -113,6 +113,11 @@ MODULE
 	stepSize = 1000
 	minValue = ORBITBODYATMOSPHERETOP
 	maxValue = 2500000
+	reverse = false
+	animationName = switch_B_ButtonPushAnim
+	customSpeed = 1.0
+	switchSound = ASET/ASET_Props/Sounds/tumbleClick01
+	switchSoundVolume = 0.5
 	
 	USERINPUTSET
 	{
@@ -123,11 +128,15 @@ MODULE
 }
 ```
 
-* **perPodPersistenceName** -- The name of the persistent variable that will be edited by this method.
+* **animationName** -- The optional name of an animation to play when the button is pressed.
+* **customSpeed** -- The optional parameter to change the speed of the animation played on button press (defaults to 1.0).
 * **defaultValue** -- The default value for the persistent variable, provided it doesn't already exist.  This can be a constant number or any variable.
-* **stepSize** -- The interval between valid values for the variable.  For instance, a stepSize of 10 will allow values of 0, 10, 20, 30, etc, but 1, or 14, or 29 would be rounded to 0, 10, or 20 (respectively).  If no stepSize is specified, then any fractional value would be allowed.  In the above example, the stepSize of 1000 causes LAUNCHALTITUDE to be adjusted to the nearest kilometer.
 * **minValue** -- The optional minimum permitted value (in the above example, the minimum is ORBITATMOSPHERETOP, which will prevent a craft from trying to circularize an orbit within the atmosphere).  Thus value and `maxValue` may be any number of variable.  It is your responsibility to make sure minValue < maxValue.  If minValue is omitted, there is no limit to the minimum value (outside the limits of 32 bit floating point values).
 * **maxValue** -- The optional maximum permitted value (2,500,000 above, which equates to 2,500 km).  Like `minValue`, if this parameter is omitted, there is no upper limit to the value.
+* **perPodPersistenceName** -- The name of the persistent variable that will be edited by this method.
+* **reverse** -- Optional.  Indicates that the animation selected by `animationName` should be played in reverse.
+* **stepSize** -- The interval between valid values for the variable.  For instance, a stepSize of 10 will allow values of 0, 10, 20, 30, etc, but 1, or 14, or 29 would be rounded to 0, 10, or 20 (respectively).  If no stepSize is specified, then any fractional value would be allowed.  In the above example, the stepSize of 1000 causes LAUNCHALTITUDE to be adjusted to the nearest kilometer.
+* **switchSound**, **switchSoundVolume** -- The optional name of an audio clip to play, and the volume to play it at, when the button is pressed or released.  The volume parameter, if omitted, defaults to 0.5.
 
 As shown above, the details of editing a value are placed in a 'USERINPUTSET' node.  Multiple nodes can be used within a single JSINumericInput module to allow for a complex prop with multiple buttons.  There are two ways to configure USERINPUTSETs - 'click' mode and 'press-and-hold' mode.  The 'click' mode (shown above) changes the persistent value by the amount specified in `increment`.  The 'press-and-hold' mode (shown below) changes the persistent value by a varying amount depending on how long the button is held down.  A 'USERINPUTSET' using `increment` may not have an `incrementCurve` and vice-versa.
 
