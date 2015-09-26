@@ -30,11 +30,11 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * JSIVariablePageTextSwitcher (see [[Page handlers]]) now supports multiple pages with separate conditions on each.  Issue #344.
 * [[Custom variables]] that can do math operations on multiple defined variables (add, subtract, multiply, divide, max, and min), as well as a couple of predefined constants to convert meters to feet and m/s to knots.  Issue #353.
 * Waypoint navigation markers appear on the Primary Flight Display (MFD NavBall).  Issue #152.
-* Transparent pods now have a button on the part menu (right-click menu) in the VAB and during flight to control whether the pod IVA is always drawn, never drawn, or drawn when it is the active craft.  Issue #361.  Courtesy JPLRepo.
+* Transparent pods [[Part modules]] now have a button on the part menu (right-click menu) in the VAB and during flight to control whether the pod IVA is always drawn, never drawn, or drawn only when it is the active reference part or on mouseover.  Transparent Pods also have a tuning option in the config to control the distance where they will stop rendering their IVA (no sense drawing IVA when the craft is too far away to see the IVA).  Issue #361.  Courtesy JPLRepo, who also made a few smaller performance tweaks in the transparent pod code.
 * `TIMETOIMPACTSECS` will use MechJeb's landing computer (when MechJeb is installed and the computer enabled) to predict the time to impact.  This value can also be queried with JSIMechJeb:GetLandingTime.
 * The RPMVesselComputer can be told to update variables by external mods using reflection to call the public method RPMVesselComputer.UpdateVariables().  Courtesy ndevenish.
 * JSINumericInput (see [[Prop Modules]]) allows for persistent variables to be changed by button presses, which dovetails in with...
-* JSIActionGroupSwitch (see [[PropModules]]) now has a `transfer` actionName, which allows the value stored in a persistent variable to be read from a plugin method or written to a plugin method.
+* JSIActionGroupSwitch (see [[Prop Modules]]) now has a `transfer` actionName, which allows the value stored in a persistent variable to be read from a plugin method or written to a plugin method.
 * JSIMechJeb (see [[Action handlers]]) can now enable spaceplane guidance autoland and hold altitude/heading.  It is also able to provide the current target altitude and heading, as well as glideslope, and it can provide a simple yes/no response to whether the aircraft is within 500 meters of the target altitude.  In addition, the new `transfer` action in JSIActionGroupSwitch can be used to set ascent guidance target altitude, spaceplane hold heading, spaceplane hold altitude, and spaceplane landing glideslope.
 
 #### New Variables
