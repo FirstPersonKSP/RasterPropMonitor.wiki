@@ -92,6 +92,7 @@ TRANSFERACTION
 * **name** -- The name of the plugin that the method resides within.
 * **setMethod**, **getMethod** -- The name of the method that is used to set the variable in the plugin, or to get the current value of the variable from the plugin.  A 'set' method must take a double as its only parameter, while a 'get' method must return a double (and take no parameters).  Only one of these may be present in the TRANSFERACTION node.
 * **perPodPersistenceName** -- The name of the persistent variable that holds the results of the get method, or is used to provide the parameter for the set method.
+* **stateVariable**, **stateMethod** -- Optional parameters that can be used to disable a switch so it does not transfer the value.  When the stateMethod returns false, or the stateVariable is less than 1 (zero or negative), the transfer is blocked.
 
 ### JSINumericInput
 
