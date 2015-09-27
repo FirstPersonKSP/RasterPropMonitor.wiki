@@ -22,6 +22,7 @@ With great power comes a long developer's manual. RPM contains tools for creatin
     * JSISetInternalCameraFOV
   * [[Prop modules]]
     * JSIActionGroupSwitch
+    * JSINumericInput
     * JSIPropTextureShift
     * JSIVariableAnimator
     * JSIOdometer
