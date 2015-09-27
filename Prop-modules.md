@@ -118,6 +118,7 @@ MODULE
 	customSpeed = 1.0
 	switchSound = ASET/ASET_Props/Sounds/tumbleClick01
 	switchSoundVolume = 0.5
+	loopInput = false
 	
 	USERINPUTSET
 	{
@@ -131,6 +132,7 @@ MODULE
 * **animationName** -- The optional name of an animation to play when the button is pressed.
 * **customSpeed** -- The optional parameter to change the speed of the animation played on button press (defaults to 1.0).
 * **defaultValue** -- The default value for the persistent variable, provided it doesn't already exist.  This can be a constant number or any variable.
+* **loopInput** -- An optional Boolean (defaults to false) that causes the input range to loop between the max value and min value (useful for situations like entering a heading, where you want a heading of 359 to increase to 0 and vice versa).
 * **minValue** -- The optional minimum permitted value (in the above example, the minimum is ORBITATMOSPHERETOP, which will prevent a craft from trying to circularize an orbit within the atmosphere).  Thus value and `maxValue` may be any number of variable.  It is your responsibility to make sure minValue < maxValue.  If minValue is omitted, there is no limit to the minimum value (outside the limits of 32 bit floating point values).
 * **maxValue** -- The optional maximum permitted value (2,500,000 above, which equates to 2,500 km).  Like `minValue`, if this parameter is omitted, there is no upper limit to the value.
 * **perPodPersistenceName** -- The name of the persistent variable that will be edited by this method.
