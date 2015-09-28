@@ -1,4 +1,4 @@
-### RasterPropMonitor v0.22.2
+### RasterPropMonitor v0.23.0
 
 For KSP 1.0.4.
 
@@ -9,14 +9,6 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * [Ferram Aerospace Research](http://forum.kerbalspaceprogram.com/threads/20451) v0.15.5.1
 * [MechJeb](http://forum.kerbalspaceprogram.com/threads/124336) v2.5.3
 * [RealChute](http://forum.kerbalspaceprogram.com/threads/57988) v1.3.2.3
-
-#### Fixes
-* Initialization errors after undocking in certain circumstances have been fixed.  Issue #345.
-
-#### Known Issues
-* Some flavors of Linux 64-bit choke on a couple of the DDS images in this package. Issue #298.
-
-### Upcoming Changes in RasterPropMonitor v0.23.0
 
 #### Fixes
 * The HUD ladder texture and navball texture have been resized to help with some video card / driver combinations that do not like their dimensions.  Appears to resolve Issue #298 and Issue #355.
@@ -30,7 +22,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * JSIVariablePageTextSwitcher (see [[Page handlers]]) now supports multiple pages with separate conditions on each.  Issue #344.
 * [[Custom variables]] that can do math operations on multiple defined variables (add, subtract, multiply, divide, max, and min), as well as a couple of predefined constants to convert meters to feet and m/s to knots.  Issue #353.
 * Waypoint navigation markers appear on the Primary Flight Display (MFD NavBall).  Issue #152.
-* Transparent pods [[Part modules]] now have a button on the part menu (right-click menu) in the VAB and during flight to control whether the pod IVA is always drawn, never drawn, or drawn only when it is the active reference part or on mouseover.  Transparent Pods also have a tuning option in the config to control the distance where they will stop rendering their IVA (no sense drawing IVA when the craft is too far away to see the IVA).  Issue #361.  Courtesy JPLRepo, who also made a few smaller performance tweaks in the transparent pod code.
+* Transparent pods [[Part modules]] now have a button on the part menu (right-click menu) in the VAB and during flight to control whether the pod IVA is always drawn, never drawn, or drawn only when it is the active reference part or on mouseover.  Transparent Pods also have a tuning option in the config to control the distance where they will stop rendering their IVA (no sense drawing IVA when the craft is too far away to see the IVA).  Issue #361.  Courtesy JPLRepo, who also made a few other performance tweaks in the transparent pod code as well.
 * `TIMETOIMPACTSECS` will use MechJeb's landing computer (when MechJeb is installed and the computer enabled) to predict the time to impact.  This value can also be queried with JSIMechJeb:GetLandingTime.
 * The RPMVesselComputer can be told to update variables by external mods using reflection to call the public method RPMVesselComputer.UpdateVariables().  Courtesy ndevenish.
 * JSINumericInput (see [[Prop Modules]]) allows for persistent variables to be changed by button presses, which dovetails in with...
@@ -51,5 +43,8 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 
 #### Known Issues
 * None
+
+### Upcoming Changes in RasterPropMonitor v0.24.0
+* None yet
 
 For prior changes, see [[Changes in previous versions]].
