@@ -119,7 +119,7 @@ This module provides access to SmartASS and other functions with pairs of action
 * **ButtonRetrograde**/**ButtonRetrogradeState** -- RETROGRADE
 * **ButtonRvelMinus**/**ButtonRvelMinusState** -- RVEL-
 * **ButtonRvelPlus**/**ButtonRvelPlusState** -- RVEL+
-* **ButtonSpaceplaneAutopilot**/**ButtonSpaceplaneAutopilotState** -- Engages the spaceplane autopilot "Autoland" mode, and returns whether the SP AP is currently in "Autoland" mode.
+* **ButtonSpaceplaneAutoland**/**ButtonSpaceplaneAutolandState** -- Engages the spaceplane autopilot "Autoland" mode, and returns whether the SP AP is currently in "Autoland" mode.
 * **ButtonSpaceplaneHoldHeading**/**ButtonSpaceplaneHoldHeadingState** -- Engages the spaceplane autopilot "Hold Altitude and Heading" mode, and returns whether the SP AP is currently in "Hold" mode.
 * **ButtonSurfacePrograde**/**ButtonSurfaceProgradeState** -- Surface velocity prograde
 * **ButtonSurfaceRetrograde**/**ButtonSurfaceRetrogradeState** -- Surface velocity retrograde
