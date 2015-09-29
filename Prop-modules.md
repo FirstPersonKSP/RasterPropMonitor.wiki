@@ -116,14 +116,14 @@ MODULE
 	reverse = false
 	animationName = switch_B_ButtonPushAnim
 	customSpeed = 1.0
-	switchSound = ASET/ASET_Props/Sounds/tumbleClick01
-	switchSoundVolume = 0.5
 	loopInput = false
 	
 	USERINPUTSET
 	{
 		switchTransform = switch_B_ButtonBody
 		animationName = switch_B_ButtonPushAnim
+		switchSound = ASET/ASET_Props/Sounds/tumbleClick01
+		switchSoundVolume = 0.5
 		increment = 1000
 	}
 }
@@ -138,7 +138,6 @@ MODULE
 * **perPodPersistenceName** -- The name of the persistent variable that will be edited by this method.
 * **reverse** -- Optional.  Indicates that the animation selected by `animationName` should be played in reverse.
 * **stepSize** -- The interval between valid values for the variable.  For instance, a stepSize of 10 will allow values of 0, 10, 20, 30, etc, but 1, or 14, or 29 would be rounded to 0, 10, or 20 (respectively).  If no stepSize is specified, then any fractional value would be allowed.  In the above example, the stepSize of 1000 causes LAUNCHALTITUDE to be adjusted to the nearest kilometer.
-* **switchSound**, **switchSoundVolume** -- The optional name of an audio clip to play, and the volume to play it at, when the button is pressed or released.  The volume parameter, if omitted, defaults to 0.5.
 
 As shown above, the details of editing a value are placed in a 'USERINPUTSET' node.  Multiple nodes can be used within a single JSINumericInput module to allow for a complex prop with multiple buttons.  There are two ways to configure USERINPUTSETs - 'click' mode and 'press-and-hold' mode.  The 'click' mode (shown above) changes the persistent value by the amount specified in `increment`.  The 'press-and-hold' mode (shown below) changes the persistent value by a varying amount depending on how long the button is held down.  A 'USERINPUTSET' using `increment` may not have an `incrementCurve` and vice-versa.
 
@@ -160,6 +159,7 @@ USERINPUTSET
 ```
 
 * **switchTransform** -- The name of the collider corresponding to this button.
+* **switchSound**, **switchSoundVolume** -- The optional name of an audio clip to play, and the volume to play it at, when the button is pressed or released.  The volume parameter, if omitted, defaults to 0.5.
 * **animationName** -- The name of the animation played when the button is pressed/released.
 * **increment** -- The amount that the persistent value changes per button press.
 * **incrementCurve** -- a FloatCurve consisting of multiple `key` nodes, each of which has a time value, an increment value, and (optionally) tangent values.  The time value indicates how long the button has been held down (in game seconds - not real-world seconds).  The increment value indicates how much the value changes per second.  Thus, a `key = 1 1000` indicates that once the button has been held down for one second, the persistent value changes at the rate of 1000 units/sec.
