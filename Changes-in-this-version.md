@@ -52,4 +52,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * JSIMechJeb SpaceplaneHoldHeading* and SpaceplaneAutoland* now work (an overlooked typo in the name caused them to fail). Issue #385.
 * Error in JSIHeadsUpDisplay where the horizon texture was not sized correctly in the window has been fixed.  Issue #386.
 
+#### New Variables
+* YAWRATE, PITCHRATE, and ROLLRATE report the rate of change (degrees per second) on each axis based on an inertial reference (vessel.angularVelocity).  Issue #387.
+
 For prior changes, see [[Changes in previous versions]].
