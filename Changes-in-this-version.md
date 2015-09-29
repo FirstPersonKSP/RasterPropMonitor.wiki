@@ -44,7 +44,10 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 #### Known Issues
 * None
 
-### Upcoming Changes in RasterPropMonitor v0.24.0
-* None yet
+### Upcoming Changes in RasterPropMonitor v0.23.1
+
+#### Fixes
+* JSIMechJeb SpaceplaneHoldHeading* and SpaceplaneAutoland* now work (an overlooked typo in the name caused them to fail). Issue #385.
+* Wiki documentation for JSINumericInput's switchSound and switchSoundVolume were corrected.  Issue #384.
 
 For prior changes, see [[Changes in previous versions]].
