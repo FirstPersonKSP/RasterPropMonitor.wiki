@@ -51,6 +51,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * Wiki documentation for JSINumericInput's switchSound and switchSoundVolume were corrected.  Issue #384.
 * JSIMechJeb SpaceplaneHoldHeading* and SpaceplaneAutoland* now work (an overlooked typo in the name caused them to fail). Issue #385.
 * Error in JSIHeadsUpDisplay where the horizon texture was not sized correctly in the window has been fixed.  Issue #386.
+* Plugin handlers were failing to initialize.  Issue #393.
 
 #### New Variables
 * YAWRATE, PITCHRATE, and ROLLRATE report the rate of change (degrees per second) on each axis based on an inertial reference (vessel.angularVelocity).  Issue #387.
