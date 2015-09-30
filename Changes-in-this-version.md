@@ -54,5 +54,6 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 
 #### New Variables
 * YAWRATE, PITCHRATE, and ROLLRATE report the rate of change (degrees per second) on each axis based on an inertial reference (vessel.angularVelocity).  Issue #387.
+* SELECT_ variables (see [[Custom Variables]]) return different variables depending on the evaluation of control variables (similar to JSIVariablePageTextSwitcher).  Issue #389.
 
 For prior changes, see [[Changes in previous versions]].
