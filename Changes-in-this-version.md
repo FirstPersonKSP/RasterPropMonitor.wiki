@@ -53,10 +53,14 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * Error in JSIHeadsUpDisplay where the horizon texture was not sized correctly in the window has been fixed.  Issue #386.
 * JSIActionGroupSwitches using plugin state methods failed to respond correctly to forced shutdown events.  Issue #392.
 * Plugin handlers were failing to initialize.  Issue #393.
+* NULLREF errors in the VAB with transparent pods have been fixed, courtesy JPLRepo.
 
 #### New Variables
 * YAWRATE, PITCHRATE, and ROLLRATE report the rate of change (degrees per second) on each axis based on an inertial reference (vessel.angularVelocity).  Issue #387.
 * SELECT_ variables (see [[Custom Variables]]) return different variables depending on the evaluation of control variables (similar to JSIVariablePageTextSwitcher).  Issue #389.
 * JSIInternalRPMButtons now has GetSASMode and SetSASMode to allow directly setting SAS mode using JSINumericInput.
+
+#### Miscellaneous
+* Internal redesign of variable fetching logic to (hopefully) reduce CPU demand during updates.
 
 For prior changes, see [[Changes in previous versions]].
