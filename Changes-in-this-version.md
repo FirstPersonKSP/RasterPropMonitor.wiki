@@ -54,11 +54,17 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * JSIActionGroupSwitches using plugin state methods failed to respond correctly to forced shutdown events.  Issue #392.
 * Plugin handlers were failing to initialize.  Issue #393.
 * NULLREF errors in the VAB with transparent pods have been fixed, courtesy JPLRepo.
+* Problems with IVA portraits and transparent pods have been fixed, also courtesy JPLRepo.
 
 #### New Variables
 * YAWRATE, PITCHRATE, and ROLLRATE report the rate of change (degrees per second) on each axis based on an inertial reference (vessel.angularVelocity).  Issue #387.
 * SELECT_ variables (see [[Custom Variables]]) return different variables depending on the evaluation of control variables (similar to JSIVariablePageTextSwitcher).  Issue #389.
 * JSIInternalRPMButtons now has GetSASMode and SetSASMode to allow directly setting SAS mode using JSINumericInput.
+
+#### New Features
+* JSIActionGroupSwitch, JSIInternalBackgroundNoise, and RasterPropMonitor all now have a `resourceName` variable used to determine if there is sufficient power to run the prop (when the option `needsElectricCharge` is true).  This resourceName uses a defined variable (by default, 'SYSR_ELECTRICCHARGE'). Issue #397.
+* Related, the JSIVariableAnimator now allows specifying a `resourceName` for the consumption of resources.  In this case, it's the resource's internal name ('ElectricCharge' if none is specified).  Issue #397.
+* JSIVariableAnimator VARIABLESET groups can use `maxRateChange` to control how quickly an animation can transition from off to on.  This value indicates how many times per second the animation can switch from full on to full off (and vice versa), so a '2.0' means it takes 1/2 second for the animated object to go from off to on.  This field can be used to supply effects like an incandescent bulb fade to a color animation, and to simulate mechanical limits on 'physical' props like gauge needles.  Issue #402.
 
 #### Miscellaneous
 * Internal redesign of variable fetching logic to (hopefully) reduce CPU demand during updates.
