@@ -34,6 +34,7 @@ A function is included to enable and disable a light on the internal model, so y
 * **perPodMasterSwitchName** -- The per-pod global name that can be used to disable this switch.  If a 'dummy' switch using this same name as its perPodPersistenceName is set to 'off', then this switch is disabled (and switched to off).  The other switch must be switched on before this switch will work.
 * **perPodPersistenceName** -- The state of switches which are not part of KSP standard action list (most importantly, 'dummy') is stored in the persistence file with a name unique to the prop the module lives in. It is possible to have a per-pod global name for a specific switch instead, which permits you to synchronise multiple switches or set up master-slave relationships between ActionGroupSwitch modules.
 * **refreshRate** -- Number of frames to skip between computing the variables.
+* **resourceName** -- When 'needsElectricCharge' is true, this provides the defined variable name of the resource used.  Defaults to 'SYSR_ELECTRICCHARGE'.
 * **reverse** -- true if the animation (or color change) is to be played backwards, i.e. the "on" position is the first frame.
 * **switchGroupIdentifier** -- Assigns an identifier (integer >= 0) to this switch.  Other switches with a defined `switchGroupIdentifier` and the same `perPodPersistenceName` will act as a switch group (see below).
 * **switchSound** -- An URL (in the KSP sense) of a sound file that will be played whenever the user flicks the switch or presses a button. By default uses a Squad-supplied switch sound (in Squad/Sounds) -- if you wish to disable it, put this variable into the config and keep it empty.
@@ -200,6 +201,7 @@ Everything else is done in VARIABLESET blocks, and you can have as many as you l
 * **stateMethod** -- Name of a RPM Buttons module and state method separated by a colon (eg `JSIInternalRPMButtons:ButtonClearTargetState`).  This value will return a 1 or 0 depending on whether the method is true or false.  Ignored if variableName is present in the VARIABLESET.
 For example, to drive a fuel gauge, you give it `scale = 0,SYSR_LIQUIDFUELMAX` and
 `variableName = SYSR_LIQUIDFUEL`.
+* **maxRateChange** -- The maximum change in the animation allowed per second.  A '1' means it takes one second to cycle from off to on.  Larger numbers mean shorter cycle times ('2' means 1/2 second), while smaller numbers mean larger times.  This can simulate bulb fade and the physical limitations of mechanical movement.  If not present, the animation can change instantaneously to any setting.
 
 Once the scale is defined, you have a choice of four actuation modes. Only one of the four can be used in a single VARIABLESET block. There is nothing stopping you from applying multiple actuation modes to the same object in different VARIABLESET blocks, as long as they are all different actuation modes -- using multiple variable blocks to apply the same actuation to the same object is probably not going to give you satisfactory results.
 
@@ -261,6 +263,7 @@ Threshold mode works regardless of which actuation method you choose, and is ini
 * **alarmSoundLooping** -- A boolean. True if the alarm should loop when it's triggered. Defaults to false.
 * **alarmShutdownButton** -- The name of a collider clicking which with a mouse will stop the sound alarm. Stopping the sound will have no effect on the state of the animation. If the variable isn't present, there will be no way to stop the alarm.
 * **resourceAmount** -- The amount of electrical charge consumed per second when the threshold is true.  If there is not enough power to meet this demand, the animator switches off.  The default is 0.0.
+* **resourceName** -- When 'resourceAmount' is positive, this provides the name of the resource used.  Defaults to 'ElectricCharge'.
 
 For example, this will create an animated "low fuel" alarm light that will engage when you drop to 10% of total fuel capacity and play a looping alarm sound, which will be stopped when the user clicks it:
 
