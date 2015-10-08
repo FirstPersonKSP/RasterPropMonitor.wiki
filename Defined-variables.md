@@ -58,7 +58,9 @@ None of these parameters know anything about vectors and orientations, mind.
 
 * **THRUST** -- Total amount of thrust currently produced by the engines in kilonewtons (kN).
 * **THRUSTMAX** -- Maximum amount of thrust the currently enabled engines
-  can produce. 
+  can produce, accounting for the engines' Thrust Limit tweakable.
+* **THRUSTMAXRAW** -- Maximum amount of thrust the currently enabled engines can produce if their Thrust Limit is 100%.
+* **THRUSTLIMIT** -- The current weighted thrust limit of all enabled engines.
 * **TWR** -- Thrust to weight relative to the body currently being orbited
   calculated from the current throttle level.
 * **TWRMAX** -- TWR you would get at full throttle.
@@ -80,7 +82,8 @@ None of these parameters know anything about vectors and orientations, mind.
 ## State of control inputs
 
 * **THROTTLE** -- Current state of the engine throttle, a number from 0 to 1.
-* **EFFECTIVETHROTTLE** -- Current effective state of the throttle, i.e. the actual thrust currently enabled engines produce divided by the maximum thrust they can produce, which in many engines lags behind the directed throttle.
+* **EFFECTIVETHROTTLE** -- Current effective state of the throttle, i.e. the actual thrust currently enabled engines produce divided by the maximum thrust they can produce, which in many engines lags behind the directed throttle.  This value takes thrust limits into account.
+* **EFFECTIVERAWTHROTTLE** -- The current effective state of the throttle, ignoring any thrust limits applied to the engines.
 
 Other control inputs range from -1 to 1:
 
