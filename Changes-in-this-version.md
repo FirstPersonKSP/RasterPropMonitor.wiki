@@ -65,8 +65,13 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * JSIActionGroupSwitch, JSIInternalBackgroundNoise, and RasterPropMonitor all now have a `resourceName` variable used to determine if there is sufficient power to run the prop (when the option `needsElectricCharge` is true).  This resourceName uses a defined variable (by default, 'SYSR_ELECTRICCHARGE'). Issue #397.
 * Related, the JSIVariableAnimator now allows specifying a `resourceName` for the consumption of resources.  In this case, it's the resource's internal name ('ElectricCharge' if none is specified).  Issue #397.
 * JSIVariableAnimator VARIABLESET groups can use `maxRateChange` to control how quickly an animation can transition from off to on.  This value indicates how many times per second the animation can switch from full on to full off (and vice versa), so a '2.0' means it takes 1/2 second for the animated object to go from off to on.  This field can be used to supply effects like an incandescent bulb fade to a color animation, and to simulate mechanical limits on 'physical' props like gauge needles.  Issue #402.
+* MATH_ variables now can return MAXINDEX and MININDEX, which return the index (starting at 0) of the maximum or minimum value, respectively.  Issue #407.
+* JSIActionGroupSwitch now has optional parameters `loopingSound` and `loopingSoundVolume` that can play an audio loop while the switch is on.  This sound can be used in addition to `switchSound`.  Issue #408.
 
 #### Miscellaneous
 * Internal redesign of variable fetching logic to (hopefully) reduce CPU demand during updates.
+
+#### Known Issues
+* None
 
 For prior changes, see [[Changes in previous versions]].
