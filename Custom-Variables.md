@@ -72,8 +72,20 @@ RPM_MATH_VARIABLE
 An RPM_MATH_VARIABLE defines the Math Variable.  It consists of at least three entries: the `name`, the `operator`, and one or more `sourceVariable`.
 
 * `name` -- The name of the variable.  When used in RPM, this name is prefixed with 'MATH_', so the example above would be accessed as 'MATH_ALTITUDE_FEET'.
-* `operator` -- One of the following: `ADD`, which adds all of the source variables together; `SUBTRACT`, which subtracts the second and subsequent variables from the first one; `MULTIPLY`, which multiplies the variables together; `DIVIDE`, which divides the first variable by the second and all subsequent variables; `MAX`, which returns the largest of the listed variables; and `MIN`, which returns the smallest of the listed variables.
+* `operator` -- One of the operators defined below.
 * `sourceVariable` -- Any [[Defined Variables]] or number may be used as a source variable.  One or more sourceVariable entry needs to be in the math variable.  The values are evaluated in the order they are listed in the config file.  For instance, if the operator in the example above was `DIVIDE`, the resulting value would be the altitude divided by MetersToFeet (MetersToFeet is a special defined variable described in [[Defined Variables]].
+
+#### Operators
+
+* `ADD` adds all of the source variables together.
+* `SUBTRACT` subtracts the second and subsequent variables from the first one.
+* `MULTIPLY` multiplies the variables together.
+* `DIVIDE` divides the first variable by the second and all subsequent variables.
+* `MAX` returns the value of the largest of the listed variables.
+* `MIN` returns the value of the smallest of the listed variables.
+* `MAXINDEX` returns the index of the largest listed variable (starting with '0' for the first variable, '1' for the next, etc).
+* `MININDEX` returns the index of the smallest listed variable (starting with '0' for the first variable, '1' for the next, etc).
+
 
 ##Creating a Select Variable
 The RPM_SELECT_VARIABLE allows a single variable to represent multiple values, depending on the state of controlling variables.  It is similar to a JSIVariablePageTextSwitcher module, but it affects a single numeric variable.
