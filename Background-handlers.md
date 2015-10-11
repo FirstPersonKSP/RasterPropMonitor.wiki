@@ -126,7 +126,7 @@ Configuration Options:
 * **showLadderPrograde** -- Indicates whether a prograde icon is displayed in the ladder / horizon (as a proxy for angle of attack).  Defaults to true.
 * **staticOverlay** -- An optional overlay texture that is drawn after everything else has been drawn.
 * **use360horizon** -- Defaults to true. Indicates whether the horizonTexture is a 360 degree pitch texture (when true) or a 180 degree pitch texture (when false).  The horizon texture clamps, so a 180 degree texture will show nothing "above" the 90 degree pitch mark, and nothing "below" the -90 degree pitch mark.
-* **verticalBar** -- A semi-colon delimited list of JSIHUD_VERTICAL_BAR configurations to be used for the moving vertical data bars in the display.
+* **verticalBar** -- A semi-colon delimited list of JSIHUD_VERTICAL_BAR configurations to be used for the moving vertical data bars in the display.  Note the order the bars are listed will control the order of the bars when drawn (those earlier in the list will draw above those later in the list), allowing for overlapping vertical bars.
 
 #### Vertical Bar Gauges
 
