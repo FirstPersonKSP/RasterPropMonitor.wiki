@@ -39,5 +39,6 @@ For KSP 1.0.4
 * JSIHUD ladder depth has been nudged slightly so vertical / horizontal bars are above it, instead of coplanar with it.  Issue #328.
 * JSIRadar's ability to automatically target a docking port is now functional.  Issue #409.
 * The MechJeb RPM page works again.  Issue #410.
+* MechJeb Ascent Autopilot works with MJ dev builds 514 and later.  Issue #413.
 
 For prior changes, see [[Changes in previous versions]].
