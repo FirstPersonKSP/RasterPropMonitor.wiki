@@ -31,7 +31,7 @@ There are currently no provisions to use any kind of mathematical or logical exp
 * **ATMPRESSURE** -- Current atmospheric pressure.
 * **ATMDENSITY** -- Current atmospheric density.
 * **DYNAMICPRESSURE** -- Current dynamic pressure in kPa.
-* **ATMOSPHEREDEPTH** -- A value between 0 (no atmosphere) to 1 (deepest atmosphere). Behaves much like the stock atmosphere gauge and can be used to drive your own atmosphere gauge of the same kind with JSIVariableAnimator, though not *quite* identical.
+* **ATMOSPHEREDEPTH** -- A value between 0 (no atmosphere) to 1 (deepest atmosphere). Usually identical to the stock atmosphere gauge, although there may be times when it's not.  It can be used to drive your own atmosphere gauge of the same kind with JSIVariableAnimator.
 
 ## Altitudes
 
@@ -128,7 +128,7 @@ In addition, the SAS mode is reported through the following variables:
 * **ENCOUNTERTIME** -- Time until the encounter in seconds if one exists, NaN otherwise.
 * **ENCOUNTERBODY** -- Name of the celestial body that the encounter will be with, or the one to the SOI of which the ship will escape if that is an escape. An empty string otherwise.
 * **NEXTAPSIS** -- The altitude of the next apsis in the current orbit, in meters.
-* **TIMETONEXTAPSIS** -- The time to the next apsis in the current orbit, in seconds.
+* **TIMETONEXTAPSIS** -- The time to the next apsis in the current orbit, in seconds.  0 if the value is not valid.
 * **NEXTAPSISTYPE** -- Returns -1 for periapsis, 1 for apoapsis, or 0 if neither (such as when landed, or in a hyperbolic orbit after the periapsis).
 
 ## Time
