@@ -11,6 +11,15 @@ For KSP 1.0.4
 ### Upcoming Changes in RasterPropMonitor v0.24.0
 For KSP 1.0.5
 
+#### Fixes
 * KSP 1.0.5 compatibility
+* Fix MechJeb SetSmartass method so it works again. Issue #417.
+
+#### New Features
+* JSIMechJeb.SetLaunchInclination and .GetLaunchInclination can be used to control launch inclination.
+
+#### Miscellany
+* TIMETONEXTAPSIS returns 0 instead of NaN when the orbit is invalid.
+* ATMOSPHEREDEPTH uses the stock value (same as the atmosphere gauge) when it is available.  Issue #426.
 
 For prior changes, see [[Changes in previous versions]].
