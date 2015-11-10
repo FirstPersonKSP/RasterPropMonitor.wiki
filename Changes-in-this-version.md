@@ -22,4 +22,7 @@ For KSP 1.0.5
 * TIMETONEXTAPSIS returns 0 instead of NaN when the orbit is invalid.
 * ATMOSPHEREDEPTH uses the stock value (same as the atmosphere gauge) when it is available.  Issue #426.
 
+#### Known Issues
+* The new Mk1 cockpit does not have an RPM IVA.  I don't have time to work on one soon, so if someone wants to share their IVA, I'll be happy to incorporate it.  Issue #428.
+
 For prior changes, see [[Changes in previous versions]].
