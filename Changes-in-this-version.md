@@ -1,19 +1,3 @@
-### RasterPropMonitor v0.23.2
-For KSP 1.0.4
-
-RasterPropMonitor integrates with the following mods, providing additional control and information options when these mods are available. None of these mods are required - they simply provide additional IVA control or information options. Versions indicate the version of the mod that RPM was tested against.
-* Docking Port Alignment Indicator v6.2
-* Ferram Aerospace Research v0.15.5.1
-* MechJeb v2.5.3
-* RealChute v1.3.2.3
-
-#### Fixes
-* Text rendering colors in OpenGL matches (closely enough) colors in DirectX.  Issue #318.
-* JSIHUD ladder depth has been nudged slightly so vertical / horizontal bars are above it, instead of coplanar with it.  Issue #328.
-* JSIRadar's ability to automatically target a docking port is now functional.  Issue #409.
-* The MechJeb RPM page works again.  Issue #410.
-* MechJeb Ascent Autopilot works with MJ dev builds 514 and later.  Issue #413.
-
 ### Upcoming Changes in RasterPropMonitor v0.24.0
 For KSP 1.0.5
 
@@ -43,5 +27,10 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 
 #### Known Issues
 * The new Mk1 cockpit does not have an RPM IVA.  I don't have time to work on one soon, so if someone wants to share their IVA, I'll be happy to incorporate it.  Issue #428.
+
+### Upcoming Changes in RasterPropMonitor v0.24.1
+For KSP 1.0.5
+
+* None yet.
 
 For prior changes, see [[Changes in previous versions]].
