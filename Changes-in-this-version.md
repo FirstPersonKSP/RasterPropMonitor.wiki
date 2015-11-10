@@ -29,6 +29,12 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 
 #### New Features
 * JSIMechJeb.SetLaunchInclination and .GetLaunchInclination can be used to control launch inclination.
+* JSIParachute.ParachutesSafeState now works with RealChute (requires RealChute 1.3.2.4).  Issue #296.
+* JSIParachute.ParachuteSafetyValue returns 1 if all parachutes may be deployed safely, 0 is some of them may be, and -1 if none of them may safely deploy.
+
+#### New Variables
+* The SYSR_ suffix `DEPLETED` returns 1 when a craft or stage has capacity for a resource, but the resource is effectively depleted (< 0.01 units).
+* `IASPEED` returns indicated air speed in m/s.
 
 #### Miscellany
 * TIMETONEXTAPSIS returns 0 instead of NaN when the orbit is invalid.
