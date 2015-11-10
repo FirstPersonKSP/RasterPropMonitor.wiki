@@ -33,6 +33,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 #### Miscellany
 * TIMETONEXTAPSIS returns 0 instead of NaN when the orbit is invalid.
 * ATMOSPHEREDEPTH uses the stock value (same as the atmosphere gauge) when it is available.  Issue #426.
+* Updated to MM 2.6.13 (included).
 
 #### Known Issues
 * The new Mk1 cockpit does not have an RPM IVA.  I don't have time to work on one soon, so if someone wants to share their IVA, I'll be happy to incorporate it.  Issue #428.
