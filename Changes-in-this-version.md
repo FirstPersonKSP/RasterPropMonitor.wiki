@@ -2,10 +2,10 @@
 For KSP 1.0.4
 
 RasterPropMonitor integrates with the following mods, providing additional control and information options when these mods are available. None of these mods are required - they simply provide additional IVA control or information options. Versions indicate the version of the mod that RPM was tested against.
-• Docking Port Alignment Indicator v6.2
-• Ferram Aerospace Research v0.15.5.1
-• MechJeb v2.5.3
-• RealChute v1.3.2.3
+* Docking Port Alignment Indicator v6.2
+* Ferram Aerospace Research v0.15.5.1
+* MechJeb v2.5.3
+* RealChute v1.3.2.3
 
 #### Fixes
 * Text rendering colors in OpenGL matches (closely enough) colors in DirectX.  Issue #318.
@@ -18,10 +18,10 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 For KSP 1.0.5
 
 RasterPropMonitor integrates with the following mods, providing additional control and information options when these mods are available. None of these mods are required - they simply provide additional IVA control or information options. Versions indicate the version of the mod that RPM was tested against.
-• Docking Port Alignment Indicator v6.2
-• Ferram Aerospace Research v0.15.5.2
-• MechJeb v2.5.3 dev build 520
-• RealChute v1.3.2.4
+* Docking Port Alignment Indicator v6.2
+* Ferram Aerospace Research v0.15.5.2
+* MechJeb v2.5.3 dev build 520
+* RealChute v1.3.2.4
 
 #### Fixes
 * KSP 1.0.5 compatibility
