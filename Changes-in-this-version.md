@@ -39,8 +39,10 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 
 #### Fixes
 * HORZSPEED no longer generates a NaN sometimes (like when sitting on the runway).  Issue #431.
+* RPM no longer generates exceptions during menu load.  Issue #433.
 
 #### New Features
 * A JSIActionGroupSwitch can now be configured to function as a momentary switch by setting `momentarySwitch = true` in its config.  A momentary switch is 'on' only which the switch is held.  Issue #312.
+* `TIMEOFDAYSECS` returns the time of day (the hours, minutes, and seconds of UT), correctly calibrated to Kerbin time or Earth time, depending on the game's configuration.  Issue #436.
 
 For prior changes, see [[Changes in previous versions]].
