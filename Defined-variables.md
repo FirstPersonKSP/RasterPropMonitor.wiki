@@ -134,6 +134,7 @@ In addition, the SAS mode is reported through the following variables:
 ## Time
 
 * **UTSECS** -- Universal time, in seconds. The first year is number 1, not 0, so a number of seconds equal to the length of the year *(whatever it is this season)* is added to the actual number received from the system.
+* **TIMEOFDAYSECS** -- Only the time of day component of Universal Time (so, from 0 to 6 * 60 * 60 if the game is set to Kerbal time, or 0 to 24 * 60 * 60 if set to Earth time).  Useful for a clock or something similar.
 * **METSECS** -- Mission Elapsed Time, in seconds.
 * **ISONKERBINTIME** -- Returns 1 if the game is set to report time in Kerbin-orbit relative units, i.e. assumes a 6 hour day and a 426-day year. 0 otherwise.
 
