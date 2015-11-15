@@ -30,13 +30,7 @@ To create your own action handler, you need to know these things:
 
 ### JSIFAR
 
-This module provides access to [Ferram Aerospace Research](http://forum.kerbalspaceprogram.com/threads/20451) information and controls.
-
-* **IncreaseFlapSetting**/**IncreaseFlapSettingState** -- Increases flap deflection (up to the limit of 3).  The state method is 'on' when flaps are not at maximum.
-* **DecreaseFlapSetting**/**DecreaseFlapSettingState** -- Decreases flap deflection (down to the limit of 0).  The state method is 'on' when flaps are not at minimum.
-* **SetSpoiler**/**GetSpoilerState** -- Toggles spoilers.  The state method is 'on' when spoilers are deployed.
-* **GetFlapSetting** -- Returns the current flap setting (0-3), or -1 if FAR is not installed, or flap settings are otherwise unavailable.  Intended for use as PLUGIN_JSIFAR:GetFlapSetting.
-* **SetFlaps0**, **SetFlaps1**, **SetFlaps2**, **SetFlaps3** -- Set the flaps directly to the desired setting.
+This module, [[JSIFAR]], provides access to [Ferram Aerospace Research](http://forum.kerbalspaceprogram.com/threads/20451) information and controls.
 
 ### JSIInternalRPMButtons
 
@@ -92,6 +86,10 @@ CutParachute is separate from DeployParachutes to prevent accidents if the Deplo
 * **ArmParachutes**/**ArmParachutesState** -- Arms all RealChute parachutes.  When RealChute is not installed it toggles an internal variable (so an "armed" indicator light will switch on).  The state is '1' when at least one parachute is armed (or, absent RealChute, when the internal variable is set).
 * **CutParachutes** -- Cuts all deployed parachutes.
 * **DeployParachutes** / **DeployParachutesState** -- Deploys all parachutes.  The state is '1' when any parachutes are deployed.
+
+### JSIPilotAssistant
+
+The [[JSIPilotAssistant]] module interacts with the [Pilot Assistant](http://forum.kerbalspaceprogram.com/threads/100073) mod, providing a way to control Pilot Assistant's auto-pilots from IVA props.
 
 ### JSIMechJeb (MechJebRPMButtons)
 
