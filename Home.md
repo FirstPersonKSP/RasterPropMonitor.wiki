@@ -38,6 +38,7 @@ With great power comes a long developer's manual. RPM contains tools for creatin
     * JSIInternalRPMButtons
     * JSIKAC (Kerbal Alarm Clock)
     * JSIParachute
+    * JSIPilotAssistant
     * JSIMechJeb (MechJebRPMButtons)
   * [[Part modules]]
     * JSIExternalCameraSelector
