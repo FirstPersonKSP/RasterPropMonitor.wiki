@@ -27,6 +27,7 @@ There are currently no provisions to use any kind of mathematical or logical exp
 
 ## Atmosphere-specific
 * **EASPEED** -- Equivalent airspeed as per the standard equivalent airspeed equation. I'm told knowing that is very important if you use anything approaching realistic aerodynamics.
+* **IASPEED** -- Indicated airspeed as per the standard IAS equation.
 * **TERMINALVELOCITY** -- The terminal velocity at the craft's current altitude.  Meaningless in vacuum (so you should probably use another variable, like ATMPRESSURE, to determine if it's useful).
 * **ATMPRESSURE** -- Current atmospheric pressure.
 * **ATMDENSITY** -- Current atmospheric density.
