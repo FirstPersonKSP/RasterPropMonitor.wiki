@@ -35,6 +35,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * Docking Port Alignment Indicator v6.2
 * Ferram Aerospace Research v0.15.5.2
 * MechJeb v2.5.3 dev build 520
+* Pilot Assistant v1.12.1
 * RealChute v1.3.2.4
 
 #### Fixes
@@ -43,7 +44,8 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 
 #### New Features
 * A JSIActionGroupSwitch can now be configured to function as a momentary switch by setting `momentarySwitch = true` in its config.  A momentary switch is 'on' only which the switch is held.  Issue #312.
-* `TIMEOFDAYSECS` returns the time of day (the hours, minutes, and seconds of UT), correctly calibrated to Kerbin time or Earth time, depending on the game's configuration.  Issue #436.
+* JSIPilotAssistant allows RasterPropMonitor to interact with the [Pilot Assistant](http://forum.kerbalspaceprogram.com/threads/100073) mod.  Issue #368.
 * JSIInternalRPMButtons methods TrimNeutralState, SetAllTrimNeutral, SetPitchTrimNeutral, SetPitchTrim (and their Roll and Yaw siblings) allow setting trim, as well as determining if the trim parameters are all near neutral.  Issue #434.
+* `TIMEOFDAYSECS` returns the time of day (the hours, minutes, and seconds of UT), correctly calibrated to Kerbin time or Earth time, depending on the game's configuration.  Issue #436.
 
 For prior changes, see [[Changes in previous versions]].
