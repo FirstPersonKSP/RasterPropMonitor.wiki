@@ -211,6 +211,7 @@ These variables produce numeric output. If you wish to format it into degrees, m
 * **TARGETCLOSESTAPPROACHTIME** -- Time until the closest approach to an orbiting target, in seconds.
 * **TARGETCLOSESTAPPROACHDISTANCE** -- Distance at such a closest approach.
 * **TARGETLAUNCHTIMESECS** -- Time until the launch-to-intercept window with the target, in seconds.
+* **TARGETPLANELAUNCHTIMESECS** -- Time until the launch-to-plane window with the target, in seconds (the time when an inclined target's orbit crosses the launch site).
 * **TARGETSIGNALSTRENGTH** -- The signal strength (as a number 0 or higher) of a tracked asteroid, or -1 if the target isn't an asteroid.
 * **TARGETSIGNALSTRENGTHCAPTION** -- The caption KSP applies to the signal strength (such as "Weak" or "Very Weak"), returned as a string, or an empty string if the target is not an asteroid.
 * **TARGETLASTOBSERVEDTIMEUT** -- The absolute UT that the asteroid was last observed, or -1 if the target is not an asteroid.
@@ -320,6 +321,9 @@ Two pseudo-variables exist.  They were originally added for use with math variab
 * **PODNETFLUX** -- The net flux affecting the pod.  If this value is negative, the pod is cooling; if it's positive, the pod is warming.
 * **HEATSHIELDTEMPERATURE**, **HEATSHIELDTEMPERATUREKELVIN** -- The current temperature of the hottest heat shield on the craft in Celsius and Kelvin.
 * **HEATSHIELDTEMPERATUREFLUX** -- the net flux on the part hottest heat shield on the craft (to track whether it is heating or cooling).
+* **HOTTESTPARTTEMP**, **HOTTESTPARTMAXTEMP**, **HOTTESTPARTTEMPRATIO** -- The current temperature in K, the max temperature in K, and the temperature ratio (current / max) of the hottest part.  The hottest part is the part whose current temperature is closest to its max temperature, when checking both skin temperature and interior temperature.
+* **HOTTESTPARTNAME** -- The name of the hottest part.
+* **HOTTESTENGINETEMP**, **HOTTESTENGINEMAXTEMP**, **HOTTESTENGINETEMPRATIO** -- The same as HOTTESTPART* above, but only looking at engines (parts with ModuleEngines or ModuleEnginesFX).
 * **RANDOM** -- A random number between 0 and 1. Useless on itself but may be interesting when used as an input to JSIVariableAnimator.
 * **SCIENCECOUNT** -- Number of experiments stored in the vessel.
 * **SCIENCEDATA** -- Amount of science data in Mits stored in the entire vessel.
