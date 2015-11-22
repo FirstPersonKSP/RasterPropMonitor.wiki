@@ -42,6 +42,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * HORZSPEED no longer generates a NaN sometimes (like when sitting on the runway).  Issue #431.
 * RPM no longer generates exceptions during menu load.  Issue #433.
 * Fixed some precision problems when looking at large numbers (such as UTSECS) as part of MATH_ custom variables.  Issue #440.
+* JSIRadar no longer tries to lock on to targets when it's not on the active vessel.
 
 #### New Features
 * A JSIActionGroupSwitch can now be configured to function as a momentary switch by setting `momentarySwitch = true` in its config.  A momentary switch is 'on' only which the switch is held.  Issue #312.
@@ -49,7 +50,8 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * `TARGETPLANELAUNCHTIMESECS` provides a countdown until a target's orbital plane crosses the craft's launch site.  Issue #421.
 * JSIInternalRPMButtons methods TrimNeutralState, SetAllTrimNeutral, SetPitchTrimNeutral, SetPitchTrim (and their Roll and Yaw siblings) allow setting trim, as well as determining if the trim parameters are all near neutral.  Issue #434.
 * `TIMEOFDAYSECS` returns the time of day (the hours, minutes, and seconds of UT), correctly calibrated to Kerbin time or Earth time, depending on the game's configuration.  Issue #436.
-* `HOTTESTPARTTEMP`, `HOTTESTPARTMAXTEMP`, `HOTTESTPARTTEMPRATIO` and `HOTTESTPARTNAME` provide the hottest part's current temperature (in K), its maximum temperature, its temperature ratio (current / max), and the name of the part.  "Hottest" is defined as the part whose temperature is closest to the max temp.  It checks skin temperature as well as internal temperature.  `HOTTESTENGINETEMP`, `HOTTESTENGINEMAXTEMP`, AND `HOTTESTENGINETEMPRATIO` do the same thing, but only considering engines (parts with ModuleEngines or ModuleEnginesFX).  Issue #438.
+* `HOTTESTPARTTEMP`, `HOTTESTPARTMAXTEMP`, `HOTTESTPARTTEMPRATIO` and `HOTTESTPARTNAME` provide the hottest part's current temperature (in K), its maximum temperature, its temperature ratio (current / max), and the name of the part.  "Hottest" is defined as the part whose temperature is closest to the max temp.  It checks skin temperature as well as internal temperature.  `HOTTESTENGINETEMP`, `HOTTESTENGINEMAXTEMP`, and `HOTTESTENGINETEMPRATIO` do the same thing, but only considering engines (parts with ModuleEngines or ModuleEnginesFX).  Issue #438.
+* JSIMechJeb:MatchVelocities allows MechJeb to generate a "match velocities at closest approach" maneuver.  JSIMechJeb:MatchVelocitiesState returns true when MJ can generate such a maneuver.
 
 #### Miscellany
 * Mk1 cockpits no longer have RPM-enabled IVAs, since the stock IVAs have changed.  The config files have been renamed to .noconfig so KSP doesn't try to load them.
