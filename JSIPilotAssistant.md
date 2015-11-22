@@ -13,13 +13,16 @@ There are three controllers in Pilot Assistant - a vertical control, a heading/h
 
 Mode Selectors are used to enable the autopilot, set it to a new mode, and to update the set point.  These methods take a numeric (double) value, and they're best used with JSINumericInput and JSIActionGroupSwitch's `transfer` action.  Note that RasterPropMonitor does not filter the values, so you could conceivably try to tell Pilot Assistant to set pitch to 1000, for instance (not that it's recommended to try).
 
+* **SetVertMode** -- Set the vertical pilot to the specified mode (using the values from GetVertMode).  Does not change whether the pilot is active or inactive, and it does not specify the set point for the specified mode.
 * **SetVertPitch** -- Enable the vertical pilot to set and hold a pitch angle.
 * **SetVertRate** -- Enable the vertical pilot to set and hold a climb rate.
 * **SetVertAltitude** -- Enable the vertical pilot to set and hold an altitude ASL.
 * **SetVertRadarAltitude** -- Enable the vertical pilot to set and hold a fixed altitude AGL.
+* **SetHorzMode** -- Set the horizontal pilot to the specified mode (from GetHorzMode); otherwise behaves like SetVertMode.
 * **SetHorzBank** -- Enable the horizontal pilot to set and hold a fixed bank angle.
 * **SetHorzDirection** -- Enable the horizontal pilot to set and hold a fixed direction (for great circle routes).
 * **SetHorzHeading** -- Enable the horizontal pilot to set and hold a compass heading.
+* **SetThrottleMode** -- As SetVertMode and SetHorzMode, but controls the throttle controller.
 * **SetThrottleDirect** -- Enable the throttle controller to set the throttle to a specified percentage.
 * **SetThrottleAccel** -- Enable the throttle controller to set the throttle to hold a specific acceleration in m/s.
 * **SetThrottleSpeed** -- Enable the throttle controller to set the throttle to a specified ground speed in m/s.
