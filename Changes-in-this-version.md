@@ -54,7 +54,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * `HOTTESTPARTTEMP`, `HOTTESTPARTMAXTEMP`, `HOTTESTPARTTEMPRATIO` and `HOTTESTPARTNAME` provide the hottest part's current temperature (in K), its maximum temperature, its temperature ratio (current / max), and the name of the part.  "Hottest" is defined as the part whose temperature is closest to the max temp.  It checks skin temperature as well as internal temperature.  `HOTTESTENGINETEMP`, `HOTTESTENGINEMAXTEMP`, and `HOTTESTENGINETEMPRATIO` do the same thing, but only considering engines (parts with ModuleEngines or ModuleEnginesFX).  Issue #438.
 * `TIMETOATMOSPHERESECS` returns the time until the next time the craft crosses the edge of the atmosphere, or 0 if the craft doesn't enter / exit the atmosphere.  Issue #447.
 * JSIMechJeb:MatchVelocities allows MechJeb to generate a "match velocities at closest approach" maneuver.  JSIMechJeb:MatchVelocitiesState returns true when MJ can generate such a maneuver.
-* Resource consumption (SYSR_*DELTA and SYSR_*DELTAINV) are updated every time other values are updated, so gauges tracking resource consumption are much more responsive.
+* Resource consumption (SYSR_\*DELTA and SYSR_\*DELTAINV) are updated every time other values are updated, so gauges tracking resource consumption are much more responsive.
 
 #### Miscellany
 * Mk1 cockpits no longer have RPM-enabled IVAs, since the stock IVAs have changed.  The config files have been renamed to .noconfig so KSP doesn't try to load them.
