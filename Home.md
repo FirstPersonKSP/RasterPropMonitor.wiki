@@ -21,10 +21,11 @@ With great power comes a long developer's manual. RPM contains tools for creatin
     * JSIInternalBackgroundNoise 
     * JSISetInternalCameraFOV
   * [[Prop modules]]
-    * JSIActionGroupSwitch
-    * JSINumericInput
+    * JSIActionGroupSwitch - makes buttons and switches do something.
+    * [[JSINavBall]] - navball replacement with extra configuration options.
+    * JSINumericInput - used to change a numeric value.
     * JSIPropTextureShift
-    * JSIVariableAnimator
+    * JSIVariableAnimator - used to change colors or move components of props in response to a variable changing.
     * JSIOdometer
     * JSIVariableLabel
     * JSISwitchableVariableLabel
