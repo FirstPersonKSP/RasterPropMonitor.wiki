@@ -15,8 +15,10 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * JSIMechJeb.SetLaunchInclination and .GetLaunchInclination can be used to control launch inclination.
 * JSIParachute.ParachutesSafeState now works with RealChute (requires RealChute 1.3.2.4).  Issue #296.
 * JSIParachute.ParachuteSafetyValue returns 1 if all parachutes may be deployed safely, 0 is some of them may be, and -1 if none of them may safely deploy.
+* JSINavBall is a replacement for the InternalNavBall module that allows a variable to control whether the navball is enabled or not, and provides a parameter to control how quickly the navball can move.  Issue #403.
 
 #### New Variables
+* `ACCELPROGRADE`, `ACCELRADIAL`, `ACCELNORMAL` decompose the craft's current acceleration into the local orbit coordinate system.  `ACCELFORWARD`, `ACCELRIGHT`, `ACCELTOP` do the same, but within the craft's own local frame of reference.  `ACCELSURFACEPROGRADE` provides the surface velocity relative acceleration.  Issue #420.
 * The SYSR_ suffix `DEPLETED` returns 1 when a craft or stage has capacity for a resource, but the resource is effectively depleted (< 0.01 units).
 * `IASPEED` returns indicated air speed in m/s.
 
