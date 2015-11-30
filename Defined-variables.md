@@ -119,6 +119,7 @@ In addition, the SAS mode is reported through the following variables:
 * **ECCENTRICITY** -- Eccentricity of the current orbit.
 * **ORBPERIODSECS** -- Period of the current orbit, in seconds.
 * **SEMIMAJORAXIS** -- The semimajor axis of the current orbit.
+* **TIMETOATMOSPHERESECS** -- Time until the current orbit crosses the top of the atmosphere.  If the orbit does not cross the atmosphere, or the body does not have an atmosphere, the result is 0.
 * **TIMETOAPSECS** -- Time to apoapsis, in seconds.
 * **TIMETOPESECS** -- Time to periapsis, in seconds.
 * **TIMETOANEQUATORIAL** -- Time to the equatorial ascending node.
@@ -126,7 +127,7 @@ In addition, the SAS mode is reported through the following variables:
 * **TIMESINCELASTAP** -- The time to apoapsis, in seconds, subtracted from the period of the orbit.
 * **TIMESINCELASTPE** -- The time to periapsis, in seconds, subtracted from the period of the orbit.
 * **ENCOUNTEREXISTS** -- Whether the current orbit results in an encounter. 0 if it doesn't, 1 if it results in a SOI change inward (i.e. to a moon), and -1 if it results in a SOI change outward (i.e. an escape).
-* **ENCOUNTERTIME** -- Time until the encounter in seconds if one exists, NaN otherwise.
+* **ENCOUNTERTIME** -- Time until the encounter in seconds if one exists, 0 otherwise.
 * **ENCOUNTERBODY** -- Name of the celestial body that the encounter will be with, or the one to the SOI of which the ship will escape if that is an escape. An empty string otherwise.
 * **NEXTAPSIS** -- The altitude of the next apsis in the current orbit, in meters.
 * **TIMETONEXTAPSIS** -- The time to the next apsis in the current orbit, in seconds.  0 if the value is not valid.
