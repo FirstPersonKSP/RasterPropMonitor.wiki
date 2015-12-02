@@ -30,6 +30,9 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * Mk1 cockpits no longer have RPM-enabled IVAs, since the stock IVAs have changed.  The config files have been renamed to .noconfig so KSP doesn't try to load them.
 * Tinkering to possibly improve behavior and performance.
 
+#### Known Issue
+* Using a MATH_ subtraction variable will spam the log with debug messages.  Issue #450.
+
 ### Upcoming Changes in RasterPropMonitor v0.24.2
 For KSP 1.0.5
 
@@ -40,7 +43,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * Pilot Assistant v1.12.1
 * RealChute v1.3.2.4
 
-#### New Features
-* None yet.
+#### Fixes
+* Log spamming when using MATH_ subtraction variables has been eliminated.  Issue #450.
 
 For prior changes, see [[Changes in previous versions]].
