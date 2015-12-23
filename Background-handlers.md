@@ -116,6 +116,7 @@ Configuration Options:
 * **headingBarProgradeTexture** -- An optional URI to a texture to use for the prograde icon (sideslip indicator) on the heading bar.  If this texture is not listed, the stock prograde icon is used.
 * **headingBarWidth** -- The portion of the heading bar texture, in texels, that will be visible within the aforementioned rectangle. 
 * **horizonSize** -- `<width>, <height>` The size of the area where the horizon texture should be drawn, in pixels.  The horizon is drawn centered in the display.
+* **horizontalBar** -- A semi-colon delimited list of JSIHUD_HORIZONTAL_BAR configurations to be used for the moving horizontal data bars in the display.  Note the order the bars are listed will control the order of the bars when drawn (those earlier in the list will draw above those later in the list), allowing for overlapping horizontal bars.
 * **horizonTexture** -- The name of the texture to use for rendering the HUD's artificial horizon / ladder.  If no name is specified, the horizon is not drawn.  For a 360 degree texture, the 0 degree pitch position is the middle of the texture (vertically).  +90 is half way between the center and the top of the image, and -90 is half way between the center and the bottom of the image.  For a 180 degree texture, 0 is again in the middle, +90 is at the top, and -90 is at the bottom.
 * **horizonTextureSize** -- `<width>, <height>` The portion of the horizon texture (in texels) that should be drawn within the horizon area when the craft is wings level.  For instance, if the horizon texture is 256 texels wide, and horizonTextureWidth is 128, then the middle 128 texels of the texture (from column 64 to 192) will be visible when the craft has a roll of 0.  The area outside the horizonTextureWidth region will only be visible when the craft is rolled to the side.
 * **hudFov** -- The field of view of the optional HUD camera, in degrees.  Defaults to 60.
@@ -128,15 +129,15 @@ Configuration Options:
 * **use360horizon** -- Defaults to true. Indicates whether the horizonTexture is a 360 degree pitch texture (when true) or a 180 degree pitch texture (when false).  The horizon texture clamps, so a 180 degree texture will show nothing "above" the 90 degree pitch mark, and nothing "below" the -90 degree pitch mark.
 * **verticalBar** -- A semi-colon delimited list of JSIHUD_VERTICAL_BAR configurations to be used for the moving vertical data bars in the display.  Note the order the bars are listed will control the order of the bars when drawn (those earlier in the list will draw above those later in the list), allowing for overlapping vertical bars.
 
-#### Vertical Bar Gauges
+#### Horizontal and Vertical Bar Gauges
 
-The HUD supports an arbitrary number of vertical bar gauges.  Each vertical bar graph must be defined in its own `JSIHUD_VERTICAL_BAR` config node, and each graph needs to have a unique name.  More than one HUD can use a given bar graph config.
-* **enablingVariable**, **enablingVariableRange** -- An optional defined variable and range of values to control when the vertical bar is visible.  If these values are omitted, the vertical bar is always visible.  If they values are present, the vertical bar is only visible when the `enablingVariable` falls in the range specified.
+The HUD supports an arbitrary number of bar gauges.  Each vertical bar graph must be defined in its own `JSIHUD_VERTICAL_BAR` config node, and each graph needs to have a unique name.  More than one HUD can use a given bar graph config.  Each horizontal bar is defined in a `JSIHUD_HORIZONTAL_BAR`.
+* **enablingVariable**, **enablingVariableRange** -- An optional defined variable and range of values to control when the bar is visible.  If these values are omitted, the bar is always visible.  If the values are present, the bar is only visible when the `enablingVariable` falls in the range specified.
 * **textureName** -- The name of the texture to use for rendering a vertical bar gauge on the HUD.
-* **position** -- `<xPosition>, <yPosition>, <width>, <height>` The position and size of the vertical bar gauge, in pixels.
-* **scale** -- `<minimum>,<maximum>` The minimum and maximum values of the variable used for the vertical bar.  Results outside of this range are clamped to the limits.
-* **textureLimit** -- `<minValuePosition>, <maxValuePosition>` The pixel locations (measured from the top of the texture) that correspond to the minimum and maximum values of the vertical bar.
-* **textureSize** -- The height of the visible portion of the vertical bar texture, in texture pixels.  The current value is always centered in the vertical bar.
+* **position** -- `<xPosition>, <yPosition>, <width>, <height>` The position and size of the bar gauge, in pixels relative to the top-left corner of the screen.
+* **scale** -- `<minimum>,<maximum>` The minimum and maximum values of the variable used for the bar.  Results outside of this range are clamped to these limits.
+* **textureLimit** -- `<minValuePosition>, <maxValuePosition>` The pixel locations (measured from the top of the texture for vertical bars, left of the texture for horizontal bars) that correspond to the minimum and maximum values of the bar.
+* **textureSize** -- The height of the visible portion of the vertical bar texture, in texture pixels, or the width of the visible portion of a horizontal bar texture.  The current value is always centered in the vertical/horizontal bar.
 * **variableName** -- The variable used to control this graph.  See Defined Variables.
 * **useLog10** -- Optional, defaults to false. When this Boolean is set to "true", the result of evaluating `variableName` and `scale` are rescaled as follows: for values between -1 and +1, the value is unchanged.  For values outside that range, the value becomes (1 + log10(abs(value))) * sign(value).  For instance, 10.0 becomes 2, and -100.0 becomes -3.  This allows for the creation of gauges that are less precise the farther away from 0 the value becomes. When using one of the variables that end in "LOG10", set it to false.
 
