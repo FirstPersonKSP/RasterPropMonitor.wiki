@@ -47,4 +47,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 #### Fixes
 * Log spamming when using MATH_ subtraction variables has been eliminated.  Issue #450.
 
+#### New Features
+* Configurable horizontal bars in JSIHUD, allowing for scrollable displays other than the heading strip.  Issue #329.
+
 For prior changes, see [[Changes in previous versions]].
