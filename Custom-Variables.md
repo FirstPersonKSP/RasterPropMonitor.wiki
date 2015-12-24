@@ -52,7 +52,7 @@ An RPM_MAPPED_VARIABLE node defined a mapped variable.  It maps the value in sou
 * `sourceVariable` -- The name of the variable to query.  Like a Custom Variable, you may use any variable here, including other mapped variables, so you could cause Bad Things to happen if you have to variables referring to each other.
 * `sourceRange` -- A pair of values that define the minimum and maximum bounds of the range you wish to map.  You may use variable names in both of these fields.  In the above example, the range would be from 0 to 70000 on Kerbin.
 * `mappedVariable` -- The name of the mapped variable.  This name is prefixed by `MAPPED_`, so to use the example above, you would use `MAPPED_MAX_ALTITUDE`.
-* `mappedRange` -- The range to map to.  These values must be numbers - variable names are not currently supported.
+* `mappedRange` -- The range to map to.  These values may be numbers or variables.
 
 ## Creating a Math Variable
 Like the other custom variables, a Math variable is defined in a config file somewhere in the GameData directory.  If there is an error processing a math variable, the result is zero.
