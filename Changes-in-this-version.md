@@ -21,4 +21,7 @@ For KSP 1.1
 #### Fixes
 * KSP 1.1 compatibility.
 
+#### Miscellany
+* ModuleManager updated to 2.6.17
+
 For prior changes, see [[Changes in previous versions]].
