@@ -31,6 +31,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * KSP 1.1 compatibility.
 * Atmospheric density computations used for EASPEED and IASPEED have been updated to match FAR computations.  Issue #459.
 * Engine temperature variables (HOTTESTENGINE*) no longer ignore internal temperature (stupid copy-paste bug).  Issue #460.
+* Fixes for empty vessel descriptions to prevent null derefs courtesy phroggster.  Issue #466.
 
 #### Miscellany
 * ModuleManager updated to 2.6.17
