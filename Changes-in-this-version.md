@@ -32,6 +32,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * Atmospheric density computations used for EASPEED and IASPEED have been updated to match FAR computations.  Issue #459.
 * Engine temperature variables (HOTTESTENGINE*) no longer ignore internal temperature (stupid copy-paste bug).  Issue #460.
 * Fixes for empty vessel descriptions to prevent null derefs courtesy phroggster.  Issue #466.
+* Fixed not-working "NO SIGNAL" bug in background camera pages, courtesy phroggster.
 
 #### Miscellany
 * ModuleManager updated to 2.6.17
