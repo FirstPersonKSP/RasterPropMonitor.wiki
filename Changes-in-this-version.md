@@ -34,7 +34,10 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * Fixes for empty vessel descriptions to prevent null derefs courtesy phroggster.  Issue #466.
 * Fixed not-working "NO SIGNAL" bug in background camera pages, courtesy phroggster.
 
+#### New Features
+* MATH variables support POWER (x^y), ANGLEDELTA (difference between angles in degrees), and ATAN2 (arctan), courtesy DeputyLOL.
+
 #### Miscellany
-* ModuleManager updated to 2.6.17
+* ModuleManager updated to x.x.x
 
 For prior changes, see [[Changes in previous versions]].
