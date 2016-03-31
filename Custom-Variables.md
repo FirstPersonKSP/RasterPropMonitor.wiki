@@ -81,6 +81,9 @@ An RPM_MATH_VARIABLE defines the Math Variable.  It consists of at least three e
 * `SUBTRACT` subtracts the second and subsequent variables from the first one.
 * `MULTIPLY` multiplies the variables together.
 * `DIVIDE` divides the first variable by the second and all subsequent variables.
+* `POWER` raises the first variable by the second and all subsequent variables.
+* `ANGLEDELTA` returns the difference between two angles (in degrees).
+* `ATAN2` returns the angle (in degrees) created by taking the arctangent of the first two values provided.
 * `MAX` returns the value of the largest of the listed variables.
 * `MIN` returns the value of the smallest of the listed variables.
 * `MAXINDEX` returns the index of the largest listed variable (starting with '0' for the first variable, '1' for the next, etc).
