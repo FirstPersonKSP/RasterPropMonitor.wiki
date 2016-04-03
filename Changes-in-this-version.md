@@ -21,11 +21,11 @@ For KSP 1.1
 
 RasterPropMonitor integrates with the following mods, providing additional control and information options when these mods are available. None of these mods are required - they simply provide additional IVA control or information options. Versions indicate the version of the mod that RPM was tested against.
 
-* Docking Port Alignment Indicator v6.2
-* Ferram Aerospace Research v0.15.5.2
-* MechJeb v2.5.5
-* Pilot Assistant v1.12.3
-* RealChute v1.3.2.4
+* Docking Port Alignment Indicator -v6.2-
+* Ferram Aerospace Research -v0.15.5.2-
+* MechJeb -v2.5.5-
+* Pilot Assistant -v1.12.3-
+* RealChute -v1.3.2.4-
 
 #### Fixes
 * KSP 1.1 compatibility.
@@ -35,7 +35,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * Fixed not-working "NO SIGNAL" bug in background camera pages, courtesy phroggster.
 
 #### New Features
-* MATH variables support POWER (x^y), ANGLEDELTA (difference between angles in degrees), and ATAN2 (arctan), courtesy DeputyLOL.
+* MATH variables support POWER (x^y), ANGLEDELTA (difference between angles in degrees), and ATAN2 (arctan), courtesy DeputyLOL.  Issue #465.
 
 #### Miscellany
 * ModuleManager updated to x.x.x
