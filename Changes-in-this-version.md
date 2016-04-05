@@ -19,13 +19,17 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 ### Upcoming Changes in RasterPropMonitor v0.25.0
 For KSP 1.1
 
-RasterPropMonitor integrates with the following mods, providing additional control and information options when these mods are available. None of these mods are required - they simply provide additional IVA control or information options. Versions indicate the version of the mod that RPM was tested against.
+RasterPropMonitor integrates with the following mods, providing additional control and information options when these mods are available. None of these mods are required - they simply provide additional IVA control or information options. Versions indicate the version of the mod that RPM was tested against.  ~~Strikethrough~~ indicates versions previously known to work which may not work now.
 
-* Docking Port Alignment Indicator -v6.2-
-* Ferram Aerospace Research -v0.15.5.2-
-* MechJeb -v2.5.5-
-* Pilot Assistant -v1.12.3-
-* RealChute -v1.3.2.4-
+* ~~Docking Port Alignment Indicator v6.2~~
+* ~~Ferram Aerospace Research v0.15.5.2~~
+* MechJeb v2.5.6 dev 572
+* ~~Pilot Assistant v1.12.3~~
+* RealChute v1.4x3
+
+#### Breaking Changes
+* RPM Assembly versioning now follows normal conventions, where the assembly version and assembly file version are linked.  This only affects mods that hard-link to the RPM code without using KSPFileAssembly (which is fixed a 0, 17).  If you're not a plugin writer, and you don't know what this means, you probably don't need to worry about it.
+* JSITransparentPod is now obsolete.  Support for it has been removed from RasterPropMonitor.  To replace it, JSIAdvTransparentPod, in its own DLL, is now included in the RPM distribution.  The new module has better performance, and it takes advantage of the stock cutaway functionality.  Issue #476.
 
 #### Fixes
 * KSP 1.1 compatibility.
@@ -38,6 +42,6 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * MATH variables support POWER (x^y), ANGLEDELTA (difference between angles in degrees), and ATAN2 (arctan), courtesy DeputyLOL.  Issue #465.
 
 #### Miscellany
-* ModuleManager updated to x.x.x
+* ModuleManager updated to 2.6.21
 
 For prior changes, see [[Changes in previous versions]].
