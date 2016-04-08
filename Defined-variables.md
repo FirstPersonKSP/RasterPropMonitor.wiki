@@ -105,11 +105,15 @@ In addition, the SAS mode is reported through the following variables:
 * **SASMODEMANEUVER**: Returns 1 is SAS is pointing towards the maneuver node, or 0 otherwise.
 
 ## Maneuver node
+Maneuver node values only report on the first maneuver node if more than one is plotted.
 
 * **MNODEEXISTS** -- Returns 1 if a maneuver node exists. -1 otherwise.
 * **MNODETIMESECS** -- time until/after the current maneuver node, in seconds. Is negative before the node and positive after.
 * **MNODEDV** -- Delta V remaining in the current maneuver node.
 * **MNODEBURNTIMESECS** -- A rough estimation of the expected time required to complete the burn, in seconds.
+* **MNODEDVPROGRADE**, **MNODEDVNORMAL**, **MNODEDVRADIAL** -- The decomposition of the maneuver node dV into the orbital reference frame, or 0 if no node is scheduled.
+* **MNODEPERIAPSIS**, **MNODEAPOAPSIS**, **MNODEINCLINATION**, **MNODEECCENTRICITY** -- The orbital parameters that will result after the maneuver node executes, or NaN if no node is scheduled.
+* **MNODETARGETCLOSESTAPPROACHTIME**, **MNODETARGETCLOSESTAPPROACHDISTANCE**, **MNODERELATIVEINCLINATION** -- The closest approach time and distance, and the relative inclination, with a target after the maneuver has executed, or NaN if no node is schedule or no target exists.
 
 ## Orbit parameters
 
