@@ -21,6 +21,7 @@ For KSP 1.1
 
 RasterPropMonitor integrates with the following mods, providing additional control and information options when these mods are available. None of these mods are required - they simply provide additional IVA control or information options. Versions indicate the version of the mod that RPM was tested against.  ~~Strikethrough~~ indicates versions previously known to work which may not work now.
 
+* Chatterer v0.9.8 (upcoming release)
 * ~~Docking Port Alignment Indicator v6.2~~
 * ~~Ferram Aerospace Research v0.15.5.2~~
 * MechJeb v2.5.6 dev 572
@@ -32,13 +33,15 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * JSITransparentPod is now obsolete.  Support for it has been removed from RasterPropMonitor.  To replace it, JSIAdvTransparentPod, in its own DLL, is now included in the RPM distribution.  The new module has better performance, and it takes advantage of the stock cutaway functionality.  Issue #476.
 
 #### Fixes
-* KSP 1.1 compatibility.
+* KSP 1.1 compatibility.  Issue #474.
 * Atmospheric density computations used for EASPEED and IASPEED have been updated to match FAR computations.  Issue #459.
 * Engine temperature variables (HOTTESTENGINE*) no longer ignore internal temperature (stupid copy-paste bug).  Issue #460.
 * Fixes for empty vessel descriptions to prevent null derefs courtesy phroggster.  Issue #466.
 * Fixed not-working "NO SIGNAL" bug in background camera pages, courtesy phroggster.
 
 #### New Features
+* RPM can now interact with Chatterer.  RPM now knows when the pod is talking to Capcom (or sending an SSTV) and when Capcom is talking to the pod.  Insta-chatter can be triggered by IVA button push.  Issue #292.
+* Many new variables related to MNODE (decomposition of the maneuver into the orbital basis components, post-maneuver orbital parameters, and post-maneuver target intercept parameters).  Issue #451.
 * MATH variables support POWER (x^y), ANGLEDELTA (difference between angles in degrees), and ATAN2 (arctan), courtesy DeputyLOL.  Issue #465.
 
 #### Miscellany
