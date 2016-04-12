@@ -72,30 +72,44 @@ Multiple switches with a `dummy` action can be assigned to a switch group.  A sw
 
 #### Transfer Actions
 
-A transfer action will transfer numeric data from a plugin to a persistent variable, or from the persistent variable to a plugin.  The action is created using the following configuration option in the JSIActionGroupSwitch module:
+A transfer action will transfer numeric data from a plugin to a persistent variable, or from the persistent variable to a plugin, or from a defined variable to a plugin.  The action is created using the following configuration option in the JSIActionGroupSwitch module:
 
-```
-TRANSFERACTION
-{
-	name = JSIMechJeb
-	getMethod = SpaceplaneGlideslope
-	perPodPersistenceName = LAUNCHALTITUDE
-}
-```
-or
-```
-TRANSFERACTION
-{
-	name = JSIMechJeb
-	setMethod = SetSpaceplaneGlideslope
-	perPodPersistenceName = LAUNCHALTITUDE
-}
-```
 
 * **name** -- The name of the plugin that the method resides within.
-* **setMethod**, **getMethod**, **getVariable** -- The name of the method that is used to set the variable in the plugin, or to get the current value of the variable from the plugin.  A 'set' method must take a double as its only parameter, while a 'get' method must return a double (and take no parameters).  Alternatively, you can use `getVariable` to transfer a value from another defined variable into the persistent variable.  Only one of these may be present in the TRANSFERACTION node.
+* **setMethod**, **getMethod**, **getVariable** -- The name of the method that is used to set the variable in the plugin, or to get the current value of the variable from the plugin.  A 'set' method must take a double as its only parameter, while a 'get' method must return a double (and take no parameters).  Alternatively, you can use `getVariable` to transfer a value from another defined variable into the persistent variable.  Usually only one of these may be present in the TRANSFERACTION node.
 * **perPodPersistenceName** -- The name of the persistent variable that holds the results of the get method, or is used to provide the parameter for the set method.
 * **stateVariable**, **stateMethod** -- Optional parameters that can be used to disable a switch so it does not transfer the value.  When the stateMethod returns false, or the stateVariable is less than 1 (zero or negative), the transfer is blocked.
+
+#### Examples
+```
+TRANSFERACTION
+{
+	name = JSIMechJeb
+	getMethod = GetLaunchAltitude
+	perPodPersistenceName = LAUNCHALTITUDE
+}
+```
+This action queries MechJeb for the current launch altitude, and it stores that result in PERSISTENT_LAUNCHALTITUDE.
+
+```
+TRANSFERACTION
+{
+	name = JSIMechJeb
+	setMethod = SetLaunchAltitude
+	perPodPersistenceName = LAUNCHALTITUDE
+}
+```
+This action sets the MechJeb launch altitude to the value in PERSISTENT_LAUNCHALTITUDE.
+
+```
+TRANSFERACTION
+{
+	name = JSIMechJeb
+	setMethod = CircularizeAtAltitude
+	getVariable = APOAPSIS
+}
+```
+This action takes the defined variable APOAPSIS and uses it to set MechJeb's CirularizeAtAltitude maneuver planner.
 
 ### JSINumericInput
 
