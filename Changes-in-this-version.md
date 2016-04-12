@@ -31,6 +31,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 #### Breaking Changes
 * RPM Assembly versioning now follows normal conventions, where the assembly version and assembly file version are linked.  This only affects mods that hard-link to the RPM code without using KSPFileAssembly (which is fixed a 0, 17).  If you're not a plugin writer, and you don't know what this means, you probably don't need to worry about it.
 * JSITransparentPod is now obsolete.  Support for it has been removed from RasterPropMonitor.  To replace it, JSIAdvTransparentPod, in its own DLL, is now included in the RPM distribution.  The new module has better performance, and it takes advantage of the stock cutaway functionality.  Issue #476.
+* Not really breaking, per se, but the way persistent variables are stored has changed.  Craft that are in-flight will find some/many controls have been reset.  I recommend recovering crewed vessels before installing.  Issue #482.
 
 #### Fixes
 * KSP 1.1 compatibility.  Issue #474.
@@ -41,10 +42,13 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 
 #### New Features
 * RPM can now interact with Chatterer.  RPM now knows when the pod is talking to Capcom (or sending an SSTV) and when Capcom is talking to the pod.  Insta-chatter can be triggered by IVA button push.  Issue #292.
+* SELECT variables can contain string literals, not just numbers and variable names.  Issue #422.
 * Many new variables related to MNODE (decomposition of the maneuver into the orbital basis components, post-maneuver orbital parameters, and post-maneuver target intercept parameters).  Issue #451.
+* The `transfer` function in JSIActionGroupSwitch can transfer directly from arbitrary defined and custom variables.  Issue #452.
 * MATH variables support POWER (x^y), ANGLEDELTA (difference between angles in degrees), and ATAN2 (arctan), courtesy DeputyLOL.  Issue #465.
 
 #### Miscellany
 * ModuleManager updated to 2.6.21
+* Debug log spamming has been disabled by default.  People requiring support will need to enable logging and reproduce the failure.  Issue #484.
 
 For prior changes, see [[Changes in previous versions]].
