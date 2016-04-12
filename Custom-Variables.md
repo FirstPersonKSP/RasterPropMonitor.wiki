@@ -116,13 +116,13 @@ RPM_SELECT_VARIABLE
 All fields in an RPM_SELECT_VARIABLE entry are mandatory.  VARIABLE_DEFINITION is optional, but it's pointless to use this variable without at least one such entry.  There are no practical limits to the number of VARIABLE_DEFINITION fields that can be used.
 
 * **name** -- The name of the select variable.  It is accessed in RPM by prefixing with 'SELECT_' (the above example would be 'SELECT_DISTANCE'.
-* **defaultValue** -- The value that is returned when no VARIABLE_DEFINITION fields are used.  It can be a [[defined variable]] or a number.
+* **defaultValue** -- The value that is returned when no VARIABLE_DEFINITION fields are used.  It can be one of [[defined variables]], a numeric literal (eg, '10'), or a string literal when prefixed by '$' (eg, '$My text', which will return 'My text').  Note that string literals strip leading and trailing whitespace.
 
 ####VARIABLE_DEFINITION
 The alternate values that will be returned.  The 'name' variable is evaluated.  If it falls within the 'range' specified, then 'value' will be used for this Select Variable.
 
 * **name** -- The name of the variable that will be evaluated.
 * **range** -- The range of values where `name` is considered in range.
-* **value** -- The variable or number that is returned if `name` is in range.
+* **value** -- The variable or number that is returned if `name` is in range.  This can be a defined variable, a numeric literal, or a string literal.
 
 In the example above, when SURFSPEED is between 0m/s and 350m/s (roughly below Mach 1), SELECT_DISTANCE returns RADARALTOCEAN.  Otherwise, SELECT_DISTANCE returns ALTITUDE.
