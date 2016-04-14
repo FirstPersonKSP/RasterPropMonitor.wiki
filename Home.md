@@ -12,7 +12,7 @@ With great power comes a long developer's manual. RPM contains tools for creatin
 * [[Configuring a monitor]] - including configuring the RasterPropMonitorComputer PartModule.
 * [[Writing page definition files]]
 * [[Defined variables]]
-  * [[Custom variables]] - CUSTOM_ compound Boolean operations, MAPPED_ mapping variables from one range to another, and MATH_ basic math operations on variables.
+  * [[Custom variables]] - CUSTOM_ compound Boolean operations; MAPPED_ mapping variables from one range to another; MATH_ math operations on variables; and SELECT_ returning a variable, number, or string based on tests done on other variables.
 * [[Writing plugins for RasterPropMonitor]]
 * Auxiliary modules:
   * [[Variable handlers]]
@@ -25,7 +25,7 @@ With great power comes a long developer's manual. RPM contains tools for creatin
     * [[JSICallbackAnimator]] - used to change colors or trigger animations on props in response to infrequently-changing variables.
     * [[JSINavBall]] - navball replacement with extra configuration options.
     * JSINumericInput - used to change a numeric value.
-    * JSIPropTextureShift
+    * JSIPropTextureShift - enables the use of a texture atlas for labeling parts of a prop.
     * JSIOdometer
     * JSISwitchableVariableLabel
     * JSIInternalFlagDecal
