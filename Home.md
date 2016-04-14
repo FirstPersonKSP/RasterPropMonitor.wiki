@@ -22,17 +22,18 @@ With great power comes a long developer's manual. RPM contains tools for creatin
     * JSISetInternalCameraFOV
   * [[Prop modules]]
     * JSIActionGroupSwitch - makes buttons and switches do something.
+    * [[JSICallbackAnimator]] - used to change colors or trigger animations on props in response to infrequently-changing variables.
     * [[JSINavBall]] - navball replacement with extra configuration options.
     * JSINumericInput - used to change a numeric value.
     * JSIPropTextureShift
-    * JSIVariableAnimator - used to change colors or move components of props in response to a variable changing.
     * JSIOdometer
-    * JSIVariableLabel
     * JSISwitchableVariableLabel
     * JSIInternalFlagDecal
     * JSIInternalEVAHatch
     * JSISelectivelyVisibleProp
     * JSIPropIDFinder
+    * [[JSIVariableAnimator]] - used to change colors or move components of props in response to a variable changing.
+    * [[JSIVariableLabel]] - displays text (including variables) using KSP's built-in text system instead of bitmap fonts.
   * [[Action handlers]]
     * [[JSIChatterer]]
     * [[JSIFAR]] (Ferram Aerospace Research)
