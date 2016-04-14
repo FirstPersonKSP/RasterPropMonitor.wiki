@@ -13,7 +13,7 @@ This module is appropriate to use when you need to display a variable somewhere,
 Configuration:
 
 * **fontSize** -- The size of the font. Defaults to 0.008 -- 1 means that the font character height occupies one space unit vertically, so by default you get fonts as large as a meter. Don't blame me, I'm just reaching into the guts of a stock feature here. :)
-* **labelText** -- The text to be printed and processed. Obeys the same rules as the text given directly in prop.cfg, i.e. **{** and **}** must be replaced with **<=** and **=>** respectively. Colortags (eg. [#RRGGBBAA]) are supported just like in the monitors, but all other types of tags aren't. 
+* **labelText** -- The text to be printed and processed. Obeys the same rules as the text given directly in prop.cfg, i.e. **{** and **}** must be replaced with **<=** and **=>** respectively. Colortags (eg. [#RRGGBBAA]) are supported just like in the monitors, but all other types of tags aren't. A quote (") can be used at the beginning of the text to allow it to prevent leading whitespace from being removed.  The quote character is removed before the string is displayed (if you want a quotation mark at the beginning of the text, use two in a row, eg "").
 * **negativeColor** -- An optional RGBA sequence (eg. '255, 255, 0, 255') used for coloring the text.  See color changing mode below.
 * **oneshot** -- A boolean, defaults to false. When it is true, label text will only be processed once on IVA creation and will no longer refresh -- useful for action button labels. A label that contains no variable processing syntax is automatically oneshot.
 * **refreshRate** -- How often the text will be recomputed.
