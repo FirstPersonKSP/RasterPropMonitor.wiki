@@ -154,7 +154,7 @@ A monitor in oneshot mode is completely identical to a regular monitor, but rend
 
 ### RasterPropMonitorComputer configuration.
 
-RasterPropMonitorComputer has the important job to compute things for all the modules of this package, as well as to store persistence data for InternalModules, which normally can't do it on their own. This is a **PartModule**. You want to add this module to the capsule that will be hosting the various InternalModules supplied by this package. They will still work if you don't, but anything that relies on RasterPropMonitorComputer to store persistent information will keep losing it and getting reset to default, and certain variables, in particular AGMEMO..AGMEM9 and STOREDSTRING_... will not work.
+This is a **PartModule**. You want to add this module to the capsule that will be hosting the various InternalModules supplied by this package. They will still work if you don't, but anything that relies on RasterPropMonitorComputer to store persistent information will keep losing it and getting reset to default, and certain variables, in particular vessel descriptions and STOREDSTRING_... will not work.
 
     MODULE
     {
@@ -163,6 +163,5 @@ RasterPropMonitorComputer has the important job to compute things for all the mo
 
 There are three optional parameters to configure:
 
-* **debugLogging** -- Defaults to 'true'. If this parameter is false, most of informational logging of what happens to RasterPropMonitor components is turned off for any parts anywhere that use them. Please do not publish configurations with this flag set to 'true', there's a difference between log spam *(endless repetitions of the same log message)* and extensive logging.
 * **storedStrings** -- A `|`-separated list of strings which will be accessible as variables named `STOREDSTRING_<number>`, to permit easily adding things like pod version numbers. Numbering starts with zero.
 * **triggeredEvents** -- A `|`-separated list of strings that name [[Triggered events]] that this computer instance will activate.
