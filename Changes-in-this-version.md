@@ -30,7 +30,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 
 #### Breaking Changes
 * RPM Assembly versioning now follows normal conventions, where the assembly version and assembly file version are linked.  This only affects mods that hard-link to the RPM code without using KSPFileAssembly (which is fixed a 0, 17).  If you're not a plugin writer, and you don't know what this means, you probably don't need to worry about it.
-* JSITransparentPod is now obsolete.  Support for it has been removed from RasterPropMonitor.  To replace it, JSIAdvTransparentPod, in its own DLL, is now included in the RPM distribution.  The new module has better performance, and it takes advantage of the stock cutaway functionality.  Issue #476.
+* JSITransparentPod is now obsolete (sorry for the short notice).  Support for it has been removed from RasterPropMonitor.  To replace it, JSIAdvTransparentPod, in its own DLL, is now included in the RPM distribution.  The new module takes advantage of the stock cutaway functionality.  Courtesy JPLRepo.  Issue #476.
 * Not really breaking, per se, but the way persistent variables are stored has changed.  Craft that are in-flight will find some/many controls have been reset.  I recommend recovering crewed vessels before installing.  Issue #482.
 
 #### Fixes
@@ -48,6 +48,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * The `transfer` function in JSIActionGroupSwitch can transfer directly from arbitrary defined and custom variables.  Issue #452.
 * MATH variables support POWER (x^y), ANGLEDELTA (difference between angles in degrees), and ATAN2 (arctan), courtesy DeputyLOL.  Issue #465.
 * JSIVariableLabel text coloring from a variable can now be controlled automatically, instead of having to use hash colors [#RRGGBBAA] to change the text.  This reduces the overhead on those labels when the only thing the formatting string does is change the text color.  Issue #486.
+* RasterPropMonitor now has a config file to control enabling extensive message logging.  It also contains an option to track variable query frequency.  Issue #488.
 
 #### Miscellany
 * ModuleManager updated to 2.6.21
