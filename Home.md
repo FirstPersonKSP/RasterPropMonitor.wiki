@@ -7,6 +7,7 @@
 With great power comes a long developer's manual. RPM contains tools for creating everything for your IVA except the kitchen sink. *(Only because I'm still thinking what useful purpose could a sink serve.)* None of the packages that use it make use of all of the features, and you do need to read this manual to see all of them.
 
 * [[Distribution notes]]
+* [[RasterPropMonitor Config]]
 * [[Making a prop for RasterPropMonitor]]
 * [[Setting up cameras]]
 * [[Configuring a monitor]] - including configuring the RasterPropMonitorComputer PartModule.
