@@ -44,9 +44,10 @@ With great power comes a long developer's manual. RPM contains tools for creatin
     * JSIParachute (including RealChute)
     * [[JSIPilotAssistant]]
   * [[Part modules]]
+    * [[JSIAdvTransparentPod]] - new pod transparency enhancing KSP 1.1 cutaway mode.
     * JSIExternalCameraSelector
     * JSIRadar
-    * JSITransparentPod
+    * JSITransparentPod (Obsolete and unsupported as of RPM v0.25.0)
   * [[Page handlers]]
     * RasterPropMonitorComputer
     * JSIFlightLog
