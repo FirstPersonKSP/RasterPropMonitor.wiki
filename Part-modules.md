@@ -55,7 +55,7 @@ This radar does not model real-world sensor behaviors (detecting larger targets 
 
 ### JSITransparentPod
 
-**Warning:** This module is still highly experimental.
+**Warning:** This module is obsolete as of RPM v0.25.0.  For transparent pods, please use [[JSIAdvTransparentPod]].
 
 This module will make your pod transparent, i.e. it will be possible to see what's going on inside while you're looking from the outside -- just like with the once-famous plugin by sfr, which has always been known to be temperamental. This module is a complete rewrite from the ground up to make the technique actually work reliably.
 
