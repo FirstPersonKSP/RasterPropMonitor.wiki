@@ -44,6 +44,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * RPM can now interact with Chatterer.  RPM now knows when the pod is talking to Capcom (or sending an SSTV) and when Capcom is talking to the pod.  Insta-chatter can be triggered by IVA button push.  Issue #292.
 * JSICallbackAnimator provides most of the functionality of JSIVariableAnimator, but instead of polling its variable, the RasterPropMonitor vessel processor notifies JSICallbackAnimator that the variable has changed, reducing the processing workload.  Issue #343.
 * SELECT variables can contain string literals, not just numbers and variable names.  Issue #422.
+* There is a new Mk1 Cockpit IVA courtesy DeputyLOL (still no Mk1 inline).  Issue #428.
 * Many new variables related to MNODE (decomposition of the maneuver into the orbital basis components, post-maneuver orbital parameters, and post-maneuver target intercept parameters).  Issue #451.
 * The `transfer` function in JSIActionGroupSwitch can transfer directly from arbitrary defined and custom variables.  Issue #452.
 * MATH variables support POWER (x^y), ANGLEDELTA (difference between angles in degrees), and ATAN2 (arctan), courtesy DeputyLOL.  Issue #465.
