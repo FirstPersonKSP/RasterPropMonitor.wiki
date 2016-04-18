@@ -24,9 +24,9 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * Chatterer v0.9.8 (upcoming release)
 * ~~Docking Port Alignment Indicator v6.2~~
 * ~~Ferram Aerospace Research v0.15.5.2~~
-* MechJeb v2.5.6 dev 572
+* MechJeb v2.5.6 dev 576
 * ~~Pilot Assistant v1.12.3~~
-* RealChute v1.4x3
+* RealChute v1.4x4
 
 #### Breaking Changes
 * RPM Assembly versioning now follows normal conventions, where the assembly version and assembly file version are linked.  This only affects mods that hard-link to the RPM code without using KSPFileAssembly (which is fixed a 0, 17).  If you're not a plugin writer, and you don't know what this means, you probably don't need to worry about it.
@@ -53,5 +53,6 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 #### Miscellany
 * ModuleManager updated to 2.6.21
 * Debug log spamming has been disabled by default.  People requiring support will need to enable logging and reproduce the failure.  Issue #484.
+* Multiple changes to reduce the amount of string duplication per-update with monitors.  Should help reduce garbage collection, maybe help with performance as well in glass cockpits.  Issue #487.
 
 For prior changes, see [[Changes in previous versions]].
