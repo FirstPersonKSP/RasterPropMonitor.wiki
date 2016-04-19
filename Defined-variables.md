@@ -297,6 +297,10 @@ That is, variables relating to the state of KSP itself.
 * **ISLOADED_**<*assembly name*> -- Returns 1 if a specific plugin is loaded and 0 otherwise, allowing you to enable or disable and switch around pages based on what functionality is available. The name is in upper case, i.e. MechJeb2.dll is seen as `ISLOADED_MECHJEB2`. A full list of assemblies loaded into memory and the variable names they will be recognized under is printed into the log during startup.
 * **RPMVERSION** -- A string containing the current version and build number of RasterPropMonitor.
 * **STOREDSTRING_**<*number*> -- Strings recovered from the MODULE definition block of RasterPropMonitorComputer, in order of appearance in the `storedStrings` configuration parameter, i.e. `STOREDSTRING_0`, `STOREDSTRING_1`, etc.
+* **TIMEWARPACTIVE** -- Returns 1 when any time warp is active, or 0 otherwise.
+* **TIMEWARPCURRENT** -- Returns the current time warp (1.0 if the craft is not currently warping).
+* **TIMEWARPNONPHYSICS** -- Returns 1 when on-rails time warp is active, or 0 otherwise.
+* **TIMEWARPPHYSICS** -- Returns 1 when physics time warp is active, or 0 otherwise.
 
 Per-pod persistent variables may be queried by prefixing the variable's name with `PERSISTENT_`.  Note that names are case-sensitive, so if the persistent variable has lower-case characters, you will need to use lower-case characters in the persistent variable.  **NOTE:** Unlike most variables, if a persistent variable doesn't exist, RPM will return -1 instead of the name of the string.
 
