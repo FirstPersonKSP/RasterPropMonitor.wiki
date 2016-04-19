@@ -6,14 +6,14 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * Chatterer v0.9.8
 * Docking Port Alignment Indicator v6.2.1 BETA
 * ~~Ferram Aerospace Research v0.15.5.2~~ (untested)
-* MechJeb v2.5.6 dev 576
+* MechJeb v2.5.7
 * ~~Pilot Assistant v1.12.3~~ (untested)
 * RealChute v1.4x4
 
 #### Breaking Changes
 * RPM Assembly versioning now follows normal conventions, where the assembly version and assembly file version are linked.  This only affects mods that hard-link to the RPM code without using KSPFileAssembly (which is fixed a 0, 17).  If you're not a plugin writer, and you don't know what this means, you probably don't need to worry about it.
 * JSITransparentPod is now obsolete (sorry for the short notice).  Support for it has been removed from RasterPropMonitor.  To replace it, JSIAdvTransparentPod, in its own DLL, is now included in the RPM distribution.  The new module takes advantage of the stock cutaway functionality.  Courtesy JPLRepo.  Issue #476.
-* Not really breaking, per se, but the way persistent variables are stored has changed.  Craft that are in-flight will find some/many controls have been reset.  I recommend recovering crewed vessels before installing.  Issue #482.
+* Not really breaking, _per se_, but the way persistent variables are stored has changed.  Craft that are in-flight will find some/many controls have been reset.  I recommend recovering crewed vessels before installing if updating a save from KSP 1.0.5 or earlier.  Issue #482.
 
 #### Fixes
 * KSP 1.1 compatibility.  Issue #474.
@@ -23,20 +23,20 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * Fixed not-working "NO SIGNAL" bug in background camera pages, courtesy phroggster.
 
 #### New Features
-* RPM can now interact with Chatterer.  RPM now knows when the pod is talking to Capcom (or sending an SSTV) and when Capcom is talking to the pod.  Insta-chatter can be triggered by IVA button push.  Issue #292.
+* RPM can now interact with Chatterer.  RPM knows when the pod is talking to Capcom (or sending an SSTV) and when Capcom is talking to the pod.  Insta-chatter can be triggered by IVA button push.  Issue #292.
 * JSICallbackAnimator provides most of the functionality of JSIVariableAnimator, but instead of polling its variable, the RasterPropMonitor vessel processor notifies JSICallbackAnimator that the variable has changed, reducing the processing workload.  Issue #343.
-* SELECT variables can contain string literals, not just numbers and variable names.  Issue #422.
-* There is a new Mk1 Cockpit IVA courtesy DeputyLOL (still no Mk1 inline).  Issue #428.
+* SELECT variables can contain string literals, not just numbers and defined variables.  Issue #422.
+* There is a new Mk1 Cockpit IVA courtesy DeputyLOL (note: the Mk1 _inline_ cockpit has not been updated).  Issue #428.
 * Many new variables related to MNODE (decomposition of the maneuver into the orbital basis components, post-maneuver orbital parameters, and post-maneuver target intercept parameters).  Issue #451.
 * The `transfer` function in JSIActionGroupSwitch can transfer directly from arbitrary defined and custom variables.  Issue #452.
 * MATH variables support POWER (x^y), ANGLEDELTA (difference between angles in degrees), and ATAN2 (arctan), courtesy DeputyLOL.  Issue #465.
-* JSIVariableLabel text coloring from a variable can now be controlled automatically, instead of having to use hash colors [#RRGGBBAA] to change the text.  This reduces the overhead on those labels when the only thing the formatting string does is change the text color.  Issue #486.
-* RasterPropMonitor now has a config file to control enabling extensive message logging.  It also contains an option to track variable query frequency.  Issue #488.
-* New TIMEWARP meta-variables can tell you when the craft is warping, and what the current warp rate is.  Issue #498.
+* JSIVariableLabel text coloring from a variable can now be controlled automatically, instead of having to use hash colors [#RRGGBBAA] in the formatter string to change the text.  This reduces the overhead on those labels when the only thing the formatting string is used for is to change the text color.  Issue #486.
+* RasterPropMonitor now has a config file to control enabling extensive message logging.  It also contains an option to track variable query frequency (profiling / workload data).  Issue #488.
+* New TIMEWARP meta-variables tell you when the craft is warping, and what the current warp rate is.  Issue #498.
 
 #### Miscellany
 * ModuleManager updated to 2.6.22
-* Debug log spamming has been disabled by default.  People requiring support will need to enable logging and reproduce the failure.  Issue #484.
+* Debug log spamming has been disabled by default.  People requiring support will need to enable RPM logging before submitting logs.  Issue #484.
 * Multiple changes to reduce the amount of string duplication per-update with monitors.  Should help reduce garbage collection, maybe help with performance as well in glass cockpits.  Issue #487.
 
 ### Upcoming Changes in RasterPropMonitor v0.25.1
