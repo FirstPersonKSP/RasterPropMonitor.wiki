@@ -50,6 +50,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * MATH variables support POWER (x^y), ANGLEDELTA (difference between angles in degrees), and ATAN2 (arctan), courtesy DeputyLOL.  Issue #465.
 * JSIVariableLabel text coloring from a variable can now be controlled automatically, instead of having to use hash colors [#RRGGBBAA] to change the text.  This reduces the overhead on those labels when the only thing the formatting string does is change the text color.  Issue #486.
 * RasterPropMonitor now has a config file to control enabling extensive message logging.  It also contains an option to track variable query frequency.  Issue #488.
+* New TIMEWARP meta-variables can tell you when the craft is warping, and what the current warp rate is.  Issue #498.
 
 #### Miscellany
 * ModuleManager updated to 2.6.21
