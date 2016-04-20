@@ -5,7 +5,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 
 * Chatterer v0.9.8
 * Docking Port Alignment Indicator v6.2.1 BETA
-* ~~Ferram Aerospace Research v0.15.5.2~~ (untested)
+* Ferram Aerospace Research v0.15.6
 * ~~Kerbal Alarm Clock~~
 * MechJeb v2.5.7
 * ~~Pilot Assistant v1.12.3~~ (untested)
