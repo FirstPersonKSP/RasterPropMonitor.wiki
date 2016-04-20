@@ -9,7 +9,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * ~~Kerbal Alarm Clock~~
 * MechJeb v2.5.7
 * ~~Pilot Assistant v1.12.3~~ (untested)
-* RealChute v1.4x4
+* RealChute v1.4
 
 #### Breaking Changes
 * RPM Assembly versioning now follows normal conventions, where the assembly version and assembly file version are linked.  This only affects mods that hard-link to the RPM code without using KSPFileAssembly (which is fixed a 0, 17).  If you're not a plugin writer, and you don't know what this means, you probably don't need to worry about it.
