@@ -41,7 +41,21 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * Multiple changes to reduce the amount of string duplication per-update with monitors.  Should help reduce garbage collection, maybe help with performance as well in glass cockpits.  Issue #487.
 
 ### Upcoming Changes in RasterPropMonitor v0.25.1
+For KSP 1.1
 
-*None yet.
+RasterPropMonitor integrates with the following mods, providing additional control and information options when these mods are available. None of these mods are required - they simply provide additional IVA control or information options. Versions indicate the version of the mod that RPM was tested against.  ~~Strikethrough~~ indicates versions previously known to work which may not work now.
+
+* Chatterer v0.9.8
+* Docking Port Alignment Indicator v6.2.1 BETA
+* Ferram Aerospace Research v0.15.6
+* ~~Kerbal Alarm Clock~~
+* MechJeb v2.5.7
+* ~~Pilot Assistant v1.12.3~~ (untested)
+* RealChute v1.4
+
+#### Fixes
+* Misaligned text on some monitor pages has been fixed (faulty end-of-line processing).
+* Resource queries on resources that are not present no longer lead to exceptions.  Issue #494.
+* StringProcessor.FormatString wraps all formatting steps in try blocks to prevent unhandled exceptions.  Issue #501.
 
 For prior changes, see [[Changes in previous versions]].
