@@ -57,5 +57,9 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * Misaligned text on some monitor pages has been fixed (faulty end-of-line processing).
 * Resource queries on resources that are not present no longer lead to exceptions.  Issue #494.
 * StringProcessor.FormatString wraps all formatting steps in try blocks to prevent unhandled exceptions.  Issue #501.
+* Changed shader configuration to fix the Pink Blocks bug with some OpenGL renderers.  Issue #503.
+
+#### New Feature
+* External cameras now have a near plane distance of ~37cm, instead of 400cm, allowing nearby objects to obscure their view.  Issue #505.
 
 For prior changes, see [[Changes in previous versions]].
