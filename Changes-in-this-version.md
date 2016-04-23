@@ -32,6 +32,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * Pilot Assistant v1.12.5
 * RealChute v1.4
 
-* No changes yet
+#### Fixes
+* NRE / missing formatting for custom RPM formats in JSIVariableLabel.  Issue #506.
 
 For prior changes, see [[Changes in previous versions]].
