@@ -26,7 +26,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 
 * Chatterer v0.9.8
 * Docking Port Alignment Indicator v6.2.1 BETA
-* Ferram Aerospace Research v0.15.6
+* Ferram Aerospace Research v0.15.6.1
 * ~~Kerbal Alarm Clock~~
 * MechJeb v2.5.7
 * Pilot Assistant v1.12.5
@@ -34,5 +34,6 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 
 #### Fixes
 * NRE / missing formatting for custom RPM formats in JSIVariableLabel.  Issue #506.
+* Mk2 Inline IVA disabled, since the stock IVA was updated.  If anyone wants to update the RPM IVA, feel free.  Pull request #512.
 
 For prior changes, see [[Changes in previous versions]].
