@@ -135,6 +135,9 @@ The following methods are available to transfer values into a PERISTENT_ variabl
 
 * **GetDeltaV**, **GetStageDeltaV** -- Returns the remaining dV and current stage dV.  Used internally for DELTAV and STAGEDELTAV.
 * **GetForceRollAngle** -- Returns the current value of the Force Roll Smart ASS setting.
+* **GetLandingAltitude** -- Returns the height above sea level / datum for the estimated point of landing.
+* **GetLandingError** -- Returns the estimated error between a selected landing point and the estimated point of landing.
+* **GetLandingLatitude**, **GetLandingLongitude** -- Reports the estimated lat/lon of the point of landing. Valid only when Landing Prediction is enabled.
 * **GetLandingTime** -- Reports the seconds until landing.  Valid only when Landing Prediction is enabled.
 * **GetLaunchAltitude** -- Returns the Ascent Autopilot target orbit altitude.
 * **GetLaunchInclination** -- Get the currently stored inclination for the ascent autopilot.
