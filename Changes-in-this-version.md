@@ -20,8 +20,8 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 #### New Feature
 * External cameras now have a near plane distance of ~37cm, instead of 400cm, allowing nearby objects to obscure their view.  Issue #505.
 
-### Upcoming Changes in RasterPropMonitor v0.25.2
-For KSP 1.1 - RPM Build #xxxxx
+### Upcoming Changes in RasterPropMonitor v0.26.0
+For KSP 1.1.1 - RPM Build #xxxxx
 
 RasterPropMonitor integrates with the following mods, providing additional control and information options when these mods are available. None of these mods are required - they simply provide additional IVA control or information options. Versions indicate the version of the mod that RPM was tested against.  ~~Strikethrough~~ indicates versions previously known to work which may not work now.
 
