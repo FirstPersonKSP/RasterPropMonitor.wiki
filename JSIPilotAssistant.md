@@ -8,6 +8,9 @@ There are three controllers in Pilot Assistant - a vertical control, a heading/h
 * **GetHorzMode** -- Returns the horizontal pilot mode: `0` for 'hold bank', `1` for 'hold direction' (hold a great circle route), `2` for 'hold heading' (keep the same compass heading).
 * **GetThrottleMode** -- Returns the throttle control mode: `0` for 'direct' (set the throttle percentage), `1` for 'hold acceleration', and `2` for 'hold ground speed'.
 * **GetVertSetting**, **GetHorzSetting**, **GetThrottleSetting** -- Returns the set point for the current mode.  Note that you can only fetch the setting for the active mode, so you need to cross reference this value with the results of the Get*Mode method.
+* **GetSpeedRef**, **ChangeSpeedRef** -- Used to get/set the speed reference used in the autopilot.  `0` for 'true speed', `1` for 'indicated speed', `2` for 'effective speed', and `3` for 'Mach number'.
+* **GetSpeedUnits**, **ChangeSpeedUnits** -- Used to get/set the units used for speeds in Pilot Assistant.  `0` for m/sec, `1` for km/h, `2` for mph, `3` for knots, and `4` for mach.
+* **GetPauseState**, **SetPauseState** -- Used to control whether Pilot Assistant is paused.
 
 ###Mode selectors
 
