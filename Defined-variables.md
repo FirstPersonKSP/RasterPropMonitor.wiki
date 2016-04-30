@@ -261,6 +261,7 @@ There are two sets of these, for the body currently being orbited (ORBITBODY) an
 * **ORBITBODYATMOSPHERE** -- 1 if the body has an atmosphere, -1 otherwise.
 * **ORBITBODYOXYGEN** -- 1 if that atmosphere contains oxygen, -1 otherwise.
 * **ORBITBODYSCALEHEIGHT** -- Atmosphere scale height in kilometers.
+* **ORBITBODYSURFACETEMP**, **ORBITBODYSURFACETEMPKELVIN** -- Temperature of the surface of the body in Celsius / Kelvin.
 * **ORBITBODYRADIUS** -- Radius in meters.
 * **ORBITBODYMASS** -- Mass in kilograms.
 * **ORBITBODYROTATIONPERIOD** -- Rotational period in seconds.
@@ -271,7 +272,7 @@ There are two sets of these, for the body currently being orbited (ORBITBODY) an
 * **ORBITBODYESCAPEVEL** -- Escape velocity.
 * **ORBITBODYAREA** -- Surface area.
 * **ORBITBODYSYNCORBITALTITUDE**, **ORBITBODYSYNCORBITVELOCITY**, **ORBITBODYSYNCORBITCIRCUMFERENCE** -- Parameters of the synchronous orbit around your current body, assuming one fits within it's sphere of influence. If it doesn't, the ALTITUDE will be equal to double.NaN, i.e. print as "NaN".
-* **TARGETBODYATMOSPHERE**, **TARGETBODYOXYGEN**, **TARGETBODYSCALEHEIGHT**, **TARGETBODYRADIUS**, **TARGETBODYMASS**, **TARGETBODYROTATIONPERIOD**, **TARGETBODYSOI**, **TARGETBODYGEEASL**, **TARGETBODYGM**, **TARGETBODYATMOSPHERETOP**, **TARGETBODYESCAPEVEL**, **TARGETBODYAREA**, **TARGETBODYSYNCORBITALTITUDE**, **TARGETBODYSYNCORBITVELOCITY**, **TARGETBODYSYNCORBITCIRCUMFERENCE** -- Equivalents of the above for the targeted celestial body, always return -1 if the target is not a celestial body of if there's no target.
+* **TARGETBODYATMOSPHERE**, **TARGETBODYOXYGEN**, **TARGETBODYSCALEHEIGHT**, **TARGETBODYSURFACETEMP**, **TARGETBODYSURFACETEMPKELVIN**, **TARGETBODYRADIUS**, **TARGETBODYMASS**, **TARGETBODYROTATIONPERIOD**, **TARGETBODYSOI**, **TARGETBODYGEEASL**, **TARGETBODYGM**, **TARGETBODYATMOSPHERETOP**, **TARGETBODYESCAPEVEL**, **TARGETBODYAREA**, **TARGETBODYSYNCORBITALTITUDE**, **TARGETBODYSYNCORBITVELOCITY**, **TARGETBODYSYNCORBITCIRCUMFERENCE** -- Equivalents of the above for the targeted celestial body, always return -1 if the target is not a celestial body of if there's no target.
 
 ## Protractor
 
@@ -318,7 +319,8 @@ Two pseudo-variables exist.  They were originally added for use with math variab
 * **AGSTATE0**..**AGSTATE9** -- Ten Action Group state variables return 1 if the specified action group is 'on' and 0 if it's 'off'. *(They actually are 'on' and 'off' even though they often aren't used that way.)*
 * **BIOMENAME** -- The name of the biome the ship is currently in as per science experiment description -- exactly the way MechJeb returns it, because that is where the method originally comes from.
 * **BIOMEID** -- The same, but reduced to the name of the biome itself, without distinguishing between altitudes and other conditions.
-* **EXTERNALTEMPERATURE**, **EXTERNALTEMPERATUREKELVIN** -- The temperature outside of the craft, again in Celsius and Kelvin.
+* **EXTERNALTEMPERATURE**, **EXTERNALTEMPERATUREKELVIN** -- The temperature outside of the craft, again in Celsius and Kelvin.  This temperature includes thermal heating effects from high speed.
+* **AMBIENTTEMPERATURE**, **AMBIENTTEMPERATUREKELVIN** -- The temperature outside of the craft, again in Celsius and Kelvin.  This value is not affected by atmospheric heating from high speeds.
 * **FLIGHTUIMODE** -- Returns 1 if the UI is in the Docking mode, -1 if it's in the Staging mode, 0 if it's in the Orbital mode, i.e. in the map view.
 * **GEAR**, **BRAKES**, **SAS**, **LIGHTS**, **RCS** -- Status of the said systems returned as 1 if they are turned on and 0 if they are turned off. To format it in a smooth fashion, use a variation on `{0:on;;OFF}` format string.
 * **ISDOCKINGPORTREFERENCE** -- Returns 1 if the current reference transform ('control from here') part is a docking port, 0 otherwise. It cannot normally be 1 unless the user changes it with JSITargetMenu page handler.
@@ -329,6 +331,7 @@ Two pseudo-variables exist.  They were originally added for use with math variab
 * **PODTEMPERATURE**, **PODTEMPERATUREKELVIN** -- The temperature of the interior of the pod in Celsius and Kelvin, respectively.
 * **PODMAXTEMPERATURE**, **PODMAXTEMPERATUREKELVIN** -- The maximum temperature of the pod in Celsius and Kelvin.
 * **PODSKINTEMPERATURE**, **PODSKINTEMPERATUREKELVIN** -- the temperature of the exterior of the pod in Celsius and Kelvin, respectively.
+* **PODMAXSKINTEMPERATURE**, **PODMAXSKINTEMPERATUREKELVIN** -- the maximum temperature of the exterior of the pod in Celsius and Kelvin, respectively.
 * **PRECISIONCONTROL** -- Returns 1 if the control inputs are currently in precision mode; 0 otherwise.
 * **PODNETFLUX** -- The net flux affecting the pod.  If this value is negative, the pod is cooling; if it's positive, the pod is warming.
 * **HEATSHIELDTEMPERATURE**, **HEATSHIELDTEMPERATUREKELVIN** -- The current temperature of the hottest heat shield on the craft in Celsius and Kelvin.
