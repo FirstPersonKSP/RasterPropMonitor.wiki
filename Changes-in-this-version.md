@@ -21,7 +21,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * External cameras now have a near plane distance of ~37cm, instead of 400cm, allowing nearby objects to obscure their view.  Issue #505.
 
 ### Upcoming Changes in RasterPropMonitor v0.26.0
-For KSP 1.1.1 - RPM Build #xxxxx
+For KSP 1.1.2 - RPM Build #xxxxx
 
 RasterPropMonitor integrates with the following mods, providing additional control and information options when these mods are available. None of these mods are required - they simply provide additional IVA control or information options. Versions indicate the version of the mod that RPM was tested against.  ~~Strikethrough~~ indicates versions previously known to work which may not work now.
 
@@ -39,5 +39,13 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 #### Fixes
 * NRE / missing formatting for custom RPM formats in JSIVariableLabel.  Issue #506.
 * Mk2 Inline IVA disabled, since the stock IVA was updated.  If anyone wants to update the RPM IVA, feel free.  Pull request #512.
+* Updated to ModuleManager 2.6.23.
+
+#### New Features
+* RPM can now set and get the speed units and reference speeds for Pilot Assistant, as well as toggle pausing PA.  Issue #449.
+* `PODMAXSKINTEMPERATURE` and `PODMAXSKINTEMPERATUREKELVIN` report the max skin temperature of the pod in Celsius and Kelvin, respectively.  Issue #518.
+* `AMBIENTTEMPERATURE` and `AMBIENTTEMPERATUREKELVIN` report the ambient temperature of the air outside the craft (ignoring any heating effects). Issue #518.
+* `ORBITBODYSURFACETEMP` and `ORBITBODYSURFACETEMPKELVIN` provide the sea-level (or datum) temperature of the body being orbited. Issue #518.
+* `TARGETBODYSURFACETEMP` and `TARGETBODYSURFACETEMPKELVIN` do the same thing for a targeted world. Issue #518.
 
 For prior changes, see [[Changes in previous versions]].
