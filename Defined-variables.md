@@ -82,6 +82,7 @@ None of these parameters know anything about vectors and orientations, mind.
 * **HOVERPOINTEXISTS** -- Returns 1 if it is possible to hover by negating gravity acceleration, i.e. if it required less than a full throttle, and -1 if a full throttle will not be sufficient.
 * **DELTAV** -- The full delta V of the vessel. *BEWARE*: There is no proper staging simulation in this calculation, so the returned value is very probably nonsense.
 * **DELTAVSTAGE** -- The delta V of the current stage. *BEWARE*: There is no proper staging simulation in this calculation -- it relies on what KSP says about which resources are available in the current stage, and that is often a lie, so the returned value is very probably nonsense.
+* **CURRENTENGINEFUELFLOW**, **MAXENGINEFUELFLOW** -- The current fuel consumption rate and the maximum fuel consumption rate for all active engines, in grams/second.  These values are derived directly from the engine stats (Isp and thrust).
 
 ## State of control inputs
 
