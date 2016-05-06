@@ -62,7 +62,7 @@ With great power comes a long developer's manual. RPM contains tools for creatin
     * JSIOrbitDisplay
     * JSIPrimaryFlightDisplay
     * JSISCANsatRPM (legacy)
-    * JSISteerableCamera
+    * [[JSISteerableCamera]] - Camera views that can have smooth zoom and pan effects, plus shader effects applied to the camera view.
     * JSIVariableGraph
   * [[Triggered Events]]
 * [[Making an IVA that works both with and without RasterPropMonitor]]
