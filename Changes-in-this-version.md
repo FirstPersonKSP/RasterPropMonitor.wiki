@@ -27,6 +27,9 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * `TARGETBODYSURFACETEMP` and `TARGETBODYSURFACETEMPKELVIN` do the same thing for a targeted world. Issue #518.
 * `TARGETISPOSITION` returns 1 when the current target is a position target, -1 if there is no target, or 0 if there is a target, but it is not a position target.  Issue #520.
 
+#### Known Issues
+* Running KSP in Windows with -force-glcore causes RPM shaders to fail to load, resulting in pink blocks instead of text (along with other visual artifacts).  Issue #521.
+
 ### Upcoming Changes in RasterPropMonitor v0.26.1
 For KSP 1.1.2 - RPM Build #xxxxx
 
@@ -44,5 +47,8 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * JSISteerableCamera now supports post-processing effect shaders with configurable parameters.  Current effects include grayscale (aka black-and-white), greenscale (aka night vision), a blur effect, and a noise effect (to simulate static in an analog television signal).  Additional effects are planned.  Issue #285.
 * RasterPropMonitor now uses an AssetBundle to contain all of the shaders used by the mod, which brings RPM into compliance with Unity 5.  Issue #477.
 * Variables `CURRENTENGINEFUELFLOW` and `MAXENGINEFUELFLOW` report the fuel flow rate for all active engines in grams/second.  Issue #522.
+
+#### Known Issues
+* Running KSP in Windows with -force-glcore causes RPM shaders to fail to load, resulting in pink blocks instead of text (along with other visual artifacts).  Issue #521.
 
 For prior changes, see [[Changes in previous versions]].
