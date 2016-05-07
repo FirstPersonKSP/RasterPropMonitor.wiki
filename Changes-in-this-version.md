@@ -45,6 +45,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 
 #### New Features
 * JSISteerableCamera now supports post-processing effect shaders with configurable parameters.  Current effects include grayscale (aka black-and-white), greenscale (aka night vision), a blur effect, and a noise effect (to simulate static in an analog television signal).  Additional effects are planned.  Issue #285.
+* The JSIHeadsUpDisplay ladder can now be shifted from the center of the window by using the config field `horizonOffset`.  Issue #418.
 * RasterPropMonitor now uses an AssetBundle to contain all of the shaders used by the mod, which brings RPM into compliance with Unity 5.  Issue #477.
 * Variables `CURRENTENGINEFUELFLOW` and `MAXENGINEFUELFLOW` report the fuel flow rate for all active engines in grams/second.  Issue #522.
 
