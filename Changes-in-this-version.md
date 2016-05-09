@@ -48,6 +48,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * The JSIHeadsUpDisplay ladder can now be shifted from the center of the window by using the config field `horizonOffset`.  Issue #418.
 * RasterPropMonitor now uses an AssetBundle to contain all of the shaders used by the mod, which brings RPM into compliance with Unity 5.  Issue #477.
 * Variables `CURRENTENGINEFUELFLOW` and `MAXENGINEFUELFLOW` report the fuel flow rate for all active engines in grams/second.  Issue #522.
+* `RANDOMNORMAL` returns a random number that approximates a normal distribution with a mean of 0 and a stddev of 1.
 
 #### Known Issues
 * Running KSP in Windows with -force-glcore causes RPM shaders to fail to load, resulting in pink blocks instead of text (along with other visual artifacts).  Issue #521.
