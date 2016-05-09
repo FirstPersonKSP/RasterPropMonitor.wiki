@@ -342,6 +342,7 @@ Two pseudo-variables exist.  They were originally added for use with math variab
 * **HOTTESTPARTNAME** -- The name of the hottest part.
 * **HOTTESTENGINETEMP**, **HOTTESTENGINEMAXTEMP**, **HOTTESTENGINETEMPRATIO** -- The same as HOTTESTPART* above, but only looking at engines (parts with ModuleEngines or ModuleEnginesFX).
 * **RANDOM** -- A random number between 0 and 1. Useless on itself but may be interesting when used as an input to JSIVariableAnimator.
+* **RANDOMNORMAL** -- A Box-Muller approximation of a normal distribution with a mean 0 and stddev 1.
 * **SCIENCECOUNT** -- Number of experiments stored in the vessel.
 * **SCIENCEDATA** -- Amount of science data in Mits stored in the entire vessel.
 * **SITUATION** -- Current vessel situation, i.e "flying", "orbiting", etc. A predefined string.
