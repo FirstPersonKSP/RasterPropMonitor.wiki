@@ -32,6 +32,7 @@ With great power comes a long developer's manual. RPM contains tools for creatin
     * JSISwitchableVariableLabel
     * JSIInternalFlagDecal
     * JSIInternalEVAHatch
+    * [[JSILabel]] - displays text using a Unity TextMesh, which provides more configuration options than the older JSIVariableLabel.
     * JSISelectivelyVisibleProp
     * JSIPropIDFinder
     * [[JSIVariableAnimator]] - used to change colors or move components of props in response to a variable changing.
