@@ -4,7 +4,7 @@ This module displays a variable and/or text using KSP's built-in text rendering 
 
 ### When to Use It
 
-Use this module to display simple text, such as labels on controls.  It's useful in places where a little bit of configurable text is needed, but going through all of the effort of a full RasterPropMonitor is not justifiable (eg, adding a label to a switch).  There are limitations to JSIVariableLabel: first, the only font available is Arial.  Second, there is no way to change the justification or placement of the text - it is always left-justified, and anchored so the text is to the right of the named transform.
+Use this module to display simple text, such as labels on controls.  It's useful in places where a little bit of configurable text is needed, but going through all of the effort of a full RasterPropMonitor is not justifiable (eg, adding a label to a switch).  There are limitations to JSIVariableLabel: first, the only font available is Arial.  Second, there is no way to change the justification or placement of the text - it is always left-justified, and anchored so the text is to the right of the named transform.  For different font options and text placement options, look at [[JSILabel]].
 
 ### How to Use It
 
