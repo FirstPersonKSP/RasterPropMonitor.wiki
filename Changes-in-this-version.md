@@ -29,6 +29,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 
 #### Known Issues
 * Running KSP in Windows with -force-glcore causes RPM shaders to fail to load, resulting in pink blocks instead of text (along with other visual artifacts).  Issue #521.
+* Undocking behaves badly (controls 'forget' what setting they were on, etc).
 
 ### Upcoming Changes in RasterPropMonitor v0.26.1
 For KSP 1.1.2 - RPM Build #xxxxx
@@ -52,5 +53,6 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 
 #### Known Issues
 * Running KSP in Windows with -force-glcore causes RPM shaders to fail to load, resulting in pink blocks instead of text (along with other visual artifacts).  Issue #521.
+* Undocking behaves badly (controls 'forget' what setting they were on, etc).
 
 For prior changes, see [[Changes in previous versions]].
