@@ -22,8 +22,9 @@ Configuration:
 * **oneshot** -- A boolean, defaults to false. When it is true, label text will only be processed once on IVA creation and will no longer refresh -- useful for action button labels. A label that contains no variable processing syntax is automatically oneshot.
 * **refreshRate** -- How often the text will be recomputed.
 * **transformName** -- The name of the transform the text will be attached to. The transform needs to be a Unity collider oriented Z- away from the surface the text is to be visible on and X+ to the right.
+* **transformOffset** -- the optional X and Y displacement of the transform `transformName`.  This can be used for props that were not specifically set up to use JSILabel to move the anchor to a better location (such as centering text).
 * **variableName** -- An optional name of one of the [[defined variables]].  This variable is evaluated for color changing mode (see below).
-* **zeroColor** -- An optional RGBA sequence (eg. '255, 255, 0, 255') used for coloring the text.  See color changing mode below.
+* **zeroColor** -- An optional RGBA sequence (eg. '255, 255, 0, 255') used for coloring the text.  When used by itself, it sets the color of the text.  See color changing mode below.
 
 #### Color Change Mode
 
