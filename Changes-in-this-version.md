@@ -37,7 +37,7 @@ For KSP 1.1.2 - RPM Build #xxxxx
 RasterPropMonitor integrates with the following mods, providing additional control and information options when these mods are available. None of these mods are required - they simply provide additional IVA control or information options. Versions indicate the version of the mod that RPM was tested against.  ~~Strikethrough~~ indicates versions previously known to work which may not work now.
 
 * Chatterer v0.9.8
-* Docking Port Alignment Indicator v6.3
+* Docking Port Alignment Indicator v6.4
 * Ferram Aerospace Research v0.15.6.1
 * Kerbal Alarm Clock v3.6.1
 * MechJeb v2.5.7
@@ -49,6 +49,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * The JSIHeadsUpDisplay ladder can now be shifted from the center of the window by using the config field `horizonOffset`.  Issue #418.
 * RasterPropMonitor now uses an AssetBundle to contain all of the shaders used by the mod, which brings RPM into compliance with Unity 5.  Issue #477.
 * Variables `CURRENTENGINEFUELFLOW` and `MAXENGINEFUELFLOW` report the fuel flow rate for all active engines in grams/second.  Issue #522.
+* JSIVariableAnimator can apply a modulo operator to animations.  This is principally valuable for props that have an animated sweep hand that rotates more than once, such as the hands of altimeters.  Using this operator allows the hands to return to zero immediately, instead of having to "unwind" several laps.  Issue #526.
 * `RANDOMNORMAL` returns a random number that approximates a normal distribution with a mean of 0 and a stddev of 1.
 
 #### Known Issues
