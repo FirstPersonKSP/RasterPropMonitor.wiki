@@ -61,6 +61,30 @@ The color shift mode will interpolate or switch between two color properties of 
 * **controlledTransform** -- Name of the transform that will be rotated.
 * **localRotationStart**,**localRotationEnd** -- `<x>,<y>,<z>` Rotations, in degrees, that will correspond to the beginning and end of the scale respectively. Notice that the initial rotation of the transform is remembered, these values are relative to whatever the initial rotation was.
 * **longPath** -- If the angle between your rotations is less than 180 degrees, rotation will go along the shortest path. Sometimes, this isn't what you want. In that case, you can `longPath = yes`, which will use a somewhat worse algorithm which will nevertheless correctly interpolate along the longer path.
+* **modulo** -- A numeric value that can be used to allow for sweep hands that make multiple laps, such as altimeter hands.  This mode is explained more in the following text.
+
+Some props include a component that goes around the face of a dial, such as the hands of an altimeter.  Historically, those parts were configured with something like this (including only relevant parameters):
+
+```
+scale = 0,100000
+variableName = SELECT_ALTITUDE
+localRotationStart = 0,0,0
+localRotationEnd = 0,36000,0
+longPath = yes
+```
+
+In this configuration, the altimeter hand goes around the face of the dial 100 times between the 0 and 100000 meter altitude (it is the "100 meters" altimeter hand).  This is okay if the altimeter always reports altitude between those two values, but if the variable SELECT_ALTITUDE sets altitude to 0 if the craft leaves the atmosphere, then this animation will cause the "100 meters" hand to spin multiple times as it "unwinds" back to 0, which looks really bad.
+
+By using the modulo operator, the hands can all go directly to 0 independently of each other.  The `localRotationEnd` parameter has to change, and the `modulo` field has to be added:
+```
+scale = 0,100000
+variableName = SELECT_ALTITUDE
+localRotationStart = 0,0,0
+localRotationEnd = 0,360,0
+modulo = 1000
+longPath = yes
+```
+This tells RPM that it should take the remainder of SELECT_ALTITUDE / 1000 and use that as the value to scale the rotation between start and end.  In the above example, if the craft leaves the atmosphere and the altitude is set to zero, then the hands move directly to 0, instead of having to "unwind".
 
 #### Translation mode
 
