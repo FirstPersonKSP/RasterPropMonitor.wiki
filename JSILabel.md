@@ -15,7 +15,7 @@ Configuration:
 * **alignment** -- An optional string to control how multiple lines of text are aligned.  Valid values are `Left`, `Center`, and `Right`.  If `alignment` is omitted, it defaults to `Left`.
 * **anchor** -- An optional string to control how the text is placed relative to `transformName`.  Valid values are `LowerCenter`, `LowerLeft`, `LowerRight`, `MiddleCenter`, `MiddleLeft`, `MiddleRight`, `UpperCenter`, `UpperLeft`, and `UpperRight`.
 * **emissive** -- An optional string to control when the text is emissive (self-lighting or glowing) versus non-emissive.  Valid options are `always`, `never`, `active`, or `passive`.  Their meaning and defaults are explained below.
-* **fontName** -- The name of a font that's expected to be installed on the user's computer.  If the requested font is not available, Arial is used as a fallback (since Unity guarantees Arial or an equivalent typeface is available).
+* **fontName** -- The name of a font that's expected to be installed on the user's computer, or is bundled with RasterPropMonitor.  If the requested font is not available, Arial is used as a fallback (since Unity guarantees Arial or an equivalent typeface is available).
 * **fontQuality** -- An integer that controls the quality of the rendered font.  By default, it is 32.  Use higher values for large text that looks blurry using default settings.
 * **fontSize** -- The size of the font. Defaults to 0.008 -- 1 means that the font character height occupies one space unit vertically, so by default you get fonts as large as a meter.
 * **lineSpacing** -- Used to scale line-to-line spacing.  By default, it is 1.  Smaller numbers place the lines closer together.
@@ -31,6 +31,16 @@ Configuration:
 * **switchTransform** -- An optional transform to a collider on the prop that can be used to change text using the Variable Text Mode (see below).
 * **switchSound** -- The URL name of a sound (default is 'Squad/Sounds/sound_click_flick') that is played when `switchTransform` is clicked.  It has no effect of `switchTransform` is not defined.
 * **switchSoundVolume** -- A value from 0.0 to 1.0 that controls the volume of `switchSound`.  By default, it is 0.5.
+
+#### Bundled Fonts
+
+In addition to installed system fonts, JSILabel can load one of several fonts that are included with RasterPropMonitor:
+
+* `InconsolataGo-Regular` and `InconsolataGo-Bold` -- a fixed-width font good for control panel labels.
+* `digital-7` and `digital-7 (mono)` -- Fonts styled after 7-segment LEDs.  The first version has variable width characters, while the second version uses fixed-width.
+* `repet___` (three underscored) -- the Repetition font, which provides a dot-matrix styled array for displaying characters.
+
+Any of these fonts can be selected by JSILabel in addition to the installed system fonts.
 
 #### Color Change Mode
 
