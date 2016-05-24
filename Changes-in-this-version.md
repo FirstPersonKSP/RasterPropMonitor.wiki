@@ -48,6 +48,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * JSISteerableCamera now supports post-processing effect shaders with configurable parameters.  Current effects include grayscale (aka black-and-white), greenscale (aka night vision), a blur effect, and a noise effect (to simulate static in an analog television signal).  Additional effects are planned.  Issue #285.
 * The JSIHeadsUpDisplay ladder can now be shifted from the center of the window by using the config field `horizonOffset`.  Issue #418.
 * RasterPropMonitor now uses an AssetBundle to contain all of the shaders used by the mod, which brings RPM into compliance with Unity 5.  Issue #477.
+* The JSILabel module replaces JSIVariableLabel and JSISwitchableVariableLabel with more configuration options, including font selection and alignment, as well as non-emissive text.  Issue #486.
 * Variables `CURRENTENGINEFUELFLOW` and `MAXENGINEFUELFLOW` report the fuel flow rate for all active engines in grams/second.  Issue #522.
 * JSIVariableAnimator can apply a modulo operator to animations.  This is principally valuable for props that have an animated sweep hand that rotates more than once, such as the hands of altimeters.  Using this operator allows the hands to return to zero immediately, instead of having to "unwind" several laps.  Issue #526.
 * `RANDOMNORMAL` returns a random number that approximates a normal distribution with a mean of 0 and a stddev of 1.
