@@ -14,6 +14,7 @@ Configuration:
 
 * **alignment** -- An optional string to control how multiple lines of text are aligned.  Valid values are `Left`, `Center`, and `Right`.  If `alignment` is omitted, it defaults to `Left`.
 * **anchor** -- An optional string to control how the text is placed relative to `transformName`.  Valid values are `LowerCenter`, `LowerLeft`, `LowerRight`, `MiddleCenter`, `MiddleLeft`, `MiddleRight`, `UpperCenter`, `UpperLeft`, and `UpperRight`.
+* **emissive** -- An optional string to control when the text is emissive (self-lighting or glowing) versus non-emissive.  Valid options are `always`, `never`, `active`, or `passive`.  Their meaning and defaults are explained below.
 * **fontName** -- The name of a font that's expected to be installed on the user's computer.  If the requested font is not available, Arial is used as a fallback (since Unity guarantees Arial or an equivalent typeface is available).
 * **fontQuality** -- An integer that controls the quality of the rendered font.  By default, it is 32.  Use higher values for large text that looks blurry using default settings.
 * **fontSize** -- The size of the font. Defaults to 0.008 -- 1 means that the font character height occupies one space unit vertically, so by default you get fonts as large as a meter.
@@ -36,3 +37,12 @@ Text color can also be changed based on a variable query.  In this mode, any tim
 Color change mode is enabled by including all four of `variableName`, `positiveColor`, `negativeColor`, and `zeroColor`.  In use, it works the same as the C# text formatting option for numeric variables: if the result of variableName is positive, the text color is set to `positiveColor`.  For negative values, the text color is set to `negativeColor`, and for zero, `zeroColor`.
 
 When using callback mode, refreshRate is ignored (unless the text has variables to process, as well).  Instead, the text color is change immediately when RasterPropMonitor detects the change.
+
+#### Emissive Text
+
+JSILabel text can be configured to be emissive (meaning the text will 'glow in the dark').  The `emissive` field controls when the text is emissive versus when it is not.  The valid options for `emissive` are
+
+* `always` - the text will always appear to be glowing or self-illuminated.  This is the default for text that does not use the color change mode described above.
+* `never` - the text never glows.  It behaves like any text printed on a surface (it requires a light source to read it).
+* `active` - the text is emissive when color change mode is enabled and `variableName` is positive (so that `positiveColor` is being used).  This is the default when color change mode is enabled.
+* `passive` - the text is emissive when color change mode is enabled and `variableName` is not positive (so that `zeroColor` or `negativeColor` is being used).
