@@ -4,7 +4,7 @@ This module displays a variable and/or text using Unity's TextMesh text renderin
 
 ### When to Use It
 
-Use this module to display simple text, such as labels on controls.  It's useful in places where a little bit of configurable text is needed, but going through all of the effort of a full RasterPropMonitor is not justifiable (eg, adding a label to a switch).  JSILabel has more configuration options than [[JSIVariableLabel]], but it does not allow inline text color values (eg, [#ff0000]).
+Use this module to display simple text, such as labels on controls.  It's useful in places where a little bit of configurable text is needed, but going through all of the effort of a full RasterPropMonitor is not justifiable (eg, adding a label to a switch).  JSILabel has more configuration options than [[JSIVariableLabel]], including more formatter tags.
 
 ### How to Use It
 
@@ -28,6 +28,10 @@ Configuration:
 * **variableName** -- An optional name of one of the [[defined variables]].  This variable is evaluated for color changing mode (see below).
 * **zeroColor** -- An optional RGBA sequence (eg. '255, 255, 0, 255') used for coloring the text.  When used by itself, it sets the color of the text.  See color changing mode below.
 
+* **switchTransform** -- An optional transform to a collider on the prop that can be used to change text using the Variable Text Mode (see below).
+* **switchSound** -- The URL name of a sound (default is 'Squad/Sounds/sound_click_flick') that is played when `switchTransform` is clicked.  It has no effect of `switchTransform` is not defined.
+* **switchSoundVolume** -- A value from 0.0 to 1.0 that controls the volume of `switchSound`.  By default, it is 0.5.
+
 #### Color Change Mode
 
 By default, a JSILabel's text is white.  To change the text color, provide a value in `zeroColor` (even if the color change mode is otherwise not used).
@@ -38,6 +42,15 @@ Color change mode is enabled by including all four of `variableName`, `positiveC
 
 When using callback mode, refreshRate is ignored (unless the text has variables to process, as well).  Instead, the text color is change immediately when RasterPropMonitor detects the change.
 
+#### Text Formatter Tags
+
+Like JSIVariableLabel and RasterPropMonitor page configs, JSILabel supports a number of special tag sequences to control the display of the text.  Unlike HTML, these tags are not strict in their ordering when nested.
+
+* `[#rrggbb]` or `[#rrggbbaa]` -- These tags change the color of the text.  They will override any colors defined in `zeroColor`, `positiveColor`, or `negativeColor`.
+* `[b]` -- This tag selects bold text when the selected font supports it.  To exit bold text, use `[/b]`.
+* `[i]` -- This tag selects italic text; exit with `[/i]`.  Bold and italic can be combined by nesting the tags (`[b][i]`).
+* `[size=#]` -- TODO.
+
 #### Emissive Text
 
 JSILabel text can be configured to be emissive (meaning the text will 'glow in the dark').  The `emissive` field controls when the text is emissive versus when it is not.  The valid options for `emissive` are
@@ -46,3 +59,22 @@ JSILabel text can be configured to be emissive (meaning the text will 'glow in t
 * `never` - the text never glows.  It behaves like any text printed on a surface (it requires a light source to read it).
 * `active` - the text is emissive when color change mode is enabled and `variableName` is positive (so that `positiveColor` is being used).  This is the default when color change mode is enabled.
 * `passive` - the text is emissive when color change mode is enabled and `variableName` is not positive (so that `zeroColor` or `negativeColor` is being used).
+
+#### Variable Text Mode
+
+When a valid `switchTransform` is specified in the config, JSILabel operates in Variable Text Mode.  In this mode, the text that is displayed can be changed by clicking on the collider specified in `switchTransform`.  This behavior is similar to JSISwitchableVariableLabel with two differences: first, only the text can be changed (there is no color change); and second, each `VARIABLESET` node may specify `oneshot`.  Each time the user clicks on the switch transform, JSILabel will update the text it displays to the next text listed under `labelText`.  It will loop back to the first one when switching away from the last one in the list.
+
+Each `VARIABLESET` contains one required field (`labelText`) and one optional field (`oneshot`).  If `oneshot` is not present, it defaults to false.  
+
+When in Variable Text Mode, the `oneshot` and `labelText` entries in the main module are ignored.
+
+```
+VARIABLESET
+{
+  labelText = <=0,7:SIP7.1=>m $&$ ALTITUDE
+}
+VARIABLESET
+{
+  labelText = <=0,7:SIP7.1=>m $&$ RADARALTOCEAN
+}
+```
