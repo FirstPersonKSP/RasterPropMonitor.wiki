@@ -73,7 +73,7 @@ localRotationEnd = 0,36000,0
 longPath = yes
 ```
 
-In this configuration, the altimeter hand goes around the face of the dial 100 times between the 0 and 100000 meter altitude (it is the "100 meters" altimeter hand).  This is okay if the altimeter always reports altitude between those two values, but if the variable SELECT_ALTITUDE sets altitude to 0 if the craft leaves the atmosphere, then this animation will cause the "100 meters" hand to spin multiple times as it "unwinds" back to 0, which looks really bad.
+In this configuration, the altimeter hand goes around the face of the dial 100 times between the 0 and 100000 meter altitude (it goes around the face of the dial one time for every kilometer of altitude).  This is okay if the altimeter always reports altitude between those two values, but if the variable SELECT_ALTITUDE sets altitude to 0 if the craft leaves the atmosphere, then this animation will cause the hand to spin multiple times as it "unwinds" back to 0, which looks really bad.
 
 By using the modulo operator, the hands can all go directly to 0 independently of each other.  The `localRotationEnd` parameter has to change, and the `modulo` field has to be added:
 ```
@@ -85,6 +85,8 @@ modulo = 1000
 longPath = yes
 ```
 This tells RPM that it should take the remainder of SELECT_ALTITUDE / 1000 and use that as the value to scale the rotation between start and end.  In the above example, if the craft leaves the atmosphere and the altitude is set to zero, then the hands move directly to 0, instead of having to "unwind".
+
+This feature can be used on props that cycle around the face once, such as a roll indicator hand, to prevent the odd-looking 'unwinding' effect when the roll transitions from +180 to -180.
 
 #### Translation mode
 
