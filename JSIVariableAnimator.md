@@ -51,7 +51,7 @@ Animation mode is actually the easiest to use, since you define everything else 
 #### Color shift mode
 
 * **coloredObject** -- Name of the transform which will be color shifted.
-* **passiveColor**,**activeColor** -- Colors of the 'off' and 'on' state respectively. Mandatory if you wish to use color shift mode.
+* **passiveColor**,**activeColor** -- Colors of the 'off' and 'on' state respectively. Mandatory if you wish to use color shift mode.  Can be an RGBA sequence (eg, `128, 192, 192, 255`) or [[Named Color]].
 * **colorName** -- The name of the color property to drive in color shift mode. Defaults to `_EmissiveColor`.
 
 The color shift mode will interpolate or switch between two color properties of a texture. Usually you want the _EmissiveColor, but not necessarily.
