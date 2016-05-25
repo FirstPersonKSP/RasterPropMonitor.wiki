@@ -20,13 +20,14 @@ Configuration:
 * **fontSize** -- The size of the font. Defaults to 8.
 * **lineSpacing** -- Used to scale line-to-line spacing.  By default, it is 1.  Smaller numbers place the lines closer together.
 * **labelText** -- The text to be printed and processed. Obeys the same rules as the text given directly in prop.cfg, i.e. **{** and **}** must be replaced with **<=** and **=>** respectively. A quote (") can be used at the beginning of the text to allow it to prevent leading whitespace from being removed.  The quote character is removed before the string is displayed (if you want a quotation mark at the beginning of the text, use two in a row, eg "").
-* **negativeColor** -- An optional RGBA sequence (eg. '255, 255, 0, 255') used for coloring the text.  See color changing mode below.
+* **negativeColor** -- An optional RGBA sequence (eg. '255, 255, 0, 255') or [[Named Color]] used for coloring the text.  See color changing mode below.
 * **oneshot** -- A boolean, defaults to false. When it is true, label text will only be processed once on IVA creation and will no longer refresh -- useful for action button labels. A label that contains no variable processing syntax is automatically oneshot.  If `oneshot` is set to true, the text will be initialized once, and it will not be updated again, even if it contains variables that change.
+* **positiveColor** -- An optional RGBA sequence (eg. '255, 255, 0, 255') or [[Named Color]] used for coloring the text.  See color changing mode below.
 * **refreshRate** -- How often the text will be recomputed.
 * **transformName** -- The name of the transform the text will be attached to. The transform needs to be a Unity collider oriented Z- away from the surface the text is to be visible on and X+ to the right.
 * **transformOffset** -- the optional X and Y displacement of the transform `transformName`.  This can be used for props that were not specifically set up to use JSILabel to move the anchor to a better location (such as centering text).
 * **variableName** -- An optional name of one of the [[defined variables]].  This variable is evaluated for color changing mode (see below).
-* **zeroColor** -- An optional RGBA sequence (eg. '255, 255, 0, 255') used for coloring the text.  When used by itself, it sets the color of the text.  See color changing mode below.
+* **zeroColor** -- An optional RGBA sequence (eg. '255, 255, 0, 255') or [[Named Color]] used for coloring the text.  When used by itself, it sets the color of the text.  See color changing mode below.
 
 * **switchTransform** -- An optional transform to a collider on the prop that can be used to change text using the Variable Text Mode (see below).
 * **switchSound** -- The URL name of a sound (default is 'Squad/Sounds/sound_click_flick') that is played when `switchTransform` is clicked.  It has no effect of `switchTransform` is not defined.
