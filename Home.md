@@ -25,16 +25,16 @@ With great power comes a long developer's manual. RPM contains tools for creatin
   * [[Prop modules]]
     * JSIActionGroupSwitch - makes buttons and switches do something.
     * [[JSICallbackAnimator]] - used to change colors or trigger animations on props in response to infrequently-changing variables.
+    * JSIInternalEVAHatch
+    * JSIInternalFlagDecal
+    * [[JSILabel]] - displays text using a Unity TextMesh, which provides more configuration options than the older JSIVariableLabel.
     * [[JSINavBall]] - navball replacement with extra configuration options.
     * JSINumericInput - used to change a numeric value.
-    * JSIPropTextureShift - enables the use of a texture atlas for labeling parts of a prop.
     * JSIOdometer
-    * JSISwitchableVariableLabel
-    * JSIInternalFlagDecal
-    * JSIInternalEVAHatch
-    * [[JSILabel]] - displays text using a Unity TextMesh, which provides more configuration options than the older JSIVariableLabel.
-    * JSISelectivelyVisibleProp
     * JSIPropIDFinder
+    * JSIPropTextureShift - enables the use of a texture atlas for labeling parts of a prop.
+    * JSISelectivelyVisibleProp
+    * JSISwitchableVariableLabel
     * [[JSIVariableAnimator]] - used to change colors or move components of props in response to a variable changing.
     * [[JSIVariableLabel]] - displays text (including variables) using KSP's built-in text system instead of bitmap fonts.
   * [[Action handlers]]
