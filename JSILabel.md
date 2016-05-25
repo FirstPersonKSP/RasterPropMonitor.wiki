@@ -61,6 +61,8 @@ Like JSIVariableLabel and RasterPropMonitor page configs, JSILabel supports a nu
 * `[i]` -- This tag selects italic text; exit with `[/i]`.  Bold and italic can be combined by nesting the tags (`[b][i]`).
 * `[size=#]` -- TODO.
 
+Note that these formatter tags make string processing more computationally expensive, since the text generator has to account for those alternate colors and formats, so they should be used sparingly in places where they are updated frequently.
+
 #### Emissive Text
 
 JSILabel text can be configured to be emissive (meaning the text will 'glow in the dark').  The `emissive` field controls when the text is emissive versus when it is not.  The valid options for `emissive` are
