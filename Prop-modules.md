@@ -25,7 +25,7 @@ A function is included to enable and disable a light on the internal model, so y
 * **consumeOnToggle** -- The switch will consume a given resource when being toggled if this parameter is given. The format is `<Resource name as per resource.cfg>,<Amount to consume per switching>,<on|off|both>`. 'on' means 'while turning on', 'off' means 'while turning off'. Beware of master-slave switching consuming resources, as it may produce more complicated effects than you expect.
 * **consumeWhileActive** -- The switch will consume a given resource while in the 'on' position. The format is `<Resource name as per resource.cfg>,<consumption rate>`. A master-slave pair where the master consumes a resource while a slave consumes a negative amount of another resource can be used to produce a primitive resource converter.
 * **customSpeed** -- A speed multiplier, permitting you to play the animation faster or slower than it normally is. 1 is normal speed and default.
-* **disabledColor** -- Color of that object when the switch is in the disabled state.
+* **disabledColor** -- Color of that object when the switch is in the disabled state.  An RGBA string (`0,255,255,255`) or [[Named Color]].
 * **enabledColor** -- Color of the object in an enabled state.
 * **initialState** -- Valid only for switches using `dummy` or `intlight` that also define a `perPodPersistenceName`.  The initial state of the switch (so some switches can be set to 'on' at startup).
 * **internalLightName** -- name of the internal light to toggle, if needed. All lights sharing the same name will toggle at once.
