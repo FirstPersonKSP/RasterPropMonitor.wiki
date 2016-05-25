@@ -12,12 +12,12 @@ This module is appropriate to use when you need to display a variable or text, b
 
 Configuration:
 
-* **alignment** -- An optional string to control how multiple lines of text are aligned.  Valid values are `Left`, `Center`, and `Right`.  If `alignment` is omitted, it defaults to `Left`.
-* **anchor** -- An optional string to control how the text is placed relative to `transformName`.  Valid values are `LowerCenter`, `LowerLeft`, `LowerRight`, `MiddleCenter`, `MiddleLeft`, `MiddleRight`, `UpperCenter`, `UpperLeft`, and `UpperRight`.
+* **alignment** -- An optional string to control text is aligned.  Valid values are `Left`, `Center`, and `Right`.  If `alignment` is omitted, it defaults to `Left`.
+* **anchor** -- An optional string to control how the text is placed relative to `transformName`.  Valid values are `LowerCenter`, `LowerLeft`, `LowerRight`, `MiddleCenter`, `MiddleLeft`, `MiddleRight`, `UpperCenter`, `UpperLeft`, and `UpperRight`.  Because alignment controls the alignment of the text relative to the anchor, the 'Center', 'Left', and 'Right' variants behave identically.
 * **emissive** -- An optional string to control when the text is emissive (self-lighting or glowing) versus non-emissive.  Valid options are `always`, `never`, `active`, or `passive`.  Their meaning and defaults are explained below.
 * **fontName** -- The name of a font that's expected to be installed on the user's computer, or is bundled with RasterPropMonitor.  If the requested font is not available, Arial is used as a fallback (since Unity guarantees Arial or an equivalent typeface is available).
-* **fontQuality** -- An integer that controls the quality of the rendered font.  By default, it is 32.  Use higher values for large text that looks blurry using default settings.
-* **fontSize** -- The size of the font. Defaults to 0.008 -- 1 means that the font character height occupies one space unit vertically, so by default you get fonts as large as a meter.
+* **fontQuality** -- An integer that controls the quality of the rendered font.  By default, it is 32.  Use higher values when large text looks blurry using default settings.
+* **fontSize** -- The size of the font. Defaults to 8.
 * **lineSpacing** -- Used to scale line-to-line spacing.  By default, it is 1.  Smaller numbers place the lines closer together.
 * **labelText** -- The text to be printed and processed. Obeys the same rules as the text given directly in prop.cfg, i.e. **{** and **}** must be replaced with **<=** and **=>** respectively. A quote (") can be used at the beginning of the text to allow it to prevent leading whitespace from being removed.  The quote character is removed before the string is displayed (if you want a quotation mark at the beginning of the text, use two in a row, eg "").
 * **negativeColor** -- An optional RGBA sequence (eg. '255, 255, 0, 255') used for coloring the text.  See color changing mode below.
