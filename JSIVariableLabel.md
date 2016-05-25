@@ -14,12 +14,13 @@ Configuration:
 
 * **fontSize** -- The size of the font. Defaults to 0.008 -- 1 means that the font character height occupies one space unit vertically, so by default you get fonts as large as a meter. Don't blame me, I'm just reaching into the guts of a stock feature here. :)
 * **labelText** -- The text to be printed and processed. Obeys the same rules as the text given directly in prop.cfg, i.e. **{** and **}** must be replaced with **<=** and **=>** respectively. Colortags (eg. [#RRGGBBAA]) are supported just like in the monitors, but all other types of tags aren't. A quote (") can be used at the beginning of the text to allow it to prevent leading whitespace from being removed.  The quote character is removed before the string is displayed (if you want a quotation mark at the beginning of the text, use two in a row, eg "").
-* **negativeColor** -- An optional RGBA sequence (eg. '255, 255, 0, 255') used for coloring the text.  See color changing mode below.
+* **negativeColor** -- An optional RGBA sequence (eg. '255, 255, 0, 255') or [[Named Color]] used for coloring the text.  See color changing mode below.
 * **oneshot** -- A boolean, defaults to false. When it is true, label text will only be processed once on IVA creation and will no longer refresh -- useful for action button labels. A label that contains no variable processing syntax is automatically oneshot.
+* **positiveColor** -- An optional RGBA sequence (eg. '255, 255, 0, 255') or [[Named Color]] used for coloring the text.  See color changing mode below.
 * **refreshRate** -- How often the text will be recomputed.
 * **transformName** -- The name of the transform the text will be attached to. The transform needs to be a Unity collider oriented Z- away from the surface the text is to be visible on and X+ to the right.
 * **variableName** -- An optional name of one of the [[defined variables]].  This variable is evaluated for color changing mode (see below).
-* **zeroColor** -- An optional RGBA sequence (eg. '255, 255, 0, 255') used for coloring the text.  See color changing mode below.
+* **zeroColor** -- An optional RGBA sequence (eg. '255, 255, 0, 255') or [[Named Color]] used for coloring the text.  See color changing mode below.
 
 #### Color Change Mode
 
