@@ -61,7 +61,7 @@ Configuration options:
 * **zoomRate** -- controls how quickly the zoom transitions, in degrees-per-second.  The default is 0.
 
 ### Post-processing effects
-RasterPropMonitor can one of several different shaders to provide post-processing effects on the camera image.  Each of these shaders is included in the RasterPropMonitor distribution, and each has one or more variables that can be adjusted in the config file, as described below.  Post-processing effects are configured with three variables that go in the JSISteerableCamera config (the same as the parameters above):
+RasterPropMonitor can use one of several different shaders to provide post-processing effects on the camera image.  Each of these shaders is included in the RasterPropMonitor distribution, and each has one or more variables that can be adjusted in the config file, as described below.  Post-processing effects are configured with three variables that go in the JSISteerableCamera config (the same as the parameters above):
 
 * **cameraEffectShader** -- The name of the RPM post-processing shader to apply (detailed below).
 * **cameraEffectVariables** -- A '|'-delimited list of shader variables and value pairs (eg, `_Gain,MAPPED_RANDOM_GAIN|_Blend,RANDOM`).  The available variables are described with the shaders below.
