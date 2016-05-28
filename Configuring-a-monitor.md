@@ -152,16 +152,37 @@ A monitor in oneshot mode is completely identical to a regular monitor, but rend
 * The monitor does not clean up after itself. I.e. if the pages defined for it had any buttons or instantiated any handlers, they will remain and continue to consume resources.
 * The whole activity *will* cause a memory usage spike upon loading the craft, and even though the memory will be freed almost immediately, it might still cause an out of memory crash if the user's memory is overloaded. Avoid doing lots of small labels as individual props for this reason -- this method is appropriate to use if you want to print a page of static information on a wall, for example, but not otherwise.
 
-### RasterPropMonitorComputer configuration.
+### RasterPropMonitorComputer configuration
 
-This is a **PartModule**. You want to add this module to the capsule that will be hosting the various InternalModules supplied by this package. They will still work if you don't, but anything that relies on RasterPropMonitorComputer to store persistent information will keep losing it and getting reset to default, and certain variables, in particular vessel descriptions and STOREDSTRING_... will not work.
+This is a **PartModule**. You want to add this module to the capsule that will be hosting the various InternalModules supplied by this package.
 
-    MODULE
-    {
-        name = RasterPropMonitorComputer
-    }
+```
+MODULE
+{
+    name = RasterPropMonitorComputer
+}
+```
 
-There are three optional parameters to configure:
+There are several optional parameters to configure:
 
 * **storedStrings** -- A `|`-separated list of strings which will be accessible as variables named `STOREDSTRING_<number>`, to permit easily adding things like pod version numbers. Numbering starts with zero.
 * **triggeredEvents** -- A `|`-separated list of strings that name [[Triggered events]] that this computer instance will activate.
+
+In addition, per-pod color overrides can be placed in the RPMC Module:
+```
+MODULE
+{
+    name = RasterPropMonitorComputer
+
+    RPM_COLOROVERRIDE
+    {
+        COLORDEFINITION
+        {
+            name = ASET_SWITCHER_NAME_POSITIVECOLOR
+            color = 128, 128, 255, 255
+        }
+    }
+}
+```
+
+This override changes any use of ASET_SWITCHER_NAME_POSITIVECOLOR with the color listed here for any props in this particular pod.  Refer to [[Named Color]] for more information on named colors.
