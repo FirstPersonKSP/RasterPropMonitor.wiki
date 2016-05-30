@@ -50,6 +50,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 #### New Features
 * JSISteerableCamera now supports post-processing effect shaders with configurable parameters.  Current effects include grayscale (aka black-and-white), greenscale (aka night vision), a blur effect, and a noise effect (to simulate static in an analog television signal).  Additional effects are planned.  Issue #285.
 * The JSIHeadsUpDisplay ladder can now be shifted from the center of the window by using the config field `horizonOffset`.  Issue #418.
+* JSISetInternalCameraFOV can be used to control hiding a Kerbal's head or entire body while in IVA, with per-seat settings.  Issue #437.
 * RasterPropMonitor now uses an AssetBundle to contain all of the shaders and fonts used by the mod, which brings RPM into compliance with Unity 5.  Issue #477.
 * The JSILabel module replaces JSIVariableLabel and JSISwitchableVariableLabel with more configuration options, including font selection and alignment, as well as non-emissive text.  Issue #486.
 * Concurrent with the addition of JSILabel, RasterPropMonitor now bundles three fonts for use with JSILabel specifically for IVA prop use.
@@ -59,6 +60,9 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * Many props can use custom named colors.  This makes it easy for an IVA maker to change lighting colors by editing a value in one place instead of many.  Overrides for the named colors can be placed in the RasterPropMonitorComputer module, allowing per-part changes to those colors without having to clone parts.  Issue #532.
 * `RANDOMNORMAL` returns a random number that approximates a normal distribution with a mean of 0 and a stddev of 1.
 * Monitors can use buttons located off-prop to select pages by including prop ID numbers to provide more flexibility in IVA design.
+
+### Miscellaneous
+* Updated to ModuleManager 2.6.25.
 
 #### Known Issues
 * Running KSP in Windows with -force-glcore causes RPM shaders to fail to load, resulting in pink blocks instead of text (along with other visual artifacts).  Issue #521.
