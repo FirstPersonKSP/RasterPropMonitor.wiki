@@ -27,7 +27,8 @@ There is no way to change the default field of view in IVA anywhere that I could
 
 The module itself has no configuration parameters. Instead, these parameters are additional parameters to the configuration for the stock module InternalSeat -- every seat can have it's own set:
 
-* **fov** -- the base field of view. Defaults to 60 degrees. Notice that zooming in and out inside the IVA will still change this field of view.
+* **fov** -- The base field of view. Defaults to 60 degrees. Notice that zooming in and out inside the IVA will still change this field of view.
+* **hideKerbal** -- One of `none`, `head`, or `all`.  Controls what parts of the Kerbal's IVA model are rendered while in that Kerbal's seat.  `head` will cause the head to disappear, so the bulging eyes and face don't interfere with the view in IVA (this was default KSP behavior prior to KSP 1.1).  `none` causes none of the Kerbal's model to disappear (this is default KSP behavior as of KSP 1.1, and it is the default setting for this module).  `all` causes the entire Kerbal to disappear.
 * **maxRot** -- The maximum rotation, defaults to 60 degrees. Rotation goes maxRot degrees in either direction.
 * **maxPitch**,**minPitch** -- The maximum pitch defaults to 60 degrees, while the minimum defaults to -30 degrees.
 
