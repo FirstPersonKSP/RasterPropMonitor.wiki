@@ -55,6 +55,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * The JSILabel module replaces JSIVariableLabel and JSISwitchableVariableLabel with more configuration options, including font selection and alignment, as well as non-emissive text.  Issue #486.
 * Concurrent with the addition of JSILabel, RasterPropMonitor now bundles three fonts for use with JSILabel specifically for IVA prop use.
 * Variables `CURRENTENGINEFUELFLOW` and `MAXENGINEFUELFLOW` report the fuel flow rate for all active engines in grams/second.  Issue #522.
+* JSIInternalRPMButtons now has the methods `RecoverVessel` and `CanRecoverVessel`. The first method will recover a landed craft, and the second returns true when a craft can be recovered.  Issue #525.
 * JSIVariableAnimator can apply a modulo operator to animations.  This is principally valuable for props that have an animated sweep hand that rotates more than once, such as the hands of altimeters.  Using this operator allows the hands to return to zero immediately, instead of having to "unwind" several laps.  Issue #526.
 * Kerbals can be kicked out of the craft (err, "sent on EVA") using the Target Menu in the MFD.  Issue #530.
 * Many props can use custom named colors.  This makes it easy for an IVA maker to change lighting colors by editing a value in one place instead of many.  Overrides for the named colors can be placed in the RasterPropMonitorComputer module, allowing per-part changes to those colors without having to clone parts.  Issue #532.
