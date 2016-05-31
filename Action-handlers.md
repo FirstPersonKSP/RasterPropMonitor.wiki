@@ -59,6 +59,7 @@ This module is part of the core RPM DLL.  It provides access to some functionali
 * **GetSASMode**/**SetSASMode** -- For use with JSINumericInput and `transfer` JSIActionGroupSwitch modules, these methods allow getting and setting the SAS mode using a numeric value: StabilityAssist = 0, Prograde = 1, Retrograde = 2, Normal = 3, Antinormal = 4, RadialIn = 5, RadialOut = 6, Target = 7, AntiTarget = 8, Maneuver = 9.  Some modes may not work (for instance, Maneuver does nothing if there's no maneuver node).
 * **GimbalLock**/**GimbalLockState** -- Turns on/off gimbals on all of the active engines.  The state method is 'on' when at least one active gimbal is locked.
 * **RadarEnable**/**RadarEnableState** -- Enables/Disables all JSIRadar modules on the craft; returns true when any radar is enabled.
+* **RecoverVessel**/**CanRecoverVessel** -- Recovers a vessel when it is recoverable (landed on Kerbin); returns true when the vessel may be recovered.
 * **TrimNeutralState** -- Returns true if all three trim settings are less than 1% (between -1% and +1%).
 * **SetAllTrimNeutral**, **SetPitchTrimNeutral**, **SetRollTrimNeutral**, **SetYawTrimNeutral** -- Neutralize all trim settings, or each axis individually.
 * **SetPitchTrim**, **SetRollTrim**, **SetYawTrim** -- Set the corresponding axis's trim to the desired percentage (from -100 to +100 - values outside of that range are clamped).
