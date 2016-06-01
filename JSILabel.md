@@ -1,22 +1,22 @@
 ### What it Does
 
-This module displays a variable and/or text using Unity's TextMesh text rendering system.  This module can display text, and it can use formatting strings and variables.  For non-changing text (see `oneShot` below), it has low overhead.  It permits you to use all the variable processing features of RasterPropMonitor while displaying the text in a similar way to the stock InternalSpeed module.
+This module displays a variable and/or text using an object similar to Unity's TextMesh text rendering system.  This module can display text, and it can use formatting strings and variables.  For non-changing text (see `oneshot` below), it has low overhead.  It permits you to use all the variable processing features of RasterPropMonitor while displaying the text in a similar way to the stock InternalSpeed module.
 
 ### When to Use It
 
-Use this module to display simple text, such as labels on controls.  It's useful in places where a little bit of configurable text is needed, but going through all of the effort of a full RasterPropMonitor is not justifiable (eg, adding a label to a switch).  JSILabel has more configuration options than [[JSIVariableLabel]], including more formatter tags.
+Use this module to display simple text, such as labels on controls.  It's useful in places where a little bit of configurable text is needed, but going through all of the effort of a full RasterPropMonitor is not justifiable (eg, adding a label to a switch, or a single-line display).  JSILabel has more configuration options than [[JSIVariableLabel]], including more formatter tags.
 
 ### How to Use It
 
-This module is appropriate to use when you need to display a variable or text, but a full RasterPropMonitor is overkill. Labels on props are one good use.
+This module is appropriate to use when you need to display a variable or text, but a full RasterPropMonitor is overkill.
 
 Configuration:
 
 * **alignment** -- An optional string to control text is aligned.  Valid values are `Left`, `Center`, and `Right`.  If `alignment` is omitted, it defaults to `Left`.
-* **anchor** -- An optional string to control how the text is placed relative to `transformName`.  Valid values are `LowerCenter`, `LowerLeft`, `LowerRight`, `MiddleCenter`, `MiddleLeft`, `MiddleRight`, `UpperCenter`, `UpperLeft`, and `UpperRight`.  Because alignment controls the alignment of the text relative to the anchor, the 'Center', 'Left', and 'Right' variants behave identically.
+* **anchor** -- An optional string to control how the text is placed relative to `transformName`.  Valid values are `LowerCenter`, `LowerLeft`, `LowerRight`, `MiddleCenter`, `MiddleLeft`, `MiddleRight`, `UpperCenter`, `UpperLeft`, and `UpperRight`.  Because alignment controls the alignment of the text relative to the anchor, the 'Center', 'Left', and 'Right' variants of the anchor behave identically.
 * **emissive** -- An optional string to control when the text is emissive (self-lighting or glowing) versus non-emissive.  Valid options are `always`, `never`, `active`, or `passive`.  Their meaning and defaults are explained below.
 * **fontName** -- The name of a font that's expected to be installed on the user's computer, or is bundled with RasterPropMonitor.  If the requested font is not available, Arial is used as a fallback (since Unity guarantees Arial or an equivalent typeface is available).
-* **fontQuality** -- An integer that controls the quality of the rendered font.  By default, it is 32.  Use higher values when large text looks blurry using default settings.
+* **fontQuality** -- An integer that controls the quality of the rendered font.  By default, it is 32.  Use higher values when large text looks blurry using default settings.  Note that this value currently has no effect on embedded fonts.
 * **fontSize** -- The size of the font. Defaults to 8.
 * **lineSpacing** -- Used to scale line-to-line spacing.  By default, it is 1.  This value is multiplied by the built-in line-to-line spacing, so `lineSpacing = 0.5` means "use 0.5 x normal line spacing".
 * **labelText** -- The text to be printed and processed. Obeys the same rules as the text given directly in prop.cfg, i.e. **{** and **}** must be replaced with **<=** and **=>** respectively. A quote (") can be used at the beginning of the text to allow it to prevent leading whitespace from being removed.  The quote character is removed before the string is displayed (if you want a quotation mark at the beginning of the text, use two in a row, eg "").
@@ -28,7 +28,6 @@ Configuration:
 * **transformOffset** -- the optional X and Y displacement of the transform `transformName`.  This can be used for props that were not specifically set up to use JSILabel to move the anchor to a better location (such as centering text).
 * **variableName** -- An optional name of one of the [[defined variables]].  This variable is evaluated for color changing mode (see below).
 * **zeroColor** -- An optional RGBA sequence (eg. '255, 255, 0, 255') or [[Named Color]] used for coloring the text.  When used by itself, it sets the color of the text.  See color changing mode below.
-
 * **switchTransform** -- An optional transform to a collider on the prop that can be used to change text using the Variable Text Mode (see below).
 * **switchSound** -- The URL name of a sound (default is 'Squad/Sounds/sound_click_flick') that is played when `switchTransform` is clicked.  It has no effect of `switchTransform` is not defined.
 * **switchSoundVolume** -- A value from 0.0 to 1.0 that controls the volume of `switchSound`.  By default, it is 0.5.
@@ -62,7 +61,7 @@ Like JSIVariableLabel and RasterPropMonitor page configs, JSILabel supports a nu
 * `[i]` -- This tag selects italic text; exit with `[/i]`.  Bold and italic can be combined by nesting the tags (`[b][i]`).
 * `[size=#]` -- TODO.
 
-Note that these formatter tags make string processing more computationally expensive, since the text generator has to account for those alternate colors and formats, so they should be used sparingly in places where they are updated frequently.
+Note that using formatter tags make string processing more computationally expensive, since the text generator has to account for those alternate colors and formats, so they should be used sparingly in places where they are updated frequently.  For oneshot use, they have no impact on performance after the initial text setup.
 
 #### Emissive Text
 
@@ -76,6 +75,8 @@ JSILabel text can be configured to be emissive (meaning the text will 'glow in t
 #### Variable Text Mode
 
 When a valid `switchTransform` is specified in the config, JSILabel operates in Variable Text Mode.  In this mode, the text that is displayed can be changed by clicking on the collider specified in `switchTransform`.  This behavior is similar to JSISwitchableVariableLabel with two differences: first, only the text can be changed (there is no color change); and second, each `VARIABLESET` node may specify `oneshot`.  Each time the user clicks on the switch transform, JSILabel will update the text it displays to the next text listed under `labelText`.  It will loop back to the first one when switching away from the last one in the list.
+
+When Variable Text Mode is active, a sound can be played when clicking the collider.  The sound is configured with `switchSound` and `switchVolume` as described in the configuration above.
 
 Each `VARIABLESET` contains one required field (`labelText`) and one optional field (`oneshot`).  If `oneshot` is not present, it defaults to false.  
 
@@ -91,3 +92,5 @@ VARIABLESET
   labelText = <=0,7:SIP7.1=>m $&$ RADARALTOCEAN
 }
 ```
+
+This example will switch between showing altitude above sea level and radar altitude (altitude above the surface, or above sea level).
