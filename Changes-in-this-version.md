@@ -45,6 +45,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * RealChute v1.4.1.1
 
 #### Major Changes
+* Persistent variables and RPM's variable query pipeline have changed.  Ships in existing save games will "forget" settings.
 * The shell modules for JSITransparentPod and JSINonTransparentPod that provided warnings that obsolete modules were installed have been removed, since they caused problems for other mods.
 
 #### New Features
@@ -67,7 +68,8 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 
 #### Known Issues
 * Running KSP in Windows with -force-glcore causes RPM shaders to fail to load, resulting in pink blocks instead of text (along with other visual artifacts).  Issue #521.
+* Multiple docking/undocking during a flight results in loss of all vessels in the save file.  This looks like it may be a stock bug.  Issue #524.
 * Text rendered with JSILabel doesn't receive shadows.  Issue #535.
-* Undocking behaves badly (controls 'forget' what setting they were on, etc).
+* Performance in complex IVAs may be somewhat worse than v0.26.0.
 
 For prior changes, see [[Changes in previous versions]].
