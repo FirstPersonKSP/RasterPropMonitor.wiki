@@ -83,6 +83,7 @@ None of these parameters know anything about vectors and orientations, mind.
 * **DELTAV** -- The full delta V of the vessel. *BEWARE*: There is no proper staging simulation in this calculation, so the returned value is very probably nonsense.
 * **DELTAVSTAGE** -- The delta V of the current stage. *BEWARE*: There is no proper staging simulation in this calculation -- it relies on what KSP says about which resources are available in the current stage, and that is often a lie, so the returned value is very probably nonsense.
 * **CURRENTENGINEFUELFLOW**, **MAXENGINEFUELFLOW** -- The current fuel consumption rate and the maximum fuel consumption rate for all active engines, in grams/second.  These values are derived directly from the engine stats (Isp and thrust).
+* **CURRENTAIRFLOW** -- The current airflow rate across all enabled intakes in grams/second.
 
 ## State of control inputs
 
@@ -229,6 +230,8 @@ These variables produce numeric output. If you wish to format it into degrees, m
 * **TARGETSIZECLASS** -- The size class of the target, as a string ("A", "B", etc), or an empty string if the target is not an asteroid.
 
 ## Resources
+
+* **ELECOUTPUTALTERNATOR**, **ELECOUTPUTFUELCELL**, **ELECOUTPUTGENERATOR**, and **ELECOUTPUTSOLAR** -- Report the current power production rate in units/second for each of ModuleAlternator (typically on engines), ModuleResourceConverter (Fuel Cell parts), ModuleGenerator (eg, RTG), and ModuleDeployableSolarPanel (solar panels).  These values are irrespective of the current available power levels.
 
 Notice that resource quantities are rounded down to 0.01, because otherwise they never become properly zero, which hinders the neat formatting features. If your resource requires a more fine grained measurement, poke me and we'll talk about it. Every resource can be addressed by name (I.e. 'SYSR_ELECTRICCHARGE') to get it's current quantity, and suffixed with a qualifier:
 
