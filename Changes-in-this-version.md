@@ -45,8 +45,9 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * RealChute v1.4.1.1
 
 #### Major Changes
-* Persistent variables and RPM's variable query pipeline have changed.  Ships in existing save games will "forget" settings.
+* Persistent variables and RPM's variable query pipeline have changed.  Ships in existing save games will "forget" settings, so you will need to flip a few switches to get everything back to where it was.
 * The shell modules for JSITransparentPod and JSINonTransparentPod that provided warnings that obsolete modules were installed have been removed, since they caused problems for other mods.
+* The foundations of this mod were completely redesigned with this update.  For most users, performance should be improved (particularly with complex IVAs, such as alexustas's ALCOR lander and Mk1-2 IVA - the example IVA included in this mod will not be impacted much).
 
 #### Fixes
 * Various problems with docking and undocking have been resolved.  Issue #524.
@@ -75,7 +76,5 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 #### Known Issues
 * Running KSP in Windows with -force-glcore causes RPM shaders to fail to load, resulting in pink blocks instead of text (along with other visual artifacts).  Issue #521.
 * Text rendered with JSILabel doesn't receive shadows.  Issue #535.
-* `ELECOUTPUTFUELCELL` returns 0.  Issue #540.
-* Performance in complex IVAs may be somewhat worse than v0.26.0.
 
 For prior changes, see [[Changes in previous versions]].
