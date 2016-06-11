@@ -117,6 +117,8 @@ Configuration Options:
 * **headingBarPosition** -- `<xPosition>, <yPosition>, <width>, <height>` the X and Y coordinates (measured where from the top-left corner of the display) and the width and height of the heading bar, all measured in pixels.
 * **headingBarProgradeTexture** -- An optional URI to a texture to use for the prograde icon (sideslip indicator) on the heading bar.  If this texture is not listed, the stock prograde icon is used.
 * **headingBarWidth** -- The portion of the heading bar texture, in texels, that will be visible within the aforementioned rectangle. 
+* **horizonEnableVariable** -- Optional, a variable that can be used to control when the HUD ladder is rendered.  If not present, the ladder is always rendered.
+* **horizonEnableRange** -- Optional, two values (numbers or [[Defined Variables]]).  When the `horizonEnableVariable` is within the range, the HUD ladder is rendered.  If the variable is outside that range, it is not.
 * **horizonOffset** -- By default, the HUD ladder is centered in the window.  If you wish to move it off-center, horizonOffset is the `<horizontal>,<vertical>` distance it will be moved in pixels.
 * **horizonSize** -- `<width>, <height>` The size of the area where the horizon texture should be drawn, in pixels.  The horizon is drawn centered in the display.
 * **horizontalBar** -- A semi-colon delimited list of JSIHUD_HORIZONTAL_BAR configurations to be used for the moving horizontal data bars in the display.  Note the order the bars are listed will control the order of the bars when drawn (those earlier in the list will draw above those later in the list), allowing for overlapping horizontal bars.
