@@ -54,7 +54,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 
 #### New Features
 * JSISteerableCamera now supports post-processing effect shaders with configurable parameters.  Current effects include grayscale (aka black-and-white), greenscale (aka night vision), a blur effect, and a noise effect (to simulate static in an analog television signal).  Additional effects are planned.  Issue #285.
-* The JSIHeadsUpDisplay ladder can now be shifted from the center of the window by using the config field `horizonOffset`.  Issue #418.
+* The JSIHeadsUpDisplay ladder can now be shifted from the center of the window by using the config field `horizonOffset`.    In addition, it can be turned on and off using `horizonEnableVariable` and `horizonEnableRange`. Issue #418.
 * JSISetInternalCameraFOV can be used to control hiding a Kerbal's head or entire body while in IVA, with per-seat settings.  Issue #437.
 * RasterPropMonitor now uses an AssetBundle to contain all of the shaders and fonts used by the mod, which brings RPM into compliance with Unity 5.  Issue #477.
 * The JSILabel module replaces JSIVariableLabel and JSISwitchableVariableLabel with more configuration options, including font selection and alignment, as well as non-emissive text.  Issue #486.
