@@ -24,6 +24,7 @@ A single instance of the module can drive as many elements as you like, but conf
 	{
 		name = JSICallbackAnimator
 		variableName = CUSTOM_INSTRUMENT_BACKLIGHT
+		flashRate = 0.5
 		VARIABLESET
 		{
 			...
@@ -31,12 +32,14 @@ A single instance of the module can drive as many elements as you like, but conf
 	}
 ```
 
-There is only one global module configuration parameter:
+There are two global module configuration parameters:
 
+* **flashRate** -- The frequency with which animations will switch on and off when they're "on".  A `1.0` means the animation will switch on for a second, and then switch off for a second.  Defaults to 0 (no flashing).  Individual animations have to opt-in to flashing in their `VARIABLESET` definitions.
 * **variableName** -- The name of the variable this module uses.  The module subscribes to receive notifications when this value changes.
 
 Everything else is done in VARIABLESET blocks, and you can have as many as you like:
 
+* **flash** -- A boolean.  If true, this animation will respond to flash commands.  Defaults to false.
 * **reverse** -- A boolean. If true, the actuation of the scale will be reversed (the animation will use the 'on' value when the variable is outside the range of scale).
 * **scale** -- `<variable or float value>,<variable or float value>` -- The action is enabled when `variableName` falls between the two values in `scale`.  While you can use [[defined variables]] for these values, the JSICallbackAnimator does not subscribe for notification when they change, so it's possible that a variable will fall out of range without updating this animator.
 
