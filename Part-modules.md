@@ -19,6 +19,12 @@ The generated camera names will have the form *\<cameraIDPrefix>\<number>*, came
 
 In editor, the part with this module enabled will display a light cone indicating the general direction of what it will be seeing, with the default field of view angle of 60 degrees. Selecting the camera ID in the editor can be accomplished through tweakables. Holding down U *(or whatever the light toggle button is mapped to)* will display the field of view of all cameras at once.
 
+### JSIFlashModule
+
+This module typically does not need to be created manually.  It is used to coordinate "flashing" effects within a part.  All prop modules that use a particular flash frequency use a JSIFlashModule configured for that frequency, which allows flashing props to be synchronized, even when they're using different modules (such as JSILabel and JSICallbackAnimator).
+
+* **flashRate** -- The frequency with which the variable will switch on and off.  A `1.0` means the flash will be on for one second, and then off for one second.  Negative and zero values disable flashing.
+
 ### JSIRadar
 
 This module adds a "radar" capability to a craft.  The radar is able to automatically target something (vessel, asteroids, optionally debris, but not planets/moons) that is within range and within the radar's field of view.  Multiple configuration options are available to change the behavior of the radar, such as requiring the target to remain in the radar's range and field of view.  When added to a part with a docking node, the radar configures itself as a docking radar, searching for targets whichever direction the docking port faces.
