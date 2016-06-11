@@ -87,9 +87,20 @@ The color shift mode will interpolate or switch between two color properties of 
 
 * **controlledTransform** -- Name of the transform the material on which will be affected.
 * **textureLayers** -- A comma-separated list of texture layers to affect, i.e. `_MainTex,_Emissive`.
-* **textureScaleStart**,**textureScaleEnd** -- `<x>,<y>` vectors denoting 'off' and 'on' scales of the texture. 
+* **textureScaleStart**,**textureScaleEnd** -- `<x>,<y>` vectors denoting 'off' and 'on' scales of the texture.
 
 Notice that texture shift and texture scale modes will work independently of each other on the same material.
+
+#### Alarm sounds
+
+In addition to the modes above, a VARIABLESET can have a sound attached to it that triggers when the variable is within its threshold.
+
+* **alarmSound** -- A sound URL. If present, this sound will start playing when the threshold is entered.
+* **alarmSoundVolume** -- Sound volume. Defaults to 0.5.
+* **alarmMustPlayOnce** -- A boolean, defaults to false. If true, the alarm sound must finish playing and cannot be interrupted by the threshold condition disappearing.
+* **alarmSoundLooping** -- A boolean. True if the alarm should loop when it's triggered. Defaults to false.
+* **alarmShutdownButton** -- The name of a collider clicking which with a mouse will stop the sound alarm. Stopping the sound will have no effect on the state of the animation. If the variable isn't present, there will be no way to stop the alarm.
+
 
 ### Example of usage
 For example, this will create a "lights are on" indicator lamp that will engage when external lights are on:
