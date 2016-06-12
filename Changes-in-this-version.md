@@ -76,5 +76,6 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 #### Known Issues
 * Running KSP in Windows with -force-glcore causes RPM shaders to fail to load, resulting in pink blocks instead of text (along with other visual artifacts).  Issue #521.
 * Text rendered with JSILabel doesn't receive shadows.  Issue #535.
+* Nav waypoint markers no longer appear on the PFD navball.  Issue #539.
 
 For prior changes, see [[Changes in previous versions]].
