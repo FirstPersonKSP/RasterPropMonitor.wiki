@@ -68,6 +68,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * `ELECOUTPUTALTERNATOR`, `ELECOUTPUTFUELCELL`, `ELECOUTPUTGENERATOR` and `ELECOUTPUTSOLAR` report power production from alternators, fuel cell (ModuleResourceConverter), generators, and solar panels, respectively.  Issue #540.
 * `CURRENTINTAKEAIRFLOW` reports the airflow of all enabled intakes in grams/second.  Issue #541.
 * Deployable solar panels can now be controlled through JSIInternalRPMButtons, and there are queries to determine if any deployable panels may be deployed, and whether any may be retracted.  Issue #545.
+* JSIHeadsUpDisplay cameras can also apply post-processing effects, the same as JSISteerableCamera.  To make the feature more useful, the monochrome modes have a parameter `_Opacity` that can control how opaque / transparent they are.  Issue #554.
 * `RANDOMNORMAL` returns a random number that approximates a normal distribution with a mean of 0 and a stddev of 1.
 * Monitors can use buttons located off-prop to select pages by including prop ID numbers to provide more flexibility in IVA design.
 
