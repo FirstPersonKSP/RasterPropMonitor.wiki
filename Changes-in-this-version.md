@@ -51,6 +51,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 
 #### Fixes
 * Various problems with docking and undocking have been resolved.  Issue #524.
+* JSIPilotAssistant.SetThrottleMode no longer incorrectly tried to change the horizontal hold mode; solution identified by DeputyLOL.  Issue #559.
 
 #### New Features
 * JSISteerableCamera now supports post-processing effect shaders with configurable parameters.  Current effects include grayscale (aka black-and-white), greenscale (aka night vision), a blur effect, and a noise effect (to simulate static in an analog television signal).  Additional effects are planned.  Issue #285.
