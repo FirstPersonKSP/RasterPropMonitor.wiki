@@ -273,11 +273,13 @@ There are two sets of these, for the body currently being orbited (ORBITBODY) an
 * **ORBITBODYSOI** -- Radius of the sphere of influence in meters.
 * **ORBITBODYGEEASL** -- Gravitational acceleration at sea level in *g*.
 * **ORBITBODYGM** -- Grav parameter: Gravitational constant G multiplied by mass in kilograms.
-* **ORBITBODYATMOSPHERETOP** -- Altitude of the top edge of atmosphere. Actual atmosphere often peters out slightly below that.
+* **ORBITBODYINDEX** -- The index in the FlightGlobals list that identifies the body.
+* **ORBITBODYATMOSPHERETOP** -- Altitude of the top edge of atmosphere. Actual atmosphere often peters out slightly below 
+that.
 * **ORBITBODYESCAPEVEL** -- Escape velocity.
 * **ORBITBODYAREA** -- Surface area.
 * **ORBITBODYSYNCORBITALTITUDE**, **ORBITBODYSYNCORBITVELOCITY**, **ORBITBODYSYNCORBITCIRCUMFERENCE** -- Parameters of the synchronous orbit around your current body, assuming one fits within it's sphere of influence. If it doesn't, the ALTITUDE will be equal to double.NaN, i.e. print as "NaN".
-* **TARGETBODYATMOSPHERE**, **TARGETBODYOXYGEN**, **TARGETBODYSCALEHEIGHT**, **TARGETBODYSURFACETEMP**, **TARGETBODYSURFACETEMPKELVIN**, **TARGETBODYRADIUS**, **TARGETBODYMASS**, **TARGETBODYROTATIONPERIOD**, **TARGETBODYSOI**, **TARGETBODYGEEASL**, **TARGETBODYGM**, **TARGETBODYATMOSPHERETOP**, **TARGETBODYESCAPEVEL**, **TARGETBODYAREA**, **TARGETBODYSYNCORBITALTITUDE**, **TARGETBODYSYNCORBITVELOCITY**, **TARGETBODYSYNCORBITCIRCUMFERENCE** -- Equivalents of the above for the targeted celestial body, always return -1 if the target is not a celestial body of if there's no target.
+* **TARGETBODYATMOSPHERE**, **TARGETBODYOXYGEN**, **TARGETBODYSCALEHEIGHT**, **TARGETBODYSURFACETEMP**, **TARGETBODYSURFACETEMPKELVIN**, **TARGETBODYRADIUS**, **TARGETBODYMASS**, **TARGETBODYROTATIONPERIOD**, **TARGETBODYSOI**, **TARGETBODYGEEASL**, **TARGETBODYGM**, **TARGETBODYINDEX**, **TARGETBODYATMOSPHERETOP**, **TARGETBODYESCAPEVEL**, **TARGETBODYAREA**, **TARGETBODYSYNCORBITALTITUDE**, **TARGETBODYSYNCORBITVELOCITY**, **TARGETBODYSYNCORBITCIRCUMFERENCE** -- Equivalents of the above for the targeted celestial body, always return -1 if the target is not a celestial body of if there's no target.
 
 ## Protractor
 
