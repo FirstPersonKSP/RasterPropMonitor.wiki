@@ -63,6 +63,7 @@ This module is part of the core RPM DLL.  It provides access to some functionali
 * **TrimNeutralState** -- Returns true if all three trim settings are less than 1% (between -1% and +1%).
 * **SetAllTrimNeutral**, **SetPitchTrimNeutral**, **SetRollTrimNeutral**, **SetYawTrimNeutral** -- Neutralize all trim settings, or each axis individually.
 * **SetPitchTrim**, **SetRollTrim**, **SetYawTrim** -- Set the corresponding axis's trim to the desired percentage (from -100 to +100 - values outside of that range are clamped).
+* **SetEnginesPrimaryMode**/**GetEnginesPrimaryMode** -- Used to toggle multi-mode engines, and determine whether any active engines are operating in primary mode (if no MME engines are active, it will return true).
 * **SetDeploySolarPanels**/**GetDeploySolarPanels** -- Used to deploy and retract deployable solar panels.
 * **SolarPanelsDeployable**/**SolarPanelsRetractable** -- Returns 1 when there is at least one solar panel that may be deployed or retracted, respectively.
 
