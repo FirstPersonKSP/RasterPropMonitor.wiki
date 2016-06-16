@@ -58,3 +58,16 @@ If the radar is switched off while a target is selected and `trackWhileOff` is f
 If `restrictTracking` is true, the target must remain within the cone of the radar, and within range, in order to keep tracking it.  This rule applies even to targets that the radar wouldn't normally track.
 
 This radar does not model real-world sensor behaviors (detecting larger targets at longer distances), since I am trying to keep the computational overhead to a minimum.
+
+### JSIThrustReverser
+
+This module is added to a part (usually an engine) that has a ModuleAnimateGeneric module on it.  Adding this module allows RasterPropMonitor to query the state of the animation (which is what controls the thrust reverser) and to toggle that animation.  JSIThrustReverser does not *require* that the part it is added to contains an engine, so it is possible to add this module to other animated parts so that they can be triggered with any thrust reverser controls.
+
+There are no configuration options:
+
+```
+MODULE
+{
+  name = JSIThrustReverser
+}
+```
