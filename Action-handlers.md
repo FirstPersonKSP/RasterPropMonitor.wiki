@@ -39,10 +39,7 @@ This module is part of the core RPM DLL.  It provides access to some functionali
 * **ButtonActivateReserves**/**ButtonActivateReservesState** -- Turns on all resources that were disabled by the player (for instance, by right-clicking on a monopropellant tank, and clicking on the small icon next to the tank's capacity to prevent it from being used).  The button is 'on' when there is at least one resource whose flow was disabled.
 * **ButtonClearNodes**/**ButtonClearNodesState** -- Clears all maneuver nodes on the current vessel.  The button is 'on' when there is at least one valid maneuver node.
 * **ButtonClearTarget**/**ButtonClearTargetState** -- Clears the current target.  The button is 'on' when there is a valid target.
-* **ButtonCutThrottle**/**ButtonCutThrottleState** -- Cuts the throttle (sets it to 0%).  The button state returns '1' when the throttle is already at or below 1%.
-* **ButtonEnableEngines**/**ButtonEnableEnginesState** -- Turns on all engines on the current stage, the same as right-clicking each engine and selecting "Activate".  When engines are on, the button turns off all engines on any stage that have been activated and can be turned off (SRBs, for instance, are not affected).
 * **ButtonEnableElectricGenerator**/**ButtonEnableElectricGeneratorState** -- Turns on all electrical generators (ModuleGenerator or ModuleResourceConverters that produce ElectricCharge).  The button state returns `1` when at least one such generator is active.
-* **ButtonFullThrottle**/**ButtonFullThrottleState** -- Sets the throttle to full (100%).  The button state returns `1` when the throttle is already at or above 99%.
 * **ButtonPrecisionMode**/**ButtonPrecisionModeState** -- Sets / clears precision input mode.
 * **ButtonSpeedMode**/**ButtonSpeedModeState** -- Toggles the speed mode between orbital, surface, and target.  The button is 'on' at all times.
 * **ButtonStageLock**/**ButtonStageLockState** -- Toggles stage locking (preventing staging), the same as alt-L.  The button is 'on' when staging is locked, and off otherwise.
@@ -57,24 +54,38 @@ This module is part of the core RPM DLL.  It provides access to some functionali
 * **ButtonSASModeAntiTarget**/**ButtonSASModeAntiTargetState** -- Enables SAS AntiTarget mode.
 * **ButtonSASModeManeuver**/**ButtonSASModeManeuverState** -- Enables SAS Maneuver mode.
 * **GetSASMode**/**SetSASMode** -- For use with JSINumericInput and `transfer` JSIActionGroupSwitch modules, these methods allow getting and setting the SAS mode using a numeric value: StabilityAssist = 0, Prograde = 1, Retrograde = 2, Normal = 3, Antinormal = 4, RadialIn = 5, RadialOut = 6, Target = 7, AntiTarget = 8, Maneuver = 9.  Some modes may not work (for instance, Maneuver does nothing if there's no maneuver node).
-* **GimbalLock**/**GimbalLockState** -- Turns on/off gimbals on all of the active engines.  The state method is 'on' when at least one active gimbal is locked.
+at least one active gimbal is locked.
 * **RadarEnable**/**RadarEnableState** -- Enables/Disables all JSIRadar modules on the craft; returns true when any radar is enabled.
 * **RecoverVessel**/**CanRecoverVessel** -- Recovers a vessel when it is recoverable (landed on Kerbin); returns true when the vessel may be recovered.
 * **TrimNeutralState** -- Returns true if all three trim settings are less than 1% (between -1% and +1%).
 * **SetAllTrimNeutral**, **SetPitchTrimNeutral**, **SetRollTrimNeutral**, **SetYawTrimNeutral** -- Neutralize all trim settings, or each axis individually.
 * **SetPitchTrim**, **SetRollTrim**, **SetYawTrim** -- Set the corresponding axis's trim to the desired percentage (from -100 to +100 - values outside of that range are clamped).
-* **SetEnginesPrimaryMode**/**GetEnginesPrimaryMode** -- Used to toggle multi-mode engines, and determine whether any active engines are operating in primary mode (if no MME engines are active, it will return true).
-* **SetThrottleLimit** -- Used to set the throttle limit slider on the engines.  Valid numbers range 0 - 100.
 * **SetDeploySolarPanels**/**GetDeploySolarPanels** -- Used to deploy and retract deployable solar panels.
 * **SolarPanelsDeployable**/**SolarPanelsRetractable** -- Returns 1 when there is at least one solar panel that may be deployed or retracted, respectively.
 * **SolarPanelState** -- Returns a number representing the current state of deployable solar panels.  If different types of deployable solar panels are installed that deploy at different speeds, or if different panels are kept at different deployment states, this value may not accurate.  Returns -1 if no deployable solar panels are found, 0 for 'retracted', 1 for 'extended', 2 for 'retracting', 3 for 'extending', and 4 for 'broken'.  These values are taken directly from KSP's numeric table.
-* **LandingGearState** -- Similar to `SolarPanelState`, but reporting the state of retractable landing gear.
-* **LandingGearPosition** -- provides a numeric value between 0 and 1 describing the current position of the landing gear, with 0 being retracted and 1 being extended.
 
 #### Docking control
 RPM can control a docking port using these callback methods, with some limitations.  Since only one docking port can be controlled at a time with these callbacks, RPM will select a docking port that is the current reference transformation (if the current reference has a docking port).  Otherwise, it will select the first docking port that belongs to the same vessel as the current IVA.  In other words, once you dock to a space station, RPM will not let you control one of the space station's docking ports (unless you select it as the reference transform).  if you have multiple docking ports on your craft, RPM will select the first one it finds in the parts list (which may or may not be the same each time - if you have multiple docking ports, you should be selecting a reference part before using these methods).
 * **DockUndock** / **DockDetach** -- Undocks the spacecraft (in the first method) or detaches the object attached to the docking port's node (in the second method), provided the parameter being passed is "false".
 * **DockAttached** / **DockDocked** / **DockReady** -- Returns '1' if there is an object pre-attached to the dock (something that was attached in the VAB), if there is a craft docked to the dock, or if the dock is ready for docking, respectively.
+
+#### Engine Control
+* **ButtonCutThrottle**/**ButtonCutThrottleState** -- Cuts the throttle (sets it to 0%).  The button state returns '1' when the throttle is already at or below 1%.
+* **ButtonEnableEngines**/**ButtonEnableEnginesState** -- Turns on all engines on the current stage, the same as right-clicking each engine and selecting "Activate".  When engines are on, the button turns off all engines on any stage that have been activated and can be turned off (SRBs, for instance, are not affected).
+* **ButtonFullThrottle**/**ButtonFullThrottleState** -- Sets the throttle to full (100%).  The button state returns `1` when the throttle is already at or above 99%.
+* **GimbalLock**/**GimbalLockState** -- Turns on/off gimbals on all of the active engines.  The state method is 'on' when
+the gimbal is locked.
+* **SetEnginesPrimaryMode**/**GetEnginesPrimaryMode** -- Used to toggle multi-mode engines, and determine whether any active engines are operating in primary mode (if no MME engines are active, it will return true).
+* **SetThrottleLimit** -- Used to set the throttle limit slider on the engines.  Valid numbers range 0 - 100.
+* **SetThrustReverser**/**GetThrustReverserEnabled** -- Reports status of and allows changes to animations registered with JSIThrustReverser [[Part Modules]].
+
+#### Wheel / Landing Gear State
+* **LandingGearState** -- Similar to `SolarPanelState`, but reporting the state of retractable landing gear.
+* **LandingGearPosition** -- provides a numeric value between 0 and 1 describing the current position of the landing gear, with 0 being retracted and 1 being extended.
+* **GetWheelsDamaged** -- Returns 1 if any wheels are currently damaged.
+* **GetWheelsRepairable** -- Returns 1 if any wheels may be repaired (not that they *need* repaired, just that someone can repair them if they need it).
+* **GetWheelStress** -- Returns the stress value of the most stressed wheel on the vessel (ranging from 0 to 100?).
+* **GetWheelBrakes**/**SetWheelBrakes** -- Returns and changes the brake force tweakable for the wheels on the vessel.
 
 ### JSIKAC
 
