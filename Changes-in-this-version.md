@@ -56,7 +56,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 #### New Features
 * JSISteerableCamera now supports post-processing effect shaders with configurable parameters.  Current effects include grayscale (aka black-and-white), greenscale (aka night vision), a blur effect, and a noise effect (to simulate static in an analog television signal).  Additional effects are planned.  Issue #285.
 * The JSIHeadsUpDisplay ladder can now be shifted from the center of the window by using the config field `horizonOffset`.    In addition, it can be turned on and off using `horizonEnableVariable` and `horizonEnableRange`. Issue #418.
-* JSIInternalRPMButtons `GetEnginesPrimaryMode` and `SetEnginesPrimaryMode` reports whether any multimode engines are running in primary mode, and toggles all active MME, respectively.  Issue #430.
+* JSIInternalRPMButtons `GetEnginesPrimaryMode` and `SetEnginesPrimaryMode` reports whether any multimode engines are running in primary mode, and toggles all active MME, respectively.  Throttle setting can now be set using a numeric value.  Thrust reverser animations can now be tracked and controlled through JSIInternalRPMButtons.  Issue #430.
 * JSISetInternalCameraFOV can be used to control hiding a Kerbal's head or entire body while in IVA, with per-seat settings.  Issue #437.
 * RasterPropMonitor now uses an AssetBundle to contain all of the shaders and fonts used by the mod, which brings RPM into compliance with Unity 5.  Issue #477.
 * The JSILabel module replaces JSIVariableLabel and JSISwitchableVariableLabel with more configuration options, including font selection and alignment, as well as non-emissive text.  Issue #486.
@@ -72,6 +72,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * JSIHeadsUpDisplay cameras can also apply post-processing effects, the same as JSISteerableCamera.  To make the feature more useful, the monochrome modes have a parameter `_Opacity` that can control how opaque / transparent they are.  Issue #554.
 * `PERIODRANDOM_#` functions the same as `RANDOM`, except the value is updated every '#' update ticks, allowing for a low-frequency random number (good for blinking lights).  Issue #556.
 * `ORBITBODYINDEX` and `TARGETBODYINDEX` return the index in the FlightGlobals table for the body the vessel is currently orbiting and the index for the currently-targeted celestial body (or -1 if there is no target, or it's not a body).  The indices are written to the log when RasterPropMonitor debug logging is enabled.  Issue #561.
+* Deployable landing gear status and position can be queried through JSIInternalRPMButtons.  Wheel damage state, repairability state, and current stress can all be queried through JSIInternalRPMButtons, as well.  Likewise, the brake force tweakable can be queried and changed.  Issue #562.
 * `RANDOMNORMAL` returns a random number that approximates a normal distribution with a mean of 0 and a stddev of 1.
 * Monitors can use buttons located off-prop to select pages by including prop ID numbers to provide more flexibility in IVA design.
 
