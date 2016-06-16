@@ -47,7 +47,9 @@ With great power comes a long developer's manual. RPM contains tools for creatin
     * [[JSIPilotAssistant]]
   * [[Part modules]]
     * JSIExternalCameraSelector
+    * JSIFlashModule
     * JSIRadar
+    * JSIThrustReverser
   * [[Page handlers]]
     * RasterPropMonitorComputer
     * JSIFlightLog
