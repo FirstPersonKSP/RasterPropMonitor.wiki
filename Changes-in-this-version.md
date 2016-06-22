@@ -1,4 +1,4 @@
-### Upcoming Changes in RasterPropMonitor v0.27.0
+### Changes in RasterPropMonitor v0.27.0
 For KSP 1.1.3 - RPM Build #xxxxx
 
 RasterPropMonitor integrates with the following mods, providing additional control and information options when these mods are available. None of these mods are required - they simply provide additional IVA control or information options. Versions indicate the version of the mod that RPM was tested against.  ~~Strikethrough~~ indicates versions previously known to work which may not work now.
