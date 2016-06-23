@@ -1,5 +1,5 @@
 ### Changes in RasterPropMonitor v0.27.0
-For KSP 1.1.3 - RPM Build #xxxxx
+For KSP 1.1.3 - RPM Build #35259
 
 RasterPropMonitor integrates with the following mods, providing additional control and information options when these mods are available. None of these mods are required - they simply provide additional IVA control or information options. Versions indicate the version of the mod that RPM was tested against.  ~~Strikethrough~~ indicates versions previously known to work which may not work now.
 
@@ -14,11 +14,11 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 #### Major Changes
 * Persistent variables and RPM's variable query pipeline have changed.  Ships in existing save games will "forget" settings, so you will need to flip a few switches to get everything back to where it was.
 * The shell modules for JSITransparentPod and JSINonTransparentPod that provided warnings that obsolete modules were installed have been removed, since they caused problems for other mods.
-* The foundations of this mod were completely redesigned with this update.  For most users, performance should be improved (particularly with complex IVAs, such as alexustas's ALCOR lander and Mk1-2 IVA - the example IVA included in this mod will not be impacted much).
+* The foundations of this mod were redesigned with this update.  For most users, performance should be improved (particularly with complex IVAs, such as alexustas's ALCOR lander and Mk1-2 IVA - the example IVA included in this mod will not be impacted much).
 
 #### Fixes
 * Various problems with docking and undocking have been resolved.  Issue #524.
-* JSIPilotAssistant.SetThrottleMode no longer incorrectly tried to change the horizontal hold mode; solution identified by DeputyLOL.  Issue #559.
+* JSIPilotAssistant.SetThrottleMode no longer incorrectly tries to change the horizontal hold mode; solution identified by DeputyLOL.  Issue #559.
 
 #### New Features
 * JSISteerableCamera now supports post-processing effect shaders with configurable parameters.  Current effects include grayscale (aka black-and-white), greenscale (aka night vision), a blur effect, and a noise effect (to simulate static in an analog television signal).  Additional effects are planned.  Issue #285.
