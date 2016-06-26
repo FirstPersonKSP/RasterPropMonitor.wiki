@@ -63,6 +63,6 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * RealChute v1.4.1.1
 
 ####Fixes
-* `RADARALTVERTSPEED` no longer gets stuck reporting NaN or Infinity.
+* `RADARALTVERTSPEED` no longer gets stuck reporting NaN or Infinity.  Issue #575.
 
 For prior changes, see [[Changes in previous versions]].
