@@ -54,7 +54,7 @@ For KSP 1.1.3 - RPM Build #xxxxx
 
 RasterPropMonitor integrates with the following mods, providing additional control and information options when these mods are available. None of these mods are required - they simply provide additional IVA control or information options. Versions indicate the version of the mod that RPM was tested against.  ~~Strikethrough~~ indicates versions previously known to work which may not work now.
 
-* Chatterer v0.9.8
+* Chatterer v0.9.90
 * Docking Port Alignment Indicator v6.4
 * Ferram Aerospace Research v0.15.6.1
 * Kerbal Alarm Clock v3.7.1
@@ -64,5 +64,8 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 
 ####Fixes
 * `RADARALTVERTSPEED` no longer gets stuck reporting NaN or Infinity.  Issue #575.
+
+#### New Features
+* CUSTOM_ variables can test inputs for being NaN or Inf.  Issue #580.
 
 For prior changes, see [[Changes in previous versions]].
