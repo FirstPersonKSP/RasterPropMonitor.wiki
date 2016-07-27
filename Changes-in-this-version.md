@@ -67,5 +67,6 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 
 #### New Features
 * CUSTOM_ variables can test inputs for being NaN or Inf.  Issue #580.
+* JSIVariableAnimator has an experimental mode that may reduce overhead, although some props (generally some types of blinking lights) will behave differently.  This mode may be enabled by editing rpm-config.cfg and adding `UseNewVariableAnimator = true` to the config file.  Feedback on this change would be appreciated.
 
 For prior changes, see [[Changes in previous versions]].
