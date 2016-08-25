@@ -66,7 +66,9 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * `RADARALTVERTSPEED` no longer gets stuck reporting NaN or Infinity.  Issue #575.
 
 #### New Features
+* JSIVariableAnimator has an experimental mode that may reduce overhead, although some props (generally some types of blinking lights) will behave differently.  This mode may be enabled by editing rpm-config.cfg and adding `UseNewVariableAnimator = true` to the config file.  Feedback on this change would be appreciated.  Issue #564.
 * CUSTOM_ variables can test inputs for being NaN or Inf.  Issue #580.
-* JSIVariableAnimator has an experimental mode that may reduce overhead, although some props (generally some types of blinking lights) will behave differently.  This mode may be enabled by editing rpm-config.cfg and adding `UseNewVariableAnimator = true` to the config file.  Feedback on this change would be appreciated.
+* `TARGETSAMESOI` returns 1 if the current target is in the same SoI as the vessel, or 0 if it is not, or if there is no target.  Issue #588.
+* Courtesy linuxgurugamer, two newer Hullcam models now work with RPM's ExtCam feature.  Issue #589.
 
 For prior changes, see [[Changes in previous versions]].
