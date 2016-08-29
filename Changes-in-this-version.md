@@ -64,6 +64,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 
 ####Fixes
 * `RADARALTVERTSPEED` no longer gets stuck reporting NaN or Infinity.  Issue #575.
+* JSISetInternalCameraFOV now correctly re-hides Kerbals when exiting / entering IVA.  Issue #582.
 
 #### New Features
 * JSIVariableAnimator has an experimental mode that may reduce overhead, although some props (generally some types of blinking lights) will behave differently.  This mode may be enabled by editing rpm-config.cfg and adding `UseNewVariableAnimator = true` to the config file.  Feedback on this change would be appreciated.  Issue #564.
