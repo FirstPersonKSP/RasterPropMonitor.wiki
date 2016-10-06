@@ -39,6 +39,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * ~~RealChute v1.4.1.1~~
 
 ####FIXES
-* Compatible with KSP 1.2
+* RPM works with -force-glcore.  Issue #539.
+* Compatible with KSP 1.2.  Issue #592.
 
 For prior changes, see [[Changes in previous versions]].
