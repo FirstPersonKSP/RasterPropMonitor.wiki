@@ -38,6 +38,9 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * ~~Pilot Assistant v1.12.5~~
 * ~~RealChute v1.4.1.1~~
 
+####BREAKING CHANGE
+* **ATTENTION IVA MAKERS**: Due to KSP's change from TextMesh to TextMeshPro, the color tags (eg `[#00ff00]` *must* be changed to an HTML-style format `<color=#00ff00>`).
+
 ####FIXES
 * RPM works with -force-glcore.  Issue #521.
 * Compatible with KSP 1.2.  Issue #592.
