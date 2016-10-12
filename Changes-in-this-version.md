@@ -3,10 +3,10 @@ For KSP 1.2 - RPM Build #29319
 
 RasterPropMonitor integrates with the following mods, providing additional control and information options when these mods are available. None of these mods are required - they simply provide additional IVA control or information options. Versions indicate the version of the mod that RPM was tested against.  ~~Strikethrough~~ indicates versions previously known to work which may not work now.
 
-* ~~Chatterer v0.9.90~~
+* Chatterer v0.9.91
 * ~~Docking Port Alignment Indicator v6.4~~
 * ~~Ferram Aerospace Research v0.15.6.1~~
-* ~~Kerbal Alarm Clock v3.7.1~~
+* Kerbal Alarm Clock v3.8.0
 * ~~MechJeb v2.5.8~~
 * ~~Pilot Assistant v1.12.5~~
 * ~~RealChute v1.4.1.1~~
