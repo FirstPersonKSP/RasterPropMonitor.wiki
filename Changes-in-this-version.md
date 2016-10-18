@@ -9,7 +9,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * Kerbal Alarm Clock v3.8.0
 * ~~MechJeb v2.5.8~~
 * ~~Pilot Assistant v1.12.5~~
-* ~~RealChute v1.4.1.1~~
+* RealChute v1.4.1.2
 
 #### BREAKING CHANGE
 * **ATTENTION IVA MAKERS**: Due to KSP's change from TextMesh to TextMeshPro, the color tags (eg `[#00ff00]` *must* be changed to an HTML-style format `<color=#00ff00>`).
