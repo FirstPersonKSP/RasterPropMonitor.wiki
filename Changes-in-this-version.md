@@ -8,7 +8,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * ~~Ferram Aerospace Research v0.15.6.1~~
 * Kerbal Alarm Clock v3.8.0
 * ~~MechJeb v2.5.8~~
-* ~~Pilot Assistant v1.12.5~~
+* Pilot Assistant v1.13.0 (unverified - my PA tester is unavailable)
 * RealChute v1.4.1.2
 
 #### BREAKING CHANGE
@@ -17,6 +17,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 #### FIXES
 * RPM works with -force-glcore.  Issue #521.
 * Compatible with KSP 1.2.  Issue #592.
+* Included fonts were re-exported to their correct size to fix the blurry fonts.  Issue #596.
 
 ### Upcoming Changes in RasterPropMonitor v0.28.1
 For KSP 1.2 - RPM Build #xxxxx
@@ -28,10 +29,10 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * ~~Ferram Aerospace Research v0.15.6.1~~
 * Kerbal Alarm Clock v3.8.0
 * ~~MechJeb v2.5.8~~
-* ~~Pilot Assistant v1.12.5~~
+* Pilot Assistant v1.13.0 (unverified - my PA tester is unavailable)
 * RealChute v1.4.1.2
 
 #### FIXES
-* Included fonts were re-exported to their correct size to fix the blurry fonts.  Issue #596.
+* None yet.
 
 For prior changes, see [[Changes in previous versions]].
