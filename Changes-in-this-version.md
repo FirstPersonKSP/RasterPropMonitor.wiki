@@ -29,7 +29,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * Kerbal Alarm Clock v3.8.0
 * ~~MechJeb v2.5.8~~
 * ~~Pilot Assistant v1.12.5~~
-* ~~RealChute v1.4.1.1~~
+* RealChute v1.4.1.2
 
 #### FIXES
 * Included fonts were re-exported to their correct size to fix the blurry fonts.  Issue #596.
