@@ -14,10 +14,14 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 #### BREAKING CHANGE
 * **ATTENTION IVA MAKERS**: Due to KSP's change from TextMesh to TextMeshPro, the color tags (eg `[#00ff00]` *must* be changed to an HTML-style format `<color=#00ff00>`).
 
+#### CHANGES
+* Patches for HullCam VDS are now being maintained in the HullCam mod, so the RPM external camera patches have been removed.  Issue #602.
+
 #### FIXES
 * RPM works with -force-glcore.  Issue #521.
-* Compatible with KSP 1.2.  Issue #592.
+* Compatible with KSP 1.2.  Issue #592, #601.
 * Included fonts were re-exported to their correct size to fix the blurry fonts.  Issue #596.
+* A bug in reflection that was exposed by Contract Configurator has been fixed.  Issue #600.
 
 ### Upcoming Changes in RasterPropMonitor v0.28.1
 For KSP 1.2 - RPM Build #xxxxx
