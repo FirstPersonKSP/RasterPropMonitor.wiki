@@ -1,14 +1,14 @@
 ### Changes in RasterPropMonitor v0.28.0
 For KSP 1.2 - RPM Build #13911
 
-RasterPropMonitor integrates with the following mods, providing additional control and information options when these mods are available. None of these mods are required - they simply provide additional IVA control or information options. Versions indicate the version of the mod that RPM was tested against.  ~~Strikethrough~~ indicates versions previously known to work which may not work now.
+RasterPropMonitor integrates with the following mods, providing additional control and information options when these mods are available. None of these mods are required - they simply provide additional IVA control or information options. Versions indicate the version of the mod that RPM was tested against.  ~~Strikethrough~~ indicates versions previously known to work that may or may not work now.
 
 * Chatterer v0.9.91
 * Docking Port Alignment Indicator v6.5
-* ~~Ferram Aerospace Research v0.15.6.1~~
+* ~~Ferram Aerospace Research v0.15.7.2~~
 * Kerbal Alarm Clock v3.8.0
 * ~~MechJeb v2.5.8~~
-* Pilot Assistant v1.13.0 (unverified - my PA tester is unavailable)
+* Pilot Assistant v1.13.0
 * RealChute v1.4.1.2
 
 #### BREAKING CHANGE
@@ -26,7 +26,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 ### Upcoming Changes in RasterPropMonitor v0.28.1
 For KSP 1.2 - RPM Build #xxxxx
 
-RasterPropMonitor integrates with the following mods, providing additional control and information options when these mods are available. None of these mods are required - they simply provide additional IVA control or information options. Versions indicate the version of the mod that RPM was tested against.  ~~Strikethrough~~ indicates versions previously known to work which may not work now.
+RasterPropMonitor integrates with the following mods, providing additional control and information options when these mods are available. None of these mods are required - they simply provide additional IVA control or information options. Versions indicate the version of the mod that RPM was tested against.  ~~Strikethrough~~ indicates versions previously known to work that may or may not work now.
 
 * Chatterer v0.9.91
 * Docking Port Alignment Indicator v6.5
