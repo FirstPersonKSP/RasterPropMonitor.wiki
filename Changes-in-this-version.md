@@ -19,6 +19,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 
 #### FIXES
 * RPM works with -force-glcore.  Issue #521.
+* Fixed an error with global variables causing null dereference exceptions.  Issue #560.
 * Compatible with KSP 1.2.  Issue #592, #601.
 * Included fonts were re-exported to their correct size to fix the blurry fonts.  Issue #596.
 * A bug in reflection that was exposed by Contract Configurator has been fixed.  Issue #600.
