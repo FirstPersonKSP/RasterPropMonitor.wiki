@@ -1,5 +1,5 @@
 ### Changes in RasterPropMonitor v0.28.0
-For KSP 1.2 - RPM Build #13911
+For KSP 1.2 - RPM Build #18220
 
 RasterPropMonitor integrates with the following mods, providing additional control and information options when these mods are available. None of these mods are required - they simply provide additional IVA control or information options. Versions indicate the version of the mod that RPM was tested against.  ~~Strikethrough~~ indicates versions previously known to work that may or may not work now.
 
@@ -23,6 +23,12 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * Compatible with KSP 1.2.  Issue #592, #601.
 * Included fonts were re-exported to their correct size to fix the blurry fonts.  Issue #596.
 * A bug in reflection that was exposed by Contract Configurator has been fixed.  Issue #600.
+* The texture and config for the JSI Primitive External Camera have been updated to work with the new Squad model.  Issue #611.
+
+#### KNOWN ISSUES
+* Ferram Aerospace Research integration is not confirmed (FAR for KSP 1.2.x has not been officially released).  Issue #593.
+* Pilot Assistant integration may or may not work (unable to test locally).  Issue #593.
+* Text rendering quality may or may not be good on some props (have not reproduced it locally).  Issue #596.
 
 ### Upcoming Changes in RasterPropMonitor v0.28.1
 For KSP 1.2 - RPM Build #xxxxx
