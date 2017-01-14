@@ -44,6 +44,6 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * RealChute v1.4.1.2
 
 #### FIXES
-* None yet.
+* The mk1 demo cockpit has had its hatch rotated 90 degrees so it doesn't look so odd, thanks to hidude398.  Issue #619.
 
 For prior changes, see [[Changes in previous versions]].
