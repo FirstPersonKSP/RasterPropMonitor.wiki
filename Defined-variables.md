@@ -171,6 +171,12 @@ Maneuver node values only report on the first maneuver node if more than one is 
   * `EXPERIENCE` is the amount of experience the crewmember has in his job.
 * **CREWLOCAL_**<*id*>**_**<...> -- Same, but for the seats in the local pod only, rather than global for the entire vessel.
 
+## CommNet
+
+* **COMMNETCONNECTED** -- Returns 1 if the vessel is connected to CommNet.
+* **COMMNETSIGNALSTRENGTH** -- Returns the CommNet signal strength (between 0 and 1).
+* **COMMNETVESSELCONTROLSTATE** -- Returns the current control state of the vessel.  0 = `NONE`, 2 = `PROBE`, 4 = `KERBAL`, 8 = `PARTIAL`, 10 = `PROBE PARTIAL`, 12 = `KERBAL PARTIAL`, 16 = `FULL`, 18 = `PROBE FULL`, 20 = `KERBAL FULL`.  (In all likelihood, 0, 10, 12, 18, and 20 are the most likely results)
+
 ## Coordinates
 
 * **LATITUDE** -- Latitude of the vessel in degrees. Negative is south.
