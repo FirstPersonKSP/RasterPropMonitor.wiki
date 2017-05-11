@@ -8,7 +8,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * ~~Ferram Aerospace Research v0.15.6.1~~
 * Kerbal Alarm Clock v3.8.3
 * MechJeb v2.6.0
-* ~~Pilot Assistant v1.13.0~~
+* Pilot Assistant v1.13.1
 * RealChute v1.4.1.2
 
 #### FIXES
