@@ -18,6 +18,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * Recompiled for KSP 1.3.0. Issue #624.
 * Fixed JSILabel crashing some Macs.  Issue #631.
 * Fixed JSIVariableLabel and JSISwitchableVariableLabel text orientation.  Issue #632.
+* JSIVariableAnimators using a power-off animation correctly initialized when starting with depleted power.  Issue #635.
 
 #### OTHER CHANGES
 * Updated asset bundle and shaders.  New asset bundle now includes LiberationSans-Regular and LiberationSans-Bold fonts.
