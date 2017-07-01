@@ -1,5 +1,5 @@
 ### Changes in RasterPropMonitor v0.29.0
-For KSP 1.3.0 - RPM Build #13830 beta 2
+For KSP 1.3.0 - RPM Build #11864 beta 3
 
 RasterPropMonitor integrates with the following mods, providing additional control and information options when these mods are available. None of these mods are required. Versions indicate the version of the mod that RPM was tested against.  ~~Strikethrough~~ indicates versions previously known to work that may or may not work now.
 
