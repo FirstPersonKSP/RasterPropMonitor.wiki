@@ -11,6 +11,9 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * ~~Pilot Assistant v1.13.0~~
 * RealChute v1.4.4
 
+#### KNOWN ISSUES
+* Shaders do not work on at least some Linux distros.  Most likely will require changing asset bundle management.  Issue #634.
+
 #### FIXES
 * Recompiled for KSP 1.3.0. Issue #624.
 * Fixed JSILabel crashing some Macs.  Issue #631.
