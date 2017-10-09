@@ -1,3 +1,26 @@
+### Changes in RasterPropMonitor v0.29.0
+For KSP 1.3.0 - RPM Build #12445
+
+RasterPropMonitor integrates with the following mods, providing additional control and information options when these mods are available. None of these mods are required. Versions indicate the version of the mod that RPM was tested against.  ~~Strikethrough~~ indicates versions previously known to work that may or may not work now.
+
+* Chatterer v0.9.93
+* Docking Port Alignment Indicator v6.7.0
+* ~~Ferram Aerospace Research v0.15.8~~
+* Kerbal Alarm Clock v3.8.5
+* MechJeb v2.6.1
+* ~~Pilot Assistant v1.13.0~~
+* RealChute v1.4.4
+
+#### FIXES
+* Recompiled for KSP 1.3.0. Issue #624.
+* Fixed JSILabel crashing some Macs.  Issue #631.
+* Fixed JSIVariableLabel and JSISwitchableVariableLabel text orientation.  Issue #632.
+* Shaders finally work on Linux distros.  Issue #634.
+* JSIVariableAnimators using a power-off animation correctly initialized when starting with depleted power.  Issue #635.
+
+#### OTHER CHANGES
+* Updated asset bundle and shaders.  New asset bundle now includes LiberationSans-Regular and LiberationSans-Bold fonts as cross-platform replacements for Arial.
+
 ### Changes in RasterPropMonitor v0.28.1
 For KSP 1.2.2 - RPM Build #22030
 
