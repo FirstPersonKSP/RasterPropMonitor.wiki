@@ -1,6 +1,6 @@
 Because different IVA developers have different needs for their warning indicators and data displays, RasterPropMonitor allows the creation of custom variables.  One category of custom variable is called a Custom Variable.  These variables report Boolean values (true or false) based on one or more [[defined variables]].  Another type of custom variable is a Mapped Variable.  A Mapped Variable takes a source variable and range, and it converts it to a destination variable and range.  One use of this feature is to allow an IVA maker to control displacements of information on a text display based on any source variable.  The third type of custom variable is the Math Variable.  The Math Variable takes one or more defined variables, and it applies a mathematical operators to those variables, returning the result.  This can be used to add values together, convert into different units, etc.  As a fourth option, a Select Variable allows a single named variable to represent multiple values, depending on the settings of other variables.  This feature is similar to the core SELECTEDSPEED variable, which reports the current speed (surface, orbital, target relative) depending on the 'mode' of the stock navball's speed indicator.
 
-##Creating a Custom Variable
+## Creating a Custom Variable
 A custom variable is defined in a CFG file.  This file may be placed anywhere in the KSP GameData directory structure, and it may be placed in a file that has prop configurations or other part configs.  This allows the IVA designer to place the custom variable definition in the same file as the props that use it.  However, they can also be placed anywhere else that is convenient.  The only requirement is that they must be in a .cfg file, so KSP will add it to the game database.
 
 A custom variable consists of a `name`, an `operator`, and one or more source variables.  The source variables consist of a variable `name` and a `range`.  These values are all defined below, after the example.
@@ -23,7 +23,7 @@ NOTE: Custom variables use an optimization to speed up evaluation under certain 
       }
     }
 
-###RPM_CUSTOM_VARIABLE
+### RPM_CUSTOM_VARIABLE
 The RPM_CUSTOM_VARIABLE node defines a custom variable.  It tells RasterPropMonitor the name of the custom variable, and how the source variables are combined to generate the result.
 
 * `name` -- The name of the custom variable.  When used in RPM, this name is prefixed by `CUSTOM_`.  For the example above, the prop would use the variable name `CUSTOM_GROUND_PROXIMITY_ALERT`.
@@ -48,7 +48,7 @@ Like the Custom Variable, a Mapped Variable is defined in a config file somewher
       mappedRange = 0,1
     }
 
-###RPM_MAPPED_VARIABLE
+### RPM_MAPPED_VARIABLE
 An RPM_MAPPED_VARIABLE node defined a mapped variable.  It maps the value in sourceVariable between the values defined in sourceRange to the range of values in mappedRange, and it uses the mappedVariable as the name of the new custom value.
 
 * `sourceVariable` -- The name of the variable to query.  Like a Custom Variable, you may use any variable here, including other mapped variables, so you could cause Bad Things to happen if you have to variables referring to each other.
@@ -70,7 +70,7 @@ RPM_MATH_VARIABLE
 }
 ```
 
-###RPM_MATH_VARIABLE
+### RPM_MATH_VARIABLE
 An RPM_MATH_VARIABLE defines the Math Variable.  It consists of at least three entries: the `name`, the `operator`, and one or more `sourceVariable`.
 
 * `name` -- The name of the variable.  When used in RPM, this name is prefixed with 'MATH_', so the example above would be accessed as 'MATH_ALTITUDE_FEET'.
@@ -92,7 +92,7 @@ An RPM_MATH_VARIABLE defines the Math Variable.  It consists of at least three e
 * `MININDEX` returns the index of the smallest listed variable (starting with '0' for the first variable, '1' for the next, etc).
 
 
-##Creating a Select Variable
+## Creating a Select Variable
 The RPM_SELECT_VARIABLE allows a single variable to represent multiple values, depending on the state of controlling variables.  It is similar to a JSIVariablePageTextSwitcher module, but it affects a single numeric variable.
 
 
@@ -114,13 +114,13 @@ RPM_SELECT_VARIABLE
 }
 ```
 
-###RPM_SELECT_VARIABLE
+### RPM_SELECT_VARIABLE
 All fields in an RPM_SELECT_VARIABLE entry are mandatory.  VARIABLE_DEFINITION is optional, but it's pointless to use this variable without at least one such entry.  There are no practical limits to the number of VARIABLE_DEFINITION fields that can be used.
 
 * **name** -- The name of the select variable.  It is accessed in RPM by prefixing with 'SELECT_' (the above example would be 'SELECT_DISTANCE'.
 * **defaultValue** -- The value that is returned when no VARIABLE_DEFINITION fields are used.  It can be one of [[defined variables]], a numeric literal (eg, '10'), or a string literal when prefixed by '$' (eg, '$My text', which will return 'My text').  Note that string literals strip leading and trailing whitespace.
 
-####VARIABLE_DEFINITION
+#### VARIABLE_DEFINITION
 The alternate values that will be returned.  The 'name' variable is evaluated.  If it falls within the 'range' specified, then 'value' will be used for this Select Variable.
 
 * **name** -- The name of the variable that will be evaluated.
