@@ -59,13 +59,13 @@ Due to the potential complexity of the graphs, most of the configuration is done
        }
     }
 
-####Layout Options:
+#### Layout Options:
 There are only two configuration options in the RPM_GRAPHING_BACKGROUND.
 
 * **layout** -- The name of this layout node.
 * **backgroundColor** -- The background color of this node.  The page is cleared to this color before drawing anything.
 
-####Data Set Options:
+#### Data Set Options:
 The Data Set contains the information needed to display one graph.  There can be any number of `DATA_SET` entries in a single layout.  Many of the descriptions are similar to the JSIVariableAnimator's use for color shifting.
 
 * **borderPosition** -- (Required) Describes the top-left corner and the width of a graph in pixels, measured from the top-left corner of the display.  Even if there is no border drawn, these values are required.
@@ -80,7 +80,7 @@ The Data Set contains the information needed to display one graph.  There can be
 * **flashingDelay** -- (Optional) This value can be used to cause a threshold variable to flash, with the delay indicating how long the lamp will be on (or off) in seconds.
 * **reverse** -- (Optional) When set to `true`, it inverts the results (for instance, to report values outside of a threshold's range instead of within the threshold range).
 
-####Graph Types
+#### Graph Types
 There are seven graph types available for a JSIGraphingBackground:
 * `HorizontalLeft` -- A graph that fills in from the right side, growing to the left.
 * `HorizontalRight` -- A graph that fills in from the left side, growing to the right.
