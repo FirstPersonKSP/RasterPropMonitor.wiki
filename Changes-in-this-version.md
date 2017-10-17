@@ -34,6 +34,9 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * Monitors blank when power is depleted (or, if the MFD is configured to support it, when communications are lost).  Issue #645.  Thanks to forum member snakeru for reporting.
 * Alternator EC output has been corrected.  Issue #646.  Thanks to forum member Ser for reporting.
 
+#### NEW FEATURES
+* A MATH `MODULO` operator is now available for IVA makers.  Issue #614.
+
 #### ATTENTION IVA MAKERS
 * The use of `cameraTransform` in the PAGE nodes of an MFD is deprecated.  This is an old code path that has been superseded by the `JSISteerableCamera` background node.  MFDs using a `cameraTransform` need to be updated, since support for this feature will be removed in an upcoming release.
 
