@@ -29,7 +29,7 @@ The RPM_CUSTOM_VARIABLE node defines a custom variable.  It tells RasterPropMoni
 * `name` -- The name of the custom variable.  When used in RPM, this name is prefixed by `CUSTOM_`.  For the example above, the prop would use the variable name `CUSTOM_GROUND_PROXIMITY_ALERT`.
 * `operator` -- This is a logical operator that is applied to the source variables.  Supported operators are `AND` (returns 1 if all source variables fall within their specified range), `OR` (returns 1 if any source variable falls within its specified range), `NAND` (returns 1 if any source variable is outside of its specified range), `NOR` (returns 1 if all source variables fall outside their specified ranges), `XOR` (for two variables, returns 1 if only one variable is in range, for more variables, it returns true if an odd number of source variables are within their defined ranges), or `ISNANORINF` (returns 1 if any variable is NaN or Inf; the range is not evaluated).  Variables are evaluated in the order they appear in this definition.
 
-####SOURCE_VARIABLE
+#### SOURCE_VARIABLE
 * `name` -- The name of the variable to query.  *Caution:* You may use custom variables as source variables, which also means you could set up a recursive loop that will crash KSP if you query a custom variable from within itself (or from within a custom variable that it queries).
 * `range` -- The range of values that will cause the source variable to evaluate as true.  These are the minimum and maximum value for the source variable, inclusive.  Defined variables or floats may be used for the range end points.
 
@@ -88,6 +88,7 @@ An RPM_MATH_VARIABLE defines the Math Variable.  It consists of at least three e
 * `ATAN2` returns the angle (in degrees) created by taking the arctangent of the first two values provided.
 * `MAX` returns the value of the largest of the listed variables.
 * `MIN` returns the value of the smallest of the listed variables.
+* `MODULO` returns the mathematical modulo of the first two variables.
 * `MAXINDEX` returns the index of the largest listed variable (starting with '0' for the first variable, '1' for the next, etc).
 * `MININDEX` returns the index of the smallest listed variable (starting with '0' for the first variable, '1' for the next, etc).
 
