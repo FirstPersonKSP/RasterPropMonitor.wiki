@@ -34,6 +34,9 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * ~~Pilot Assistant v1.13.0~~
 * RealChute v1.4.4
 
+#### NEW FEATURES
+* RPM's per-module data tracking (alternator output, engine performance, etc) can be overridden so RPM ignores certain parts, or ignore certain modules in parts.  By user Ser, Issue #648.
+
 #### ATTENTION IVA MAKERS
 * Support for `cameraTransform` in the PAGE nodes of an MFD has been removed.  MFDs using `cameraTransform` need to be updated to use the `JSISteerableCamera` background node.  Issue #621.
 
