@@ -8,7 +8,7 @@ With great power comes a long developer's manual. RPM contains tools for creatin
 
 * [[Distribution notes]]
 * [[How to Get Support]]
-* [[RasterPropMonitor Config]]
+* [[RasterPropMonitor Config]] - configuration options and special config file nodes.
 * [[Making a prop for RasterPropMonitor]]
 * [[Setting up cameras]]
 * [[Configuring a monitor]] - including configuring the RasterPropMonitorComputer PartModule.
