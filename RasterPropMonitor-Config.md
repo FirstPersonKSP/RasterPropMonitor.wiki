@@ -1,3 +1,5 @@
+## Configuration File
+
 There is a minimal config file for RasterPropMonitor.  If everything was installed correctly, it is in JSI/RasterPropMonitor/Plugins/rpm-config.cfg.
 
 The config file provides the following options:
@@ -19,3 +21,18 @@ RasterPropMonitorSettings
 	ShowCallCount = False
 }
 ```
+
+## RPM Per-Module Override
+
+Config files can tell RasterPropMonitor to ignore specific parts, or specific modules within a part, when updating per-module data tracking.  The per-module data tracking is used to report data such as engine performance values, parachute state, power generation, etc.
+
+The config node uses the following format:
+```
+RPM_IGNORE_MODULES
+{
+    moduleName = differentPartName:*
+    moduleName = partName:modulename
+}
+```
+
+**moduleName** can occur any number of times in an `RPM_IGNORE_MODULES` block.  Each `moduleName` consists of a part name, followed by a colon, followed by either a `*` or a module name (ie, `ModuleEngines`).  If the `*` is used, all modules in that part are ignored.  If a module name is provided, only that particular module is skipped when updating per-module data lists.  A part name may appear in more than one line.
