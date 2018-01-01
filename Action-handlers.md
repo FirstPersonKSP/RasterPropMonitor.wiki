@@ -114,6 +114,8 @@ The [[JSIPilotAssistant]] module interacts with the [Pilot Assistant](http://for
 
 This module provides access to SmartASS and other functions with pairs of actionMethod/stateMethod.  The proper module name is "JSIMechJeb"; however, the legacy "MechJebRPMButtons" works as well.
 
+Variables marked *DEPRECATED* work with MechJeb released version 2.6.1 and earlier, as well as MechJeb dev builds #741 or earlier.  Due to changes in the MechJeb space plane autopilots, these features will not work with later versions of MechJeb.
+
 * **ButtonAscentGuidance**/**ButtonAscentGuidanceState** -- Ascent autopilot button. Pressing this button will turn ascent autopilot on. The button is in the 'on' state while the ascent autopilot is active.
 * **ButtonEnableLandingPrediction**/**ButtonEnableLandingPredictionState** -- Enables the MechJeb Landing Guidance prediction system.  This system estimates where the vessel will land, and how far from its target that landing will be.  When Land at Target is enabled, this function is automatically engaged.  The button state is on when the prediction system is on.  To get a better idea why you might want to use this, take a look at MechJebRPMVariable.
 * **ButtonForceRoll**/**ButtonForceRollState** -- Enable the SmartASS Force Roll button.  The button state is on when Force Roll is active.
@@ -141,13 +143,13 @@ This module provides access to SmartASS and other functions with pairs of action
 * **ButtonRvelMinus**/**ButtonRvelMinusState** -- RVEL-
 * **ButtonRvelPlus**/**ButtonRvelPlusState** -- RVEL+
 * **ButtonSpaceplaneAutoland**/**ButtonSpaceplaneAutolandState** -- Engages the spaceplane autopilot "Autoland" mode, and returns whether the SP AP is currently in "Autoland" mode.
-* **ButtonSpaceplaneHoldHeading**/**ButtonSpaceplaneHoldHeadingState** -- Engages the spaceplane autopilot "Hold Altitude and Heading" mode, and returns whether the SP AP is currently in "Hold" mode.
+* *DEPRECATED* **ButtonSpaceplaneHoldHeading**/**ButtonSpaceplaneHoldHeadingState** -- Engages the spaceplane autopilot "Hold Altitude and Heading" mode, and returns whether the SP AP is currently in "Hold" mode.
 * **ButtonSurfacePrograde**/**ButtonSurfaceProgradeState** -- Surface velocity prograde
 * **ButtonSurfaceRetrograde**/**ButtonSurfaceRetrogradeState** -- Surface velocity retrograde
 * **ButtonTargetMinus**/**ButtonTargetMinusState** -- TGT-
 * **ButtonTargetPlus**/**ButtonTargetPlusState** -- TGT+
 * **ButtonVerticalPlus**/**ButtonVerticalPlus** -- UP
-* **SpaceplaneAltitudeProximity** -- Returns '1'/true if the spaceplane if within +/- 500 meters of the hold altitude.
+* *DEPRECATED* **SpaceplaneAltitudeProximity** -- Returns '1'/true if the spaceplane if within +/- 500 meters of the hold altitude.
 
 #### JSIActionGroupSwitch transfer getter methods
 The following methods are available to transfer values into a PERISTENT_ variable, or to use directly via a PLUGIN_ variable:
@@ -161,7 +163,7 @@ The following methods are available to transfer values into a PERISTENT_ variabl
 * **GetLaunchAltitude** -- Returns the Ascent Autopilot target orbit altitude.
 * **GetLaunchInclination** -- Get the currently stored inclination for the ascent autopilot.
 * **GetTerminalVelocity** -- Returns the terminal velocity for the current altitude (used internally for the TERMINALVELOCITY variable).
-* **SpaceplaneHoldAltitude**, **SpaceplaneHoldHeading**, **SpaceplaneGlideslope** -- returns the currently-configured spaceplane autopilot's hold altitude, hold heading, and glideslope, respectively (use PLUGIN_JSIMechJeb:SpaceplaneHoldAltitude, etc, to read the values).
+* *DEPRECATED* **SpaceplaneHoldAltitude**, **SpaceplaneHoldHeading**, **SpaceplaneGlideslope** -- returns the currently-configured spaceplane autopilot's hold altitude, hold heading, and glideslope, respectively (use PLUGIN_JSIMechJeb:SpaceplaneHoldAltitude, etc, to read the values).
 
 #### JSIActionGroupSwitch transfer setter methods
 The following methods are available to transfer values from a PERSISTENT_ variable into MechJeb:
@@ -169,4 +171,4 @@ The following methods are available to transfer values from a PERSISTENT_ variab
 * **CircularizeAtAltitude** -- Uses the persistent variable as the altitude for a "Circularize at Altitude" command.  This method also creates the maneuver node for the next time the orbit crosses that altitude.  It has no effect if the altitude is above the current apoapsis, or it is below the current periapsis.
 * **ChangeApoapsis** and **ChangePeriapsis** -- Uses the persistent variable as the new desired Ap or Pe.  It also creates the maneuver node to change the apsis (scheduled on the opposing apsis - so a ChangeApoapsis is scheduled at the next periapsis).  Has no effect when invalid parameters are used (like setting Ap below Pe, or Pe above Ap).
 * **SetLaunchAltitude**, **SetLaunchInclination** -- Configure the ascent autopilot's altitude and inclination.
-* **SetSpaceplaneHoldAltitude**, **SetSpaceplaneHoldHeading**, **SetSpaceplaneGlideslope** -- Uses the persistent variable to set the hold altitude, hold heading, and glideslope, respectively.
+* *DEPRECATED* **SetSpaceplaneHoldAltitude**, **SetSpaceplaneHoldHeading**, **SetSpaceplaneGlideslope** -- Uses the persistent variable to set the hold altitude, hold heading, and glideslope, respectively.
