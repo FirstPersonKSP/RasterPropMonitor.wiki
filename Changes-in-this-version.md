@@ -11,6 +11,9 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * ~~Pilot Assistant v1.13.0~~
 * ~~RealChute v1.4.4~~
 
+#### KNOWN ISSUE
+* Certain MFD components are rendering inverted on DX9 (PFD navball + textures, camera display).  Issue #659.
+
 #### NEW FEATURES
 * Ability to tell RPM to ignore certain parts or part modules in the per-module data tracking.  Feature by SerTheGreat.  Issue #648.
 * Recompiled and rebuilt shaders for KSP 1.4.x.  **NOTE:** Remove the old installation prior to installing this version to avoid having stale asset bundles.  Issue #657.
