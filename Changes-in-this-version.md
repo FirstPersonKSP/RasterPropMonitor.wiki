@@ -34,7 +34,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * ~~Pilot Assistant v1.13.0~~
 * ~~RealChute v1.4.4~~
 
-#### NEW FEATURES
-
+#### FIXES
+* The mass of the JSI external camera has been reduced from 40kg to 4kg.  Thanks to GitHub user Corax for the recommendation.  Issue #661.
 
 For prior releases, see [[Changes in previous versions]].
