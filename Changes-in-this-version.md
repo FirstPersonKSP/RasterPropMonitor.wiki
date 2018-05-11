@@ -1,5 +1,5 @@
 ### Changes in RasterPropMonitor v0.30.0
-For KSP 1.4.1 - RPM Build #14726
+For KSP 1.4.1 - 1.4.3 - RPM Build #14726
 
 RasterPropMonitor integrates with the following mods, providing additional control and information options when these mods are available. None of these mods are required. Versions indicate the version of the mod that RPM was tested against.  ~~Strikethrough~~ indicates versions previously known to work that are untested with the current RPM release.
 
@@ -22,7 +22,7 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 * Support for `cameraTransform` in the PAGE nodes of an MFD has been removed.  MFDs using `cameraTransform` need to be updated to use the `JSISteerableCamera` background node.  Issue #621.
 
 ### Upcoming Changes in RasterPropMonitor v0.30.1
-For KSP 1.4.1 - RPM Build #xxxxx
+For KSP 1.4.1 - 1.4.3 - RPM Build #xxxxx
 
 RasterPropMonitor integrates with the following mods, providing additional control and information options when these mods are available. None of these mods are required. Versions indicate the version of the mod that RPM was tested against.  ~~Strikethrough~~ indicates versions previously known to work that are untested with the current RPM release.
 
@@ -36,5 +36,6 @@ RasterPropMonitor integrates with the following mods, providing additional contr
 
 #### FIXES
 * The mass of the JSI external camera has been reduced from 40kg to 4kg.  Thanks to GitHub user Corax for the recommendation.  Issue #661.
+* The Mk1 cockpit has had some prop orientation problems fixed.  Thanks to KSP forum user Levelord for the fix.
 
 For prior releases, see [[Changes in previous versions]].
