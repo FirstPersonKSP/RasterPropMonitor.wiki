@@ -1,4 +1,4 @@
-### Changes in RasterPropMonitor v0.30.2
+### Changes in RasterPropMonitor v0.30.3
 For KSP 1.4.1 - 1.4.3
 
 RasterPropMonitor integrates with the following mods to provide enhanced IVA gameplay. None of these mods are required. 
@@ -11,7 +11,7 @@ RasterPropMonitor integrates with the following mods to provide enhanced IVA gam
 * RealChute
 
 #### FIXES
-* The inverted MFD problem in DX12 has also been resolved.  Issue #665.
+* The inverted MFD problem has been fixed again (accounting for anti-aliasing affecting whether the MFDs are inverted in DX9 and DX12).  Issue #665.
 
 ### Upcoming Changes in RasterPropMonitor v0.31.0 (?)
 
