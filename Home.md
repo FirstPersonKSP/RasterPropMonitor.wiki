@@ -1,3 +1,7 @@
+# WARNING
+
+As of 2024-08-10, this wiki is merely a clone of the one from https://github.com/Mihara/RasterPropMonitor/wiki .  It has not been updated!
+
 ## RasterPropMonitor: Developer's manual
 
 <p align="center"><img src="http://i.imgur.com/cA8ab58.png" width="80%" /></p>
